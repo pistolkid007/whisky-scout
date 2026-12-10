@@ -492,8 +492,20 @@ ml_shandy|Leinenkugel Summer Shandy|Leinenkugel|Shandy|C|8.49|2|5.6|lemonade,swe
 ml_dfh60r|Dogfish Head 60 Minute (retail)|Dogfish Head|IPA|C|10.04|2|7.2|citrus,bitter|abcfws $12.99 reg / 6x12
 `;
 {
-const VER='1.5.5';const HOSTED=!(window.claude&&typeof window.claude.use==='function');let FIRST=true;try{FIRST=!localStorage.getItem('ws_settings')}catch(e){}
-const NEWS=['1.5.5: New this week only counts beers first seen in the last 7 days, even if the brewery still tags them New, and a brewery’s first menu load no longer counts as new','1.5.4: brewery menus and prices reload each time you come back to the app, so new cans show up without closing it. The Brewery menus card shows when menus last loaded, with a Reload now link','1.5.3: Gift has Kurt built in. Pick Kurt to see gifts he’d actually like','1.5.2: removed the row of recently viewed bottles and beers under the filters','10 more breweries in Brewery menus: Lamplighter, Aeronaut and the Sam Adams Brewery (MA); Stark, 603, Throwback and Sea Dog (NH); Maine Beer Co, Bissell Brothers and Allagash (ME)','Stark Brewing has its full can list with to-go prices; the others show their lineup with styles so Match works, and prices fill in as they are found','Beer mode has its own filters: Dank & piney, Juicy & hazy, Light & crisp, Big & heavy, Dark & roasty, Sour & fruity, Sweet / dessert, sorted by your match','Filtering hides the Brewery menus card so your results come right up','New this week shows only real brewery drops: beers added since Dec 5, plus anything the brewery itself tags New'];
+const VER='1.6.1-dev1';const HOSTED=!(window.claude&&typeof window.claude.use==='function');let FIRST=true;try{FIRST=!localStorage.getItem('ws_settings')}catch(e){}
+try{const m=/^#k=([A-Za-z0-9_-]+)$/.exec(location.hash);if(m){localStorage.setItem('ws_synckey',m[1]);history.replaceState(null,'',location.pathname+location.search)}}catch(e){}
+function rv(r){return typeof r.h==='number'?r.h:r.s}
+const SYNC_URL='https://whisky-scout-sync.kurt-kuklewicz.workers.dev/kurt';let syncT=null,syncLast='',syncTry=0;
+function syncKey(){try{return localStorage.getItem('ws_synckey')||''}catch(e){return ''}}
+function slimR(R){const o={};for(const[id,r]of Object.entries(R||{})){if(!r||typeof r.s!=='number')continue;const x={s:r.s,bk:r.bk||''};if(typeof r.h==='number')x.h=r.h;if(r.wb)x.wb=r.wb;o[id]=x}return o}
+function syncSoon(ms){if(!HOSTED||!syncKey())return;clearTimeout(syncT);syncT=setTimeout(syncNow,ms==null?5000:ms)}
+function syncCount(add){const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();let c={d:day,n:0};try{const x=JSON.parse(localStorage.getItem('ws_synccount')||'null');if(x&&x.d===day)c=x}catch(e){}if(add){c.n++;try{localStorage.setItem('ws_synccount',JSON.stringify(c))}catch(e){}}return c.n}
+async function syncNow(){const key=syncKey();if(!HOSTED||!key||syncCount(0)>=20)return;
+  const rest={w:W,p:P,ratings:slimR(RATE)},sig=JSON.stringify(rest);if(sig===syncLast)return;
+  let r;try{r=await fetch(SYNC_URL,{method:'PUT',headers:{'X-Sync-Key':key,'Content-Type':'application/json'},body:JSON.stringify({updatedAt:new Date().toISOString(),...rest})})}catch(e){return}
+  if(r.status===429){if(++syncTry<=3)syncSoon(((+r.headers.get('Retry-After')||300)+2)*1000);return}
+  syncTry=0;syncCount(1);if(r.status===204||r.ok)syncLast=sig}
+const NEWS=['1.6.1-dev1: Rate with a slider in half stars (0.5 to 5). Gift \u2192 Kurt now shows Kurt\u2019s live list when it can reach it, and falls back to the built-in one. Your own profiles and ratings are never touched by Kurt\u2019s','1.5.5: New this week only counts beers first seen in the last 7 days, even if the brewery still tags them New, and a brewery’s first menu load no longer counts as new','1.5.4: brewery menus and prices reload each time you come back to the app, so new cans show up without closing it. The Brewery menus card shows when menus last loaded, with a Reload now link','1.5.3: Gift has Kurt built in. Pick Kurt to see gifts he’d actually like','1.5.2: removed the row of recently viewed bottles and beers under the filters','10 more breweries in Brewery menus: Lamplighter, Aeronaut and the Sam Adams Brewery (MA); Stark, 603, Throwback and Sea Dog (NH); Maine Beer Co, Bissell Brothers and Allagash (ME)','Stark Brewing has its full can list with to-go prices; the others show their lineup with styles so Match works, and prices fill in as they are found','Beer mode has its own filters: Dank & piney, Juicy & hazy, Light & crisp, Big & heavy, Dark & roasty, Sour & fruity, Sweet / dessert, sorted by your match','Filtering hides the Brewery menus card so your results come right up','New this week shows only real brewery drops: beers added since Dec 5, plus anything the brewery itself tags New'];
 const NEWS_141=['Real phone app: add it to your Home Screen from Safari for its own icon and full-screen launch','Check opens on every bottle (or beer), best match first; search and Budget/Shelf/Sought/Allocated/Unicorn filters stay pinned while you scroll','Gift: best picks for you or a saved person at $25, $50, $100 or your own budget, whisky and beer listed separately','You tab: separate Whisky and Beer profiles. Whisky covers smoke/peat, sweet vs spicy, single malt vs blend, casks, proof and every Scotch region explained','Match % on every bottle and beer, and you can rate both 1\u20135\u2605 to tune it','Beer profile adds light vs heavy and light lagers, American lagers and summery beers, with well-known examples','About 80 more bottles (Scotch from every region, more bourbon, Irish and Japanese) and 18 mainstream beers','5 themes: Dark, Light, Hoth, Cockpit, Coach','First-open setup, plus Back up / Restore of your data in More','Designer and reviewer pass: bigger tap targets, readable verdict colors in every theme, many fixes']
 const NEWS_D4=['Check opens on the full list of bottles (or beers), best match first, with Budget/Shelf/Sought/Allocated/Unicorn filters','Tap a bottle for the verdict; ← All bottles takes you back','Home Screen icon (see More for setup)','Search and filters stay pinned while you scroll; ← back returns to your spot','Designer pass: bigger tap targets, readable verdict colors in every theme, shorter header, grouped whisky profile, Gift splits whisky and beer','Rate whisky 1–5★ too; ratings tune your whisky matches','Fixes: Corona is an American lager, Crown Royal no longer counts as rye, island malts get a touch of smoke'];
 const NEWS_D3=['Gift tab: pick a budget ($25/$50/$100/custom), whisky or beer, and get the best picks for you or a saved person','People: build a friend\u2019s profile (whisky and beer they like, smoke tolerance) for gift picks','You tab: separate Whisky and Beer profiles. Whisky has smoke/peat, sweet vs spicy, single malt vs blend, cask types, proof, and every Scotch region explained','Whisky Match % on every bottle, tuned by your whisky profile','Beer profile adds light vs heavy body and light lagers, American lagers, summery beers, with well-known examples per style','Mainstream beers added: Bud Light, Michelob Ultra, Coors Light, Yuengling, Boston Lager, Guinness, Blue Moon, Allagash White, Corona and more','Quick filters on Check: Budget, Shelf, Sought, Allocated, Unicorn','5 themes: Dark, Light, Hoth, Cockpit, Coach','Sightings moved into You; Save sighting still lives on the verdict','More Scotch: Glenkinchie, Bladnoch, Glen Scotia, Tobermory, Ledaig, Scapa, Aberfeldy, Balblair, Glengoyne, Cardhu, Benromach, Craigellachie'];
@@ -630,12 +642,13 @@ const PROF0={v:1,updatedAt:'',jd:4,sweetTol:1,body:3,abvMin:null,abvMax:null,lik
 let P=JSON.parse(JSON.stringify(PROF0));try{const x=JSON.parse(localStorage.getItem('ws_profile')||'null');if(x&&x.likes)P={...P,...x,likes:{...P.likes,...x.likes},setMe:{...(x.setMe||{}),...Object.fromEntries(['light','amlager','summer','body'].filter(k=>k==='body'?x.body==null:x.likes[k]==null).map(k=>[k,1]))}}}catch(e){}
 let RATE={};try{RATE=JSON.parse(localStorage.getItem('ws_brate')||'{}')||{}}catch(e){}
 let MV=0;const MC=new Map();
-function saveProfile(remote=true){P.updatedAt=new Date().toISOString();MV++;MC.clear();try{localStorage.setItem('ws_profile',JSON.stringify(P))}catch(e){}if(remote&&db){db.doc('profile/beer').set(JSON.parse(JSON.stringify(P))).catch(()=>{})}}
-function learned(bk){let x=0;for(const r of Object.values(RATE))if(r&&r.bk===bk)x+=(r.s-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
+function saveProfile(remote=true){syncSoon();P.updatedAt=new Date().toISOString();MV++;MC.clear();try{localStorage.setItem('ws_profile',JSON.stringify(P))}catch(e){}if(remote&&db){db.doc('profile/beer').set(JSON.parse(JSON.stringify(P))).catch(()=>{})}}
+function learnedFrom(R,bk){let x=0;for(const r of Object.values(R||{}))if(r&&r.bk===bk)x+=(rv(r)-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
+function learned(bk){return learnedFrom(RATE,bk)}
 function match(b){if(MC.has(b))return MC.get(b);let out;
   const r=RATE[b.id];
-  if(r)out={m:[0,15,35,55,75,95][r.s],why:'You rated it '+r.s+'\u2605'};
-  else out=b.kind==='s'?matchW(b,W,true):matchB(b,P,true);
+  if(r){const A=[0,15,35,55,75,95],v=rv(r),lo=Math.floor(v),hi=Math.ceil(v);out={m:Math.round(A[lo]+(v-lo)*(A[hi]-A[lo])),why:'You rated it '+v+'\u2605'}}
+  else out=b.kind==='s'?matchW(b,W,RATE):matchB(b,P,RATE);
   MC.set(b,out);return out}
 const mPill=b=>{const x=match(b);return x.m==null?'<span class="mt">Match —</span>':`<span class="mt" style="color:${x.m>=75?'var(--buy)':x.m>=50?'var(--ink)':'var(--mute)'}">Match ${x.m}%</span>`};
 
@@ -679,8 +692,10 @@ function renderTH(){
 }
 
 // Ratings ("Had it")
-function rateBeer(b,s){RATE[b.id]={s,bk:b.kind==='b'?bucket(b):'',wb:b.kind==='s'?wbuckets(b):undefined,ts:new Date().toISOString(),n:b.n};try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MV++;MC.clear();if(db)db.collection('ratings').doc(b.id).set({...RATE[b.id]}).catch(()=>{});renderCheck();renderTH()}
-function rateRow(b){const r=RATE[b.id]?.s||0;return`<div class="card"><h2 style="font-size:19px">Had it? <span class="small muted" style="font-family:Inter">${r?'You gave it '+r+'★':'Rate it to tune your matches'}</span></h2><div class="chips" id="stars">${[1,2,3,4,5].map(n=>`<button class="chip${n<=r?' on':''}" data-s="${n}" aria-label="${n} stars">${n}★</button>`).join('')}</div></div>`}
+function rateBeer(b,h){const s=Math.max(1,Math.round(h));RATE[b.id]={s,h,bk:b.kind==='b'?bucket(b):'',wb:b.kind==='s'?wbuckets(b):undefined,ts:new Date().toISOString(),n:b.n};try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MV++;MC.clear();if(db)db.collection('ratings').doc(b.id).set({...RATE[b.id]}).catch(()=>{});syncSoon();renderCheck();renderTH()}
+function rateRow(b){const r=RATE[b.id]?rv(RATE[b.id]):0;return`<div class="card"><h2 style="font-size:19px">Had it? <span class="small muted" style="font-family:Inter">${r?'You gave it '+r+'★':'Rate it to tune your matches'}</span></h2><div style="display:flex;align-items:center;gap:12px"><input type="range" id="stars" min="0.5" max="5" step="0.5" value="${r||3}" aria-label="Your rating, 0.5 to 5 stars" style="flex:1;min-height:40px"><span id="starVal" class="small" style="min-width:74px;text-align:right;font-weight:600">${r?r+'★':'Not rated'}</span></div></div>`}
+function bindRate(b){const el=$('stars');if(!el)return;const lab=$('starVal');el.oninput=()=>{lab.textContent=(+el.value)+'★'};
+  const commit=()=>{const v=+el.value,cur=RATE[b.id];if(cur&&rv(cur)===v)return;rateBeer(b,v)};el.onchange=commit;if(!RATE[b.id])el.onpointerup=()=>setTimeout(commit,0)}
 
 // Profile UI
 function renderProfile(){const el=$('profBox');if(!el)return;
@@ -706,7 +721,7 @@ function renderProfile(){const el=$('profBox');if(!el)return;
   $('pst').oninput=e=>{P.sweetTol=+e.target.value;$('stv').textContent=P.sweetTol};$('pst').onchange=rr;
   $('pamin').onchange=e=>{const v=parseFloat(e.target.value);P.abvMin=v>0?v:null;rr()};$('pamax').onchange=e=>{const v=parseFloat(e.target.value);P.abvMax=v>0?v:null;rr()};
   el.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{P.likes[c.dataset.k]=+c.dataset.v;delete P.setMe[c.dataset.k];rr()});
-  $('clearLearned').onclick=()=>{for(const r of Object.values(RATE))if(r){r.bk='_cleared';r.wb=[]};try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MC.clear();rr()};
+  $('clearLearned').onclick=()=>{for(const r of Object.values(RATE))if(r){r.bk='_cleared';r.wb=[]};try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MC.clear();syncSoon();rr()};
 }
 
 // Snap a menu
@@ -815,7 +830,7 @@ function renderCheck(){
    <tr><td>MA street median <span class="muted small">your logs</span></td><td class="n">${st.m?money(st.m*sz):st.n?st.n+' of 3 logged':'none yet'}</td></tr>
    <tr><td>Secondary <span class="muted small">rough</span></td><td class="n">${money(b.sec*sz)}</td></tr>
   </table><p class="small muted" style="margin:8px 0 0">${esc(p?.src||b.src)}${asOf?' · as of '+esc(fmtDate(asOf)):''}${stale?' · stale':''}</p></div>${rateRow(b)}`;
-  bindCard();upd();$('stars').querySelectorAll('[data-s]').forEach(c=>c.onclick=()=>rateBeer(b,+c.dataset.s));
+  bindCard();upd();bindRate(b);
 }
 function bindCard(){
   $('checkCard').querySelectorAll('[data-sz]').forEach(c=>c.onclick=()=>{curSize=+c.dataset.sz;const v=$('price').value,d=$('can')?.value;renderCheck();$('price').value=v;if(d&&$('can'))$('can').value=d;upd()});
@@ -836,7 +851,7 @@ function renderBeer(){
    <tr><td>Fair at retail ${tapOf(b)?'<span class="muted small">to-go +15%</span>':'<span class="muted small">tier '+b.tier+' est.</span>'}</td><td class="n">${money(beerFair4(b))}</td></tr>
    <tr><td>MA street median <span class="muted small">your logs</span></td><td class="n">${st.m?money(st.m):st.n?st.n+' of 3 logged':'none yet'}</td></tr>
   </table><p class="small muted" style="margin:8px 0 0">${esc(b.br)} · ${esc(b.c)} · ${esc(PRICES[b.id]?.src||b.src)}${PRICES[b.id]?.asOf?' · as of '+esc(fmtDate(PRICES[b.id].asOf)):''}</p></div>${rateRow(b)}`;
-  $('stars').querySelectorAll('[data-s]').forEach(c=>c.onclick=()=>rateBeer(b,+c.dataset.s));
+  bindRate(b);
   bindCard();upd();
 }
 function upd(){const b=cur;if(!b)return;const shelf=parseFloat($('price').value),tag=$('tag'),ok=shelf>0;
@@ -872,9 +887,9 @@ function renderBrowse(){
   const vb=b=>beer?(b.unrated?0:11*(b.t/10)**2*(17/beerFair4(b))**0.6):value(b,fair(b));
   const key={demand:b=>-b.d,value:b=>-vb(b),taste:b=>-(match(b).m??-1)*100-b.t,price:b=>listPrice(b),gap:b=>beer?-b.d:-(b.sec/msrp(b))}[sk];
   L.sort((a,b)=>key(a)-key(b));$('count').textContent=L.length+(beer?' beers':' bottles');
-  const row=b=>`<li data-id="${esc(b.id)}"><span>${esc(b.n)}${beer?' <span class="small muted">'+esc(b.br)+'</span>':''}<br>${beer?`<span class="small">${esc(likeLine(b))}</span><br>${mPill(b)}${RATE[b.id]?' <span class="small muted">· you: '+RATE[b.id].s+'★</span>':''}${onMenu(b)?' <span class="small muted">· on a menu</span>':''}`:`<span class="small muted">${esc(b.c)} · D ${b.d} · V ${Math.min(10,vb(b)).toFixed(1)} · T ${forYou(b).toFixed(1)}${b.lottery?' · lottery':''}</span>`}</span><span class="p">${beer&&b.menu&&!tapOf(b)?'—':money(listPrice(b))}</span></li>`;
+  const row=b=>`<li data-id="${esc(b.id)}"><span>${esc(b.n)}${beer?' <span class="small muted">'+esc(b.br)+'</span>':''}<br>${beer?`<span class="small">${esc(likeLine(b))}</span><br>${mPill(b)}${RATE[b.id]?' <span class="small muted">· you: '+rv(RATE[b.id])+'★</span>':''}${onMenu(b)?' <span class="small muted">· on a menu</span>':''}`:`<span class="small muted">${esc(b.c)} · D ${b.d} · V ${Math.min(10,vb(b)).toFixed(1)} · T ${forYou(b).toFixed(1)}${b.lottery?' · lottery':''}</span>`}</span><span class="p">${beer&&b.menu&&!tapOf(b)?'—':money(listPrice(b))}</span></li>`;
   let rec='';
-  if(beer&&bCat==='All'&&!bF.size){const R=BR.filter(b=>match(b).m!=null&&!(RATE[b.id]&&RATE[b.id].s<=2)).sort((x,y)=>(match(y).m-match(x).m)||(onMenu(y)-onMenu(x))).slice(0,8);rec=`<li class="rech">Recommended for you</li>${R.map(row).join('')}<li class="rech">All beers</li>`}
+  if(beer&&bCat==='All'&&!bF.size){const R=BR.filter(b=>match(b).m!=null&&!(RATE[b.id]&&rv(RATE[b.id])<=2)).sort((x,y)=>(match(y).m-match(x).m)||(onMenu(y)-onMenu(x))).slice(0,8);rec=`<li class="rech">Recommended for you</li>${R.map(row).join('')}<li class="rech">All beers</li>`}
   $('list').innerHTML=rec+(L.map(row).join('')||'<li class="empty">Nothing matches those filters.</li>');
 }
 $('cats').onclick=e=>{const c=e.target.closest('[data-c]');if(c){bCat=c.dataset.c;renderBrowse()}};
@@ -924,7 +939,7 @@ $('theme').onclick=e=>{const c=e.target.closest('[data-t]');if(c){S.theme=c.data
 function applyTheme(){document.documentElement.dataset.theme=S.theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}
 function rerender(){MC.clear();renderMore();renderYou();renderGift();renderQF();renderBrowse();renderLog();if(cur){const pv=$('price')?.value||'',cv=$('can')?.value||'';renderCheck();if(pv){$('price').value=pv;if(cv&&$('can'))$('can').value=cv;upd()}}}
 
-function go(v){if(v!=='check')markLook();if(v==='gift')renderGift();if(v==='you')renderYou();if(v==='check')renderQF();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
+function go(v){if(v!=='check')markLook();if(v==='gift'){renderGift();ksFetch()}if(v==='you')renderYou();if(v==='check')renderQF();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
 
 function setFresh(){const el=$('fresh');if(META?.asOf)el.textContent='Prices '+fmtDate(META.asOf);else el.textContent='Catalog Dec 2026'}
@@ -944,10 +959,11 @@ const caskOf=b=>{const t=b.tags||[];return t.includes('sherry')?'sherry':(t.incl
 const proofOf=b=>{const t=b.tags||[];return t.includes('cask strength')?'cs':(t.includes('BiB')||/100|101|107|111|114|bonded/i.test(b.n))?'mid':'low'};
 const W0={v:1,updatedAt:'',smoke:3,ss:2,malt:'either',casks:{oak:1,sherry:1},proof:'mid',likes:{speyside:3,highland:3,islay:3,islands:3,lowland:3,campbeltown:3,blendsc:3,bourbon:4,wheated:5,highrye:3,bib:5,craft:4,rye:3,irish:3,japanese:3},setMe:{speyside:1,highland:1,islay:1,islands:1,lowland:1,campbeltown:1,blendsc:1,highrye:1,rye:1,irish:1,japanese:1,smoke:1}};
 let W=JSON.parse(JSON.stringify(W0));try{if(!localStorage.getItem('ws_wprofile')&&S.prefs){[['wheated','wheated'],['BiB','bib'],['craft','craft']].forEach(([a,k])=>{if(!S.prefs[a])W.likes[k]=3})}}catch(e){}try{const x=JSON.parse(localStorage.getItem('ws_wprofile')||'null');if(x&&x.likes)W={...W,...x,likes:{...W.likes,...x.likes}}}catch(e){}
-function saveW(remote=true){W.updatedAt=new Date().toISOString();MC.clear();try{localStorage.setItem('ws_wprofile',JSON.stringify(W))}catch(e){}if(remote&&db)db.doc('profile/whisky').set(JSON.parse(JSON.stringify(W))).catch(()=>{})}
-function wlearned(bk){let x=0;for(const r of Object.values(RATE))if(r&&r.wb&&r.wb.includes(bk))x+=(r.s-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
-function matchW(b,w,useLearn){const bks=wbuckets(b);if(!bks.length)return{m:null,why:''};
-  const like=Math.max(...bks.map(k=>Math.max(1,Math.min(5,(w.likes[k]||3)+(useLearn?wlearned(k):0)))));const S_=(like-1)/4;
+function saveW(remote=true){syncSoon();W.updatedAt=new Date().toISOString();MC.clear();try{localStorage.setItem('ws_wprofile',JSON.stringify(W))}catch(e){}if(remote&&db)db.doc('profile/whisky').set(JSON.parse(JSON.stringify(W))).catch(()=>{})}
+function wlearnedFrom(R,bk){let x=0;for(const r of Object.values(R||{}))if(r&&r.wb&&r.wb.includes(bk))x+=(rv(r)-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
+function wlearned(bk){return wlearnedFrom(RATE,bk)}
+function matchW(b,w,R){const bks=wbuckets(b);if(!bks.length)return{m:null,why:''};
+  const like=Math.max(...bks.map(k=>Math.max(1,Math.min(5,(w.likes[k]||3)+(R?wlearnedFrom(R,k):0)))));const S_=(like-1)/4;
   const sm=smokeOf(b),ss=sweetSpice(b),F=0.6*(1-Math.abs(w.smoke-sm)/4)+0.4*(1-Math.abs(w.ss-ss)/4);
   const ck=caskOf(b),C=w.casks&&w.casks[ck]?1:(ck==='oak'?0.6:0.4);
   const pr=proofOf(b),ord={low:0,mid:1,cs:2},Pr=w.proof===pr?1:Math.abs(ord[w.proof]-ord[pr])===1?0.75:0.5;
@@ -957,8 +973,8 @@ function matchW(b,w,useLearn){const bks=wbuckets(b);if(!bks.length)return{m:null
   return{m,why}}
 // Beer match, generalized to any profile
 
-function matchB(b,p,useLearn){const bk=bucket(b);if(!bk)return{m:null,why:''};
-  const like=Math.max(1,Math.min(5,(p.likes[bk]??3)+(useLearn?learned(bk):0))),S_=(like-1)/4;
+function matchB(b,p,R){const bk=bucket(b);if(!bk)return{m:null,why:''};
+  const like=Math.max(1,Math.min(5,(p.likes[bk]??3)+(R?learnedFrom(R,bk):0))),S_=(like-1)/4;
   const txt=(b.notes||'')+' '+(b.tags||[]).join(' ')+' '+b.c,fit=matchWords(txt,FIT_W).length+((b.tags||[]).includes('westcoast')?1:0),sw=matchWords(b.notes||'',SWEET_W).length+((b.tags||[]).includes('sweet')&&!b.notes?1:0),ju=matchWords(txt,JUICY_W).length+((b.tags||[]).includes('juicy')&&!b.notes?1:0);
   const jd=p.jd||3,st=p.sweetTol||3;
   let F=0.5+Math.min(3,fit)*0.1*(jd/3)+Math.min(3,ju)*0.05*((6-jd)/3)-0.15*Math.min(3,sw)*(5-st)/4;F=Math.max(0,Math.min(1,F));
@@ -976,13 +992,19 @@ function personProfiles(pe){const wl={},bl={};WB.forEach(([k])=>wl[k]=pe.w&&pe.w
   return{w:{smoke:pe.smoke||2,ss:3,malt:'either',casks:{oak:1,sherry:1,wine:1,rum:1},proof:'mid',likes:wl},p:{jd:3,sweetTol:3,body:3,likes:bl}}}
 // Gifts
 const KURT={"id":"kurt","name":"Kurt","w":{"v":1,"smoke":5,"ss":2,"malt":"malt","casks":{"oak":1,"sherry":1},"proof":"cs","likes":{"speyside":4,"highland":4,"islay":5,"islands":3,"lowland":3,"campbeltown":3,"blendsc":4,"bourbon":5,"wheated":5,"highrye":4,"bib":5,"craft":3,"rye":3,"irish":3,"japanese":4},"setMe":{}},"p":{"v":1,"jd":4,"sweetTol":2,"body":4,"abvMin":null,"abvMax":null,"likes":{"light":2,"amlager":4,"summer":3,"ipa":5,"wc":5,"hazy":5,"dipa":5,"pale":4,"lager":4,"sour":4,"dark":2,"belgian":2,"wheat":3},"setMe":{}}};
+KURT.updatedAt='2026-12-10T00:00:00Z';KURT.ratings={};let KS=KURT,ksBusy=false;
+function ksOk(x){return !!(x&&typeof x.updatedAt==='string'&&x.w&&x.p&&typeof x.w==='object'&&typeof x.p==='object'&&x.w.likes&&x.p.likes&&typeof x.w.smoke==='number'&&typeof x.w.ss==='number'&&x.ratings&&typeof x.ratings==='object'&&!Array.isArray(x.ratings))}
+function ksUse(x){if(ksOk(x)&&x.updatedAt>String(KS.updatedAt||'')){KS=x;return true}return false}
+try{ksUse(JSON.parse(localStorage.getItem('ws_kurt')||'null'))}catch(e){}
+async function ksFetch(){if(!HOSTED||ksBusy)return;ksBusy=true;try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),4000);let x;try{const r=await fetch(SYNC_URL,{cache:'no-cache',signal:ac.signal});if(!r.ok)return;x=await r.json()}finally{clearTimeout(t)}
+  if(ksOk(x)){const c={updatedAt:x.updatedAt,w:x.w,p:x.p,ratings:x.ratings};try{localStorage.setItem('ws_kurt',JSON.stringify(c))}catch(e){}if(ksUse(c)&&G.who==='kurt'&&$('v-gift').classList.contains('on'))renderGift()}}catch(e){}finally{ksBusy=false}}
 let G={who:'me',budget:50,cat:'either',hunt:false};
-function giftList(cat){cat=cat||G.cat;const me=G.who==='me',pe=PEOPLE.find(x=>x.id===G.who);const pp=me?{w:W,p:P}:G.who==='kurt'?{w:KURT.w,p:KURT.p}:pe?personProfiles(pe):{w:W,p:P};
+function giftList(cat){cat=cat||G.cat;const me=G.who==='me',pe=PEOPLE.find(x=>x.id===G.who),rr=me?RATE:G.who==='kurt'?KS.ratings:null;const pp=me?{w:W,p:P}:G.who==='kurt'?{w:KS.w,p:KS.p}:pe?personProfiles(pe):{w:W,p:P};
   const out=[];
-  if(cat!=='beer')for(const b of B){const mm=matchW(b,pp.w,me);if(mm.m==null)continue;if(me&&RATE[b.id]&&RATE[b.id].s<=2)continue;
+  if(cat!=='beer')for(const b of B){const mm=matchW(b,pp.w,rr);if(mm.m==null)continue;if(rr&&rr[b.id]&&rv(rr[b.id])<=2)continue;
     let price=fair(b),hunt=false;if(b.alloc>=2){if(!G.hunt)continue;hunt=true;if(b.alloc>=3)price=Math.max(price,b.sec||price)}
     if(price>G.budget)continue;out.push({b,price,mm,hunt})}
-  if(cat!=='whisky')for(const b of BR){if((b.tags||[]).includes('breweryonly'))continue;const mm=matchB(b,pp.p,me);if(mm.m==null)continue;if(me&&RATE[b.id]&&RATE[b.id].s<=2)continue;const ml=/^ml_/.test(b.id),price=ml?beerFair4(b)*144/64:beerFair4(b);if(price>G.budget)continue;out.push({b,price,mm,hunt:false,pk:ml?'per 12-pack':'per 4-pack'})}
+  if(cat!=='whisky')for(const b of BR){if((b.tags||[]).includes('breweryonly'))continue;const mm=matchB(b,pp.p,rr);if(mm.m==null)continue;if(rr&&rr[b.id]&&rv(rr[b.id])<=2)continue;const ml=/^ml_/.test(b.id),price=ml?beerFair4(b)*144/64:beerFair4(b);if(price>G.budget)continue;out.push({b,price,mm,hunt:false,pk:ml?'per 12-pack':'per 4-pack'})}
   const sc=x=>{const val=x.b.kind==='s'?Math.min(10,value(x.b,x.price/(1)))/10:0.6;const find=x.hunt?0.3:x.b.kind==='s'?(x.b.alloc===0?1:0.7):1;let s=0.7*x.mm.m/100+0.2*val+0.1*find;return s};const band=x=>x.b.kind==='s'&&x.price>=G.budget*0.5?1:0;
   return out.sort((a,b)=>(band(b)-band(a))||(sc(b)-sc(a)))}
 function giftRow(x,top){return`<li data-id="${esc(x.b.id)}"><span>${top?'<span class="pill" style="color:var(--buy);border-color:var(--buy);display:block;width:max-content;margin-bottom:3px">Top pick</span>':''}${esc(x.b.n)}${x.hunt?' <span class="pill" style="color:var(--fair);border-color:var(--fair)">Hunt</span>':''}<br><span class="small muted">${esc(x.mm.why)}</span></span><span class="p">${money(x.price)}<small>${x.b.kind==='b'?x.pk:x.hunt&&x.b.alloc>=3?'secondary':'fair '+esc(S.state)}</small><small>Match ${x.mm.m}%</small></span></li>`}
@@ -990,7 +1012,7 @@ function giftSec(title,L,n){const good=L.filter(x=>x.mm.m>=60),st=L.filter(x=>x.
   return`${title?`<h3 class="h3">${title}</h3>`:''}<ul class="res">${top.map((x,i)=>giftRow(x,i===0)).join('')||'<li class="empty">Nothing strong at this budget. Try a bigger budget'+(G.hunt?'':' or turn on “OK with a hunt”')+'.</li>'}</ul>${st.length&&top.length<n?`<details style="margin-top:6px"><summary class="small muted" style="min-height:40px;display:flex;align-items:center">Stretch picks (under 60% match)</summary><ul class="res">${st.map(x=>giftRow(x,false)).join('')}</ul></details>`:''}`}
 function renderGift(){const el=$('giftBox');if(!el)return;
   el.innerHTML=`<div class="card"><h2>Who’s it for?</h2><div class="chips">${[['me','Me'],['kurt','Kurt'],...PEOPLE.map(p=>[p.id,p.name])].map(([k,l])=>`<button class="chip${G.who===k?' on':''}" data-gw="${esc(k)}">${esc(l)}</button>`).join('')}<button class="chip" id="gAdd">+ Person</button></div>
-  ${G.who==='me'?'<p class="small muted" style="margin:6px 0 0">Uses your live whisky and beer profiles, so edits in You show up here.</p>':G.who==='kurt'?'<p class="small muted" style="margin:6px 0 0">Kurt’s whisky and beer tastes, built in. Shopping for Kurt? Start here.</p>':`<p class="small" style="margin:6px 0 0"><a href="#" id="gEdit" class="lnk btn" style="display:inline-flex;align-items:center;min-height:40px;text-decoration:none">✎ Edit ${esc((PEOPLE.find(p=>p.id===G.who)||{}).name||'')}</a></p>`}
+  ${G.who==='me'?'<p class="small muted" style="margin:6px 0 0">Uses your live whisky and beer profiles, so edits in You show up here.</p>':G.who==='kurt'?'<p class="small muted" style="margin:6px 0 0">Kurt’s whisky and beer tastes (live when this copy can reach them, otherwise built in). Shopping for Kurt? Start here.</p>':`<p class="small" style="margin:6px 0 0"><a href="#" id="gEdit" class="lnk btn" style="display:inline-flex;align-items:center;min-height:40px;text-decoration:none">✎ Edit ${esc((PEOPLE.find(p=>p.id===G.who)||{}).name||'')}</a></p>`}
   <h3 class="h3">Budget</h3><div class="chips">${[25,50,100].map(v=>`<button class="chip${G.budget===v?' on':''}" data-gb="${v}">$${v} or less</button>`).join('')}<input id="gCustom" inputmode="decimal" placeholder="Custom $" style="width:110px;min-height:36px;padding:6px 10px" value="${[25,50,100].includes(G.budget)?'':G.budget}"></div>
   <h3 class="h3">What</h3><div class="chips">${[['either','Either'],['whisky','Whisky'],['beer','Beer']].map(([k,l])=>`<button class="chip${G.cat===k?' on':''}" data-gc="${k}">${l}</button>`).join('')}</div><div class="sw" id="gHunt" role="switch" aria-checked="${G.hunt}" tabindex="0"><span>OK with a hunt<br><span class="small muted">Includes allocated bottles, priced at what they really go for.</span></span><i></i></div></div>
   <div class="card"><h2>Best picks under $${G.budget}</h2>${G.cat==='either'?giftSec('Whisky',giftList('whisky'),4)+giftSec('Beer',giftList('beer'),4):giftSec('',giftList(),5)}</div>`;
