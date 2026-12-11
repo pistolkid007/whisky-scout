@@ -70,7 +70,7 @@ jobs:
             [ "$code" = 200 ] && break; sleep 5
           done
           chk "GET /p/kurt" "$code" 200
-          chk "GET keys" "$(jq -cS 'keys' get.json 2>/dev/null)" '["p","ratings","updatedAt","w"]'
+          chk "GET keys" "$(jq -cS 'keys' get.json 2>/dev/null)" '["nope","p","ratings","updatedAt","w"]'
           chk "GET /p" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$URL/p")" 200
           chk "GET /p/nobody" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$URL/p/nobody")" 404
           chk "PUT no key" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X PUT -H 'Content-Type: application/json' -d '{}' "$URL/p/kurt")" 401

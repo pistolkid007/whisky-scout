@@ -22,7 +22,7 @@ const srv = http.createServer((q, r) => {
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   let body = fs.readFileSync(f);
   if (f.endsWith(".html")) {   // the app's code sits in a { } block: add a read/write window onto its let/const (served copy only, never on disk)
-    const hook = "\nwindow.__T={get RATE(){return RATE},set RATE(v){RATE=v},get W(){return W},get P(){return P},get G(){return G},get BR(){return BR},get B(){return B},get MC(){return MC},get DKEYS(){try{return DKEYS}catch(e){}},get VER(){return VER},get HALT(){try{return HALT}catch(e){}},get LIVE(){try{return LIVE}catch(e){}},get KURT(){try{return KURT}catch(e){}},get mPill(){try{return mPill}catch(e){}},get exportData(){return exportData}};\n";
+    const hook = "\nwindow.__T={get RATE(){return RATE},set RATE(v){RATE=v},get W(){return W},get P(){return P},get G(){return G},get BR(){return BR},get B(){return B},get NOPE(){return NOPE},get MC(){return MC},get DKEYS(){try{return DKEYS}catch(e){}},get VER(){return VER},get HALT(){try{return HALT}catch(e){}},get LIVE(){try{return LIVE}catch(e){}},get KURT(){try{return KURT}catch(e){}},get mPill(){try{return mPill}catch(e){}},get exportData(){return exportData}};\n";
     body = body.toString("utf8").replace(/\n\}\n<\/script><\/body><\/html>\s*$/, hook + "}\n</script></body></html>");
   }
   r.writeHead(200, { "Content-Type": f.endsWith(".html") ? "text/html" : "application/octet-stream" }); r.end(body);
@@ -99,7 +99,7 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   try { diff = execSync("git diff --name-only 540beca -- index.html", { cwd: ROOT }).toString().trim(); } catch (e) { diff = "err"; }
   ok(diff === "", "9: index.html identical to 1.5.5 / main (" + diff + ")");
   const dev = fs.readFileSync(path.join(ROOT, "dev/index.html"), "utf8");
-  ok(dev.includes("const VER='1.6.1-dev3'"), "9: dev VER is 1.6.1-dev3");
+  ok(dev.includes("const VER='1.6.1-dev4'"), "9: dev VER is 1.6.1-dev4");
   ok(!dev.includes("#k="), "1: no #k= code in dev/index.html");
 }
 
@@ -133,7 +133,7 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   ok(!page.url().includes(KEY), "1: key never in the address");
   await tick(page, 2000);
   ok(st.puts.length === 1 && st.puts[0].key === KEY && st.puts[0].id === "kurt", "1: with the key a PUT to /p/kurt goes out (" + st.puts.length + ")");
-  ok(Object.keys(st.puts[0].body).sort().join() === "p,ratings,updatedAt,w", "1: PUT body has exactly 4 fields");
+  ok(Object.keys(st.puts[0].body).sort().join() === "nope,p,ratings,updatedAt,w", "1: PUT body has exactly 5 fields");
   ok(await page.evaluate(() => !__T.DKEYS.some((k) => /synckey|syncid|live|backups|schema|sync/.test(k))), "1: sync keys, ws_live, ws_backups not in DKEYS");
   await page.evaluate(() => localStorage.setItem("ws_live", "{}"));
   const [dl] = await Promise.all([page.waitForEvent("download"), page.evaluate(() => __T.exportData())]);
@@ -158,7 +158,7 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   ok(await page.locator('[data-gw="ann"]').isVisible(), "3: Gift › Who's it for lists the live person");
   ok((await kurtList(page, "ann")).length > 0 && (await kurtList(page)).length > 0, "3: lists for live people not empty");
   const cached = await page.evaluate(() => JSON.parse(localStorage.getItem("ws_live")));
-  ok(cached && cached.ann && cached.ann.updatedAt === "2026-12-12T11:00:00Z" && Object.keys(cached.ann).sort().join() === "name,p,ratings,updatedAt,w,id".split(",").sort().join(), "3: ws_live cached");
+  ok(cached && cached.ann && cached.ann.updatedAt === "2026-12-12T11:00:00Z" && Object.keys(cached.ann).sort().join() === "name,nope,p,ratings,updatedAt,w,id".split(",").sort().join(), "3: ws_live cached");
   ok(!(await ls(page, "ws_live") || "").includes(KEY), "3: no key in cache");
   await ctx.close();
   // offline with the cache
@@ -315,7 +315,7 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   const seed = { ws_brate: JSON.stringify(ratesA), ws_custom: '["marker-one"]', ws_synckey: KEY, ws_syncid: "kurt", ws_syncn: "Kurt" };
   let { page, ctx, st } = await open("/dev/index.html", { seed, standalone: true });
   let bk = JSON.parse(await ls(page, "ws_backups") || "[]");
-  ok(bk.length === 1 && bk[0].reason === "before update to 1.6.1-dev3" && bk[0].data.ws_brate === seed.ws_brate && bk[0].data.ws_custom === seed.ws_custom, "8: first run of dev2 on 1.5.5 data makes copy #1");
+  ok(bk.length === 1 && bk[0].reason === "before update to 1.6.1-dev4" && bk[0].data.ws_brate === seed.ws_brate && bk[0].data.ws_custom === seed.ws_custom, "8: first run of dev2 on 1.5.5 data makes copy #1");
   ok(!JSON.stringify(bk).includes(KEY) && !("ws_synckey" in bk[0].data) && !("ws_backups" in bk[0].data), "8: copy holds data keys only, no sync key");
   ok(await ls(page, "ws_schema") === "2", "8: ws_schema set");
   ok(await ls(page, "ws_brate") === seed.ws_brate && await ls(page, "ws_custom") === seed.ws_custom, "8: data unchanged by the update");
@@ -404,18 +404,18 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   await page.click("#newsBtn");
   ok(await page.locator("#whatsnew").isVisible(), "7: opens on tap");
   const heads = await page.evaluate(() => [...document.querySelectorAll("#whatsnew > h3, #whatsnew > details > summary")].map((e) => e.textContent.trim()));
-  ok(heads.join("|") === "1.6.1-dev3 (dev build)|1.6.1-dev2 (dev build)|1.5.5|1.5.4|1.5.3|1.5.2|1.4.1|1.3.1|1.2.1|1.1.2|1.0.1", "7: one heading per version, newest first, dev label (" + heads.join("|") + ")");
+  ok(heads.join("|") === "1.6.1-dev4 (dev build)|1.6.1-dev3 (dev build)|1.6.1-dev2 (dev build)|1.5.5|1.5.4|1.5.3|1.5.2|1.4.1|1.3.1|1.2.1|1.1.2|1.0.1", "7: one heading per version, newest first, dev label (" + heads.join("|") + ")");
   ok(await page.evaluate(() => [...document.querySelectorAll("#whatsnew details")].every((d) => !d.open)), "7: older versions folded");
-  ok(await page.evaluate(() => document.querySelectorAll("#whatsnew > ul li").length) === 4, "7: newest (dev3) shows its 4 items");
+  ok(await page.evaluate(() => document.querySelectorAll("#whatsnew > ul li").length) === 1, "7: newest (dev4) shows its 1 item");
   await page.click('#whatsnew details:has(summary:text-is("1.5.2")) summary');
-  ok(await page.evaluate(() => document.querySelectorAll('#whatsnew details:nth-of-type(5) li').length) === 6, "7: 1.5.2 holds its 6 items");
+  ok(await page.evaluate(() => document.querySelectorAll('#whatsnew details:nth-of-type(6) li').length) === 6, "7: 1.5.2 holds its 6 items");
   const all = await page.evaluate(() => [...document.querySelectorAll("#whatsnew li")].map((l) => l.textContent));
   ok(all.some((t) => t.startsWith("1.5.5: New this week only counts")) && all.some((t) => t.startsWith("1.5.4:")) && all.some((t) => t.startsWith("1.5.3:")), "7: existing 1.5.x wording kept");
   const order = await page.evaluate(() => [...document.querySelectorAll("#v-more > .card h2, #v-more > .card > details > summary, #newsBtn > span:first-child")].map((e) => e.textContent.trim().replace(/\s+/g, " ")));
-  ok(order.join("|") === "Home state|Appearance|Your data|Add to Home Screen|Where prices come from|What’s new|Version 1.6.1 DEV3", "Kurt3: More order (" + order.join("|") + ")");
+  ok(order.join("|") === "Home state|Appearance|Your data|Add to Home Screen|Where prices come from|What’s new|Version 1.6.1 DEV4", "Kurt3: More order (" + order.join("|") + ")");
   ok(await page.evaluate(() => !document.querySelector("#v-more .card:not(:has(#whatsnew)) details[open]")), "Kurt3: Where prices come from folded");
   ok(await page.locator("#lastBk").innerText().then((t) => t.includes("never")), "Kurt3: last backup 'never' before any Back up");
-  ok(await page.locator("#bkBox").innerText().then((t) => t.includes("before update to 1.6.1-dev3")), "Kurt3: saved copies listed");
+  ok(await page.locator("#bkBox").innerText().then((t) => t.includes("before update to 1.6.1-dev4")), "Kurt3: saved copies listed");
   ok(st.errors.length === 0, "7: no page errors " + st.errors);
   await ctx.close();
 }
@@ -460,6 +460,46 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   await page.evaluate(() => { localStorage.removeItem("ws_syncid"); go("gift"); });
   ok((await page.locator('[data-gw="kurt"]').count()) === 1, "dev3: other copies still show Kurt");
   ok(st.errors.length === 0, "dev3: no page errors " + st.errors);
+  await ctx.close();
+}
+
+// ===== dev4: Not interested
+{
+  const { page, ctx, st } = await open("/dev/index.html", { standalone: true });
+  const gift = (who) => page.evaluate((who) => { __T.G.who = who; __T.G.cat = "whisky"; __T.G.budget = 50; __T.G.hunt = false; return giftList("whisky").map((x) => x.b.id); }, who);
+  const top = (await gift("me"))[0];
+  const probeId = await page.evaluate((top) => { const b = __T.B.find((x) => x.id === top); const bk = wbuckets(b)[0]; const o = __T.B.find((x) => x.id !== top && wbuckets(x).includes(bk)); return o.id; }, top);
+  const snap = () => page.evaluate((id) => { __T.MC.clear(); return { r: JSON.stringify(__T.RATE), m: matchW(__T.B.find((x) => x.id === id), __T.W, __T.RATE).m }; }, probeId);
+  const before = await snap();
+  await page.evaluate((id) => { go("check"); pick(__T.B.find((x) => x.id === id)); }, top);
+  ok((await page.locator("#nopeBtn").innerText()).trim() === "Not interested", "dev4: button shows on the detail card");
+  await page.click("#nopeBtn");
+  ok(!!JSON.parse(await ls(page, "ws_nope"))[top], "dev4: tap saves to ws_nope");
+  ok((await page.locator("#nopeBtn").innerText()).includes("undo"), "dev4: button shows it is on");
+  ok(!(await gift("me")).includes(top), "dev4: never a gift pick for Me");
+  const after = await snap();
+  ok(after.r === before.r && after.m === before.m, "dev4: not a rating, similar bottles unchanged");
+  await page.click("#backList");
+  for (let k = 0; k < 20 && await page.locator("#qfMore").count(); k++) await page.evaluate(() => document.getElementById("qfMore").click());
+  const rows = await page.evaluate(() => [...document.querySelectorAll("#qf li[data-id]")].map((l) => [l.dataset.id, l.innerText]));
+  const i = rows.findIndex((r) => r[0] === top);
+  ok(i >= 0 && i === rows.length - 1 && /Not interested/.test(rows[i][1]), "dev4: Check puts it last, marked (" + i + "/" + rows.length + ")");
+  const [dl] = await Promise.all([page.waitForEvent("download"), page.evaluate(() => __T.exportData())]);
+  ok(fs.readFileSync(await dl.path(), "utf8").includes("ws_nope"), "dev4: Back up file includes Not interested");
+  await page.evaluate((id) => { go("check"); pick(__T.B.find((x) => x.id === id)); }, top);
+  await page.click("#nopeBtn");
+  ok(!(JSON.parse((await ls(page, "ws_nope")) || "{}"))[top] && (await gift("me")).includes(top), "dev4: undo brings it back");
+  ok(st.errors.length === 0, "dev4: no page errors " + st.errors);
+  await ctx.close();
+}
+{ // Kurt's marks reach other phones
+  const { page, ctx, st } = await open("/dev/index.html");
+  const g = () => page.evaluate(() => { __T.G.who = "kurt"; __T.G.cat = "whisky"; __T.G.budget = 100; __T.G.hunt = true; return giftList("whisky").map((x) => x.b.id); });
+  const pickId = (await g())[0];
+  await page.evaluate((id) => { const k = __T.KURT; __T.LIVE.kurt = { id: "kurt", name: "Kurt", updatedAt: "2099-01-01T00:00:00Z", w: k.w, p: k.p, ratings: {}, nope: { [id]: 1 } }; }, pickId);
+  const ids2 = await g();
+  ok(!ids2.includes(pickId) && ids2.length > 0, "dev4: a bottle Kurt marked is never a gift for Kurt on another phone");
+  ok(st.errors.length === 0, "dev4: no page errors (viewer) " + st.errors);
   await ctx.close();
 }
 

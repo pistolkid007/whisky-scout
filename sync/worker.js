@@ -11,7 +11,9 @@ const ORIGIN_OK = 'https://pistolkid007.github.io';
 const MAX_BYTES = 128 * 1024;
 const GAP_MS = 5 * 60 * 1000;
 const ID_RE = /^[a-z0-9-]{1,24}$/;
-const EMPTY = () => ({ updatedAt: '', w: null, p: null, ratings: {} });
+const EMPTY = () => ({ updatedAt: '', w: null, p: null, ratings: {}, nope: {} });
+// Not interested ids (dev4): a plain object of <= 2000 short ids, anything else becomes {}
+function nopeOf(x) { if (!isObj(x)) return {}; const k = Object.keys(x); if (k.length > 2000 || k.some((id) => id.length > 64)) return {}; const o = {}; for (const id of k) o[id] = 1; return o; }
 
 function cors(req, extra) {
   const h = Object.assign({ 'Cache-Control': 'no-cache', Vary: 'Origin' }, extra || {});
@@ -58,7 +60,7 @@ const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
 function slim(b) {
   if (!isObj(b) || typeof b.updatedAt !== 'string') return null;
   if (!isObj(b.w) || !isObj(b.p) || !isObj(b.ratings)) return null;
-  return { updatedAt: b.updatedAt, w: b.w, p: b.p, ratings: b.ratings }; // only the 4 fields are kept
+  return { updatedAt: b.updatedAt, w: b.w, p: b.p, ratings: b.ratings, nope: nopeOf(b.nope) }; // only these 5 fields are kept
 }
 async function load(env, id) {
   const raw = await env.SYNC.get('p:' + id);
@@ -97,7 +99,7 @@ export default {
 
     if (req.method === 'GET') {
       const { data } = await load(env, id);
-      return reply(req, 200, { updatedAt: data.updatedAt, w: data.w, p: data.p, ratings: data.ratings });
+      return reply(req, 200, { updatedAt: data.updatedAt, w: data.w, p: data.p, ratings: data.ratings, nope: isObj(data.nope) ? data.nope : {} });
     }
     if (req.method !== 'PUT') return reply(req, 405, { error: 'method not allowed' }, { Allow: 'GET, PUT, OPTIONS' });
 

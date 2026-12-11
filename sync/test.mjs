@@ -24,7 +24,7 @@ const age = (env, id) => { const k = 'p:' + id; const rec = JSON.parse(env.SYNC.
   const r = await call(env, 'GET', { headers: { Origin: GH } });
   const j = await r.json();
   ok(r.status === 200, 'GET /p/kurt 200');
-  ok(JSON.stringify(Object.keys(j).sort()) === '["p","ratings","updatedAt","w"]', 'GET exact 4 keys');
+  ok(JSON.stringify(Object.keys(j).sort()) === '["nope","p","ratings","updatedAt","w"]', 'GET exact 5 keys');
   ok(j.updatedAt === '' && j.w === null && j.p === null && Object.keys(j.ratings).length === 0, 'empty values');
   ok(r.headers.get('content-type').includes('application/json'), 'json type');
   ok(r.headers.get('cache-control') === 'no-cache', 'no-cache');
@@ -101,7 +101,7 @@ for (const s of [undefined, '', 'not json', '[]']) {
   ok(r.headers.get('access-control-allow-origin') === GH, 'CORS on PUT');
   const j = await (await call(env, 'GET')).json();
   ok(j.updatedAt === '2026-12-10T10:00:00Z' && j.ratings.b0.h === 4.5, 'GET returns what was put');
-  ok(JSON.stringify(Object.keys(j).sort()) === '["p","ratings","updatedAt","w"]', 'still 4 keys, extra dropped');
+  ok(JSON.stringify(Object.keys(j).sort()) === '["nope","p","ratings","updatedAt","w"]', 'still 5 keys, extra dropped');
   ok(!JSON.stringify([...env.SYNC.m.values()]).includes('evil'), 'extra field not stored');
   ok(!JSON.stringify([...env.SYNC.m.values()]).includes(KEY), 'key not stored');
   const n = env.SYNC.puts;
@@ -156,6 +156,24 @@ for (const s of [undefined, '', 'not json', '[]']) {
   ok((await call(env, 'DELETE', { headers: { 'X-Sync-Key': KEY } })).status === 405, '405 DELETE');
   ok((await call(env, 'GET', { path: 'whoami', headers: {} })).status === 401 && (await call(env, 'PUT', { path: 'p', body: '{}' })).status === 405, '405 PUT /p');
   ok(env.SYNC.puts === 0, 'nothing written by bad requests');
+}
+// dev4: Not interested ids
+{
+  const env = mkenv();
+  env.SYNC.m.set('p:kurt', JSON.stringify({ data: { updatedAt: '2026-12-10T09:00:00Z', w: { v: 1 }, p: { v: 1 }, ratings: {} }, serverAt: 0 }));
+  const j0 = await (await call(env, 'GET')).json();
+  ok(JSON.stringify(j0.nope) === '{}' && Object.keys(j0).length === 5, 'dev4: record saved before dev4 returns nope:{}');
+  const env2 = mkenv();
+  ok((await put(env2, body('2026-12-10T10:00:00Z', 1, { nope: { wt101: 1, b9: '2026' } }), KEY, { Origin: GH })).status === 204, 'dev4: PUT with nope 204');
+  const j = await (await call(env2, 'GET')).json();
+  ok(JSON.stringify(j.nope) === '{"wt101":1,"b9":1}', 'dev4: nope round-trips as ids ' + JSON.stringify(j.nope));
+  const env3 = mkenv();
+  await put(env3, body('2026-12-10T10:00:00Z', 1, { nope: ['a', 'b'] }), KEY, { Origin: GH });
+  ok(JSON.stringify((await (await call(env3, 'GET')).json()).nope) === '{}', 'dev4: array nope stored as {}');
+  const big = {}; for (let i = 0; i < 3000; i++) big['x' + i] = 1;
+  const env4 = mkenv();
+  await put(env4, body('2026-12-10T10:00:00Z', 1, { nope: big }), KEY, { Origin: GH });
+  ok(JSON.stringify((await (await call(env4, 'GET')).json()).nope) === '{}', 'dev4: 3000-key nope stored as {}');
 }
 console.log(`whisky-scout sync test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
