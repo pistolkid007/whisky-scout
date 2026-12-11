@@ -498,7 +498,7 @@ ml_shandy|Leinenkugel Summer Shandy|Leinenkugel|Shandy|C|8.49|2|5.6|lemonade,swe
 ml_dfh60r|Dogfish Head 60 Minute (retail)|Dogfish Head|IPA|C|10.04|2|7.2|citrus,bitter|abcfws $12.99 reg / 6x12
 `;
 {
-const VER='1.6.1-dev2';const SCHEMA=2;const HOSTED=!(window.claude&&typeof window.claude.use==='function');let FIRST=true;try{FIRST=!localStorage.getItem('ws_settings')}catch(e){}
+const VER='1.6.1-dev3';const SCHEMA=2;const HOSTED=!(window.claude&&typeof window.claude.use==='function');let FIRST=true;try{FIRST=!localStorage.getItem('ws_settings')}catch(e){}
 const DKEYS=['ws_settings','ws_sight','ws_profile','ws_wprofile','ws_brate','ws_custom','ws_people','ws_menu_look'];
 const STANDALONE=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}})();
 const SYNC_BASE='https://whisky-scout-sync.kurt-kuklewicz.workers.dev',BK_MAX=2000000;
@@ -682,11 +682,12 @@ let P=JSON.parse(JSON.stringify(PROF0));try{const x=JSON.parse(localStorage.getI
 let RATE={};try{RATE=JSON.parse(localStorage.getItem('ws_brate')||'{}')||{}}catch(e){}
 let MV=0;const MC=new Map();
 function saveProfile(remote=true){if(haltGuard())return;syncSoon();P.updatedAt=new Date().toISOString();MV++;MC.clear();try{localStorage.setItem('ws_profile',JSON.stringify(P))}catch(e){}if(remote&&db){db.doc('profile/beer').set(JSON.parse(JSON.stringify(P))).catch(()=>{})}}
-function learnedFrom(R,bk){let x=0;for(const r of Object.values(R||{}))if(r&&r.bk===bk)x+=(rv(r)-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
+function learnedFrom(R,bk){let x=0;for(const r of Object.values(R||{}))if(r&&r.bk===bk)x+=(rv(r)-3)*0.4;return Math.max(-2,Math.min(2,x))}
 function learned(bk){return learnedFrom(RATE,bk)}
+function rMatch(r,who){const A=[0,15,35,55,75,95],v=rv(r),lo=Math.floor(v),hi=Math.ceil(v);return{m:Math.round(A[lo]+(v-lo)*(A[hi]-A[lo])),why:(who||'You')+' rated it '+v+'\u2605'}}
 function match(b){if(MC.has(b))return MC.get(b);let out;
   const r=RATE[b.id];
-  if(r){const A=[0,15,35,55,75,95],v=rv(r),lo=Math.floor(v),hi=Math.ceil(v);out={m:Math.round(A[lo]+(v-lo)*(A[hi]-A[lo])),why:'You rated it '+v+'\u2605'}}
+  if(r){out=rMatch(r)}
   else out=b.kind==='s'?matchW(b,W,RATE):matchB(b,P,RATE);
   MC.set(b,out);return out}
 const mPill=b=>{const x=match(b);return x.m==null?'<span class="mt">Match —</span>':`<span class="mt" style="color:${x.m>=75?'var(--buy)':x.m>=50?'var(--ink)':'var(--mute)'}">Match ${x.m}%</span>`};
@@ -980,7 +981,7 @@ function renderMore(){
   $('whatsnew').innerHTML=V.map((x,k)=>{const h=esc(x.v)+(x.dev?' (dev build)':'');return k===0?`<h3 class="h3" style="margin:0">${h}</h3>${ul(x.items)}`:`<details style="margin-top:8px"><summary class="small" style="min-height:36px;display:flex;align-items:center">${h}</summary>${ul(x.items,1)}</details>`}).join('');
   renderData();
 }
-function newsList(){return[{v:'1.6.1-dev2',dev:1,items:['Rate with a slider in half stars (0.5 to 5). Just tapping the slider no longer saves a rating, and a Clear rating button takes one back','Gift lists live people (Kurt included) when this copy can reach them, and falls back to the built-in Kurt when offline','In the Home Screen app, paste your sync key once in More under Your data to share your ratings','Safety copies: before an update changes your saved data, and before a Restore or Import, the app keeps a copy on this phone (the last 3). More shows them and restores any one','More is tidier: last backup date, saved copies, and this What’s new list behind a tap']},
+function newsList(){return[{v:'1.6.1-dev3',dev:1,items:['Your ratings now count: a bottle you rated shows your rating as its match, and anything rated 3 stars or less is never a gift pick','Ratings move similar bottles about 3 times more than before, so a few ratings visibly change your picks','← Gift takes you back to your gift list after you open a pick','On the copy synced as Kurt, Gift no longer shows both Me and Kurt']},{v:'1.6.1-dev2',dev:1,items:['Rate with a slider in half stars (0.5 to 5). Just tapping the slider no longer saves a rating, and a Clear rating button takes one back','Gift lists live people (Kurt included) when this copy can reach them, and falls back to the built-in Kurt when offline','In the Home Screen app, paste your sync key once in More under Your data to share your ratings','Safety copies: before an update changes your saved data, and before a Restore or Import, the app keeps a copy on this phone (the last 3). More shows them and restores any one','More is tidier: last backup date, saved copies, and this What’s new list behind a tap']},
   {v:'1.5.5',items:NEWS.slice(0,1)},{v:'1.5.4',items:NEWS.slice(1,2)},{v:'1.5.3',items:NEWS.slice(2,3)},{v:'1.5.2',items:NEWS.slice(3)},{v:'1.4.1',items:NEWS_141},{v:'1.3.1',items:NEWS_131},{v:'1.2.1',items:NEWS_121},{v:'1.1.2',items:NEWS_112},{v:'1.0.1',items:NEWS_OLD}]}
 $('newsBtn').onclick=()=>{const b=$('whatsnew'),o=b.hidden;b.hidden=!o;$('newsBtn').setAttribute('aria-expanded',String(o));$('newsCaret').textContent=o?'▾':'▸'};
 // Your data: sync key (Home Screen app only), last backup, saved copies
@@ -1012,7 +1013,8 @@ $('theme').onclick=e=>{const c=e.target.closest('[data-t]');if(c){S.theme=c.data
 function applyTheme(){document.documentElement.dataset.theme=S.theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}
 function rerender(){MC.clear();renderMore();renderYou();renderGift();renderQF();renderBrowse();renderLog();if(cur){const pv=$('price')?.value||'',cv=$('can')?.value||'';renderCheck();if(pv){$('price').value=pv;if(cv&&$('can'))$('can').value=cv;upd()}}}
 
-function go(v){if(v!=='check')markLook();if(v==='gift'){renderGift();liveFetch()}if(v==='you')renderYou();if(v==='more')renderData();if(v==='check')renderQF();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
+let GIFTBACK=null;
+function go(v){GIFTBACK=null;if(v!=='check')markLook();if(v==='gift'){renderGift();liveFetch()}if(v==='you')renderYou();if(v==='more')renderData();if(v==='check')renderQF();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
 
 function setFresh(){const el=$('fresh');if(META?.asOf)el.textContent='Prices '+fmtDate(META.asOf);else el.textContent='Catalog Dec 2026'}
@@ -1033,7 +1035,7 @@ const proofOf=b=>{const t=b.tags||[];return t.includes('cask strength')?'cs':(t.
 const W0={v:1,updatedAt:'',smoke:3,ss:2,malt:'either',casks:{oak:1,sherry:1},proof:'mid',likes:{speyside:3,highland:3,islay:3,islands:3,lowland:3,campbeltown:3,blendsc:3,bourbon:4,wheated:5,highrye:3,bib:5,craft:4,rye:3,irish:3,japanese:3},setMe:{speyside:1,highland:1,islay:1,islands:1,lowland:1,campbeltown:1,blendsc:1,highrye:1,rye:1,irish:1,japanese:1,smoke:1}};
 let W=JSON.parse(JSON.stringify(W0));try{if(!localStorage.getItem('ws_wprofile')&&S.prefs){[['wheated','wheated'],['BiB','bib'],['craft','craft']].forEach(([a,k])=>{if(!S.prefs[a])W.likes[k]=3})}}catch(e){}try{const x=JSON.parse(localStorage.getItem('ws_wprofile')||'null');if(x&&x.likes)W={...W,...x,likes:{...W.likes,...x.likes}}}catch(e){}
 function saveW(remote=true){if(haltGuard())return;syncSoon();W.updatedAt=new Date().toISOString();MC.clear();try{localStorage.setItem('ws_wprofile',JSON.stringify(W))}catch(e){}if(remote&&db)db.doc('profile/whisky').set(JSON.parse(JSON.stringify(W))).catch(()=>{})}
-function wlearnedFrom(R,bk){let x=0;for(const r of Object.values(R||{}))if(r&&r.wb&&r.wb.includes(bk))x+=(rv(r)-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
+function wlearnedFrom(R,bk){let x=0;for(const r of Object.values(R||{}))if(r&&r.wb&&r.wb.includes(bk))x+=(rv(r)-3)*0.4;return Math.max(-2,Math.min(2,x))}
 function wlearned(bk){return wlearnedFrom(RATE,bk)}
 function matchW(b,w,R){const bks=wbuckets(b);if(!bks.length)return{m:null,why:''};
   const like=Math.max(...bks.map(k=>Math.max(1,Math.min(5,(w.likes[k]||3)+(R?wlearnedFrom(R,k):0)))));const S_=(like-1)/4;
@@ -1079,17 +1081,17 @@ async function liveFetch(){if(!HOSTED||liveBusy)return;liveBusy=true;try{
 let G={who:'me',budget:50,cat:'either',hunt:false};
 function giftList(cat){cat=cat||G.cat;const me=G.who==='me',lv=me?null:liveGet(G.who),pe=PEOPLE.find(x=>x.id===G.who),rr=me?RATE:lv?lv.ratings:null;const pp=me?{w:W,p:P}:lv?{w:lv.w,p:lv.p}:pe?personProfiles(pe):{w:W,p:P};
   const out=[];
-  if(cat!=='beer')for(const b of B){const mm=matchW(b,pp.w,rr);if(mm.m==null)continue;if(rr&&rr[b.id]&&rv(rr[b.id])<=2)continue;
+  if(cat!=='beer')for(const b of B){const rt=rr&&rr[b.id];if(rt&&rv(rt)<=3)continue;const mm=rt?rMatch(rt,me?'You':'They'):matchW(b,pp.w,rr);if(mm.m==null)continue;
     let price=fair(b),hunt=false;if(b.alloc>=2){if(!G.hunt)continue;hunt=true;if(b.alloc>=3)price=Math.max(price,b.sec||price)}
     if(price>G.budget)continue;out.push({b,price,mm,hunt})}
-  if(cat!=='whisky')for(const b of BR){if((b.tags||[]).includes('breweryonly'))continue;const mm=matchB(b,pp.p,rr);if(mm.m==null)continue;if(rr&&rr[b.id]&&rv(rr[b.id])<=2)continue;const ml=/^ml_/.test(b.id),price=ml?beerFair4(b)*144/64:beerFair4(b);if(price>G.budget)continue;out.push({b,price,mm,hunt:false,pk:ml?'per 12-pack':'per 4-pack'})}
+  if(cat!=='whisky')for(const b of BR){if((b.tags||[]).includes('breweryonly'))continue;const rt=rr&&rr[b.id];if(rt&&rv(rt)<=3)continue;const mm=rt?rMatch(rt,me?'You':'They'):matchB(b,pp.p,rr);if(mm.m==null)continue;const ml=/^ml_/.test(b.id),price=ml?beerFair4(b)*144/64:beerFair4(b);if(price>G.budget)continue;out.push({b,price,mm,hunt:false,pk:ml?'per 12-pack':'per 4-pack'})}
   const sc=x=>{const val=x.b.kind==='s'?Math.min(10,value(x.b,x.price/(1)))/10:0.6;const find=x.hunt?0.3:x.b.kind==='s'?(x.b.alloc===0?1:0.7):1;let s=0.7*x.mm.m/100+0.2*val+0.1*find;return s};const band=x=>x.b.kind==='s'&&x.price>=G.budget*0.5?1:0;
   return out.sort((a,b)=>(band(b)-band(a))||(sc(b)-sc(a)))}
 function giftRow(x,top){return`<li data-id="${esc(x.b.id)}"><span>${top?'<span class="pill" style="color:var(--buy);border-color:var(--buy);display:block;width:max-content;margin-bottom:3px">Top pick</span>':''}${esc(x.b.n)}${x.hunt?' <span class="pill" style="color:var(--fair);border-color:var(--fair)">Hunt</span>':''}<br><span class="small muted">${esc(x.mm.why)}</span></span><span class="p">${money(x.price)}<small>${x.b.kind==='b'?x.pk:x.hunt&&x.b.alloc>=3?'secondary':'fair '+esc(S.state)}</small><small>Match ${x.mm.m}%</small></span></li>`}
 function giftSec(title,L,n){const good=L.filter(x=>x.mm.m>=60),st=L.filter(x=>x.mm.m<60).slice(0,4),top=good.slice(0,n);
   return`${title?`<h3 class="h3">${title}</h3>`:''}<ul class="res">${top.map((x,i)=>giftRow(x,i===0)).join('')||'<li class="empty">Nothing strong at this budget. Try a bigger budget'+(G.hunt?'':' or turn on “OK with a hunt”')+'.</li>'}</ul>${st.length&&top.length<n?`<details style="margin-top:6px"><summary class="small muted" style="min-height:40px;display:flex;align-items:center">Stretch picks (under 60% match)</summary><ul class="res">${st.map(x=>giftRow(x,false)).join('')}</ul></details>`:''}`}
-function renderGift(){const el=$('giftBox');if(!el)return;
-  el.innerHTML=`<div class="card"><h2>Who’s it for?</h2><div class="chips">${[['me','Me'],['kurt','Kurt'],...Object.values(LIVE).filter(x=>x.id!=='kurt').map(x=>[x.id,x.name]),...PEOPLE.map(p=>[p.id,p.name])].map(([k,l])=>`<button class="chip${G.who===k?' on':''}" data-gw="${esc(k)}">${esc(l)}</button>`).join('')}<button class="chip" id="gAdd">+ Person</button></div>
+function renderGift(){const el=$('giftBox');if(!el)return;if(G.who!=='me'&&G.who===lsGet('ws_syncid'))G.who='me';
+  el.innerHTML=`<div class="card"><h2>Who’s it for?</h2><div class="chips">${[['me','Me'],...(lsGet('ws_syncid')==='kurt'?[]:[['kurt','Kurt']]),...Object.values(LIVE).filter(x=>x.id!=='kurt'&&x.id!==lsGet('ws_syncid')).map(x=>[x.id,x.name]),...PEOPLE.map(p=>[p.id,p.name])].map(([k,l])=>`<button class="chip${G.who===k?' on':''}" data-gw="${esc(k)}">${esc(l)}</button>`).join('')}<button class="chip" id="gAdd">+ Person</button></div>
   ${G.who==='me'?'<p class="small muted" style="margin:6px 0 0">Uses your live whisky and beer profiles, so edits in You show up here.</p>':G.who==='kurt'?'<p class="small muted" style="margin:6px 0 0">Kurt’s whisky and beer tastes ('+(liveGet('kurt')===KURT?'built in':'live list')+'). Shopping for Kurt? Start here.</p>':LIVE[G.who]?'<p class="small muted" style="margin:6px 0 0">'+esc(LIVE[G.who].name)+'’s live list.</p>':`<p class="small" style="margin:6px 0 0"><a href="#" id="gEdit" class="lnk btn" style="display:inline-flex;align-items:center;min-height:40px;text-decoration:none">✎ Edit ${esc((PEOPLE.find(p=>p.id===G.who)||{}).name||'')}</a></p>`}
   <h3 class="h3">Budget</h3><div class="chips">${[25,50,100].map(v=>`<button class="chip${G.budget===v?' on':''}" data-gb="${v}">$${v} or less</button>`).join('')}<input id="gCustom" inputmode="decimal" placeholder="Custom $" style="width:110px;min-height:36px;padding:6px 10px" value="${[25,50,100].includes(G.budget)?'':G.budget}"></div>
   <h3 class="h3">What</h3><div class="chips">${[['either','Either'],['whisky','Whisky'],['beer','Beer']].map(([k,l])=>`<button class="chip${G.cat===k?' on':''}" data-gc="${k}">${l}</button>`).join('')}</div><div class="sw" id="gHunt" role="switch" aria-checked="${G.hunt}" tabindex="0"><span>OK with a hunt<br><span class="small muted">Includes allocated bottles, priced at what they really go for.</span></span><i></i></div></div>
@@ -1099,7 +1101,7 @@ function renderGift(){const el=$('giftBox');if(!el)return;
   el.querySelectorAll('[data-gc]').forEach(c=>c.onclick=()=>{G.cat=c.dataset.gc;renderGift()});
   $('gHunt').onclick=()=>{G.hunt=!G.hunt;renderGift()};$('gCustom').onchange=e=>{const v=parseFloat(e.target.value);if(v>0){G.budget=Math.round(v);renderGift()}};
   $('gAdd').onclick=()=>editPerson(null);if($('gEdit'))$('gEdit').onclick=e=>{e.preventDefault();editPerson(PEOPLE.find(p=>p.id===G.who))};
-  el.querySelectorAll('li[data-id]').forEach(li=>li.onclick=()=>{go('check');pick(any(li.dataset.id))})}
+  el.querySelectorAll('li[data-id]').forEach(li=>li.onclick=()=>{const y=window.scrollY;go('check');GIFTBACK=y;pick(any(li.dataset.id))})}
 function editPerson(pe){const isNew=!pe;pe=pe?JSON.parse(JSON.stringify(pe)):{id:'p'+Date.now().toString(36),name:'',w:[],b:[],smoke:2,notes:''};
   $('addSheet').hidden=false;
   const draw=()=>{$('addBody').innerHTML=`<h2 style="margin:0 0 8px">${isNew?'New person':'Edit '+esc(pe.name)}</h2>
@@ -1139,7 +1141,7 @@ function renderQF(){const el=$('qf'),ch=$('qfChips');if(!el)return;QFS=S.mode===
   ch.innerHTML=QFS.map(([k,l])=>`<button class="chip${QF===k?' on':''}" data-qf="${k}">${l}</button>`).join('');
   ch.querySelectorAll('[data-qf]').forEach(c=>c.onclick=()=>{QF=QF===c.dataset.qf?'':c.dataset.qf;QN=60;cur=null;$('checkCard').innerHTML='';renderRecent();renderQF();window.scrollTo(0,0)});
   if($('q').value.trim()){el.innerHTML='';return}
-  if(cur){el.innerHTML='<button class="btn" id="backList" style="margin-top:8px;min-height:40px">← All '+(S.mode==='b'?'beers':'bottles')+'</button>';$('backList').onclick=()=>{cur=null;$('checkCard').innerHTML='';renderRecent();renderTH();renderQF();requestAnimationFrame(()=>window.scrollTo(0,LISTY||0))};return}
+  if(cur){el.innerHTML='<button class="btn" id="backList" style="margin-top:8px;min-height:40px">'+(GIFTBACK!=null?'← Gift':'← All '+(S.mode==='b'?'beers':'bottles'))+'</button>';$('backList').onclick=()=>{if(GIFTBACK!=null){const y=GIFTBACK;cur=null;$('checkCard').innerHTML='';go('gift');requestAnimationFrame(()=>window.scrollTo(0,y));return}cur=null;$('checkCard').innerHTML='';renderRecent();renderTH();renderQF();requestAnimationFrame(()=>window.scrollTo(0,LISTY||0))};return}
   const band=b=>{const m=match(b).m;return m==null?-1:Math.round(m/5)};
   const all=(S.mode==='b'?BR:B).filter(b=>!QF||qfMatch(b,QF)).sort((x,y)=>band(y)-band(x)||((x.alloc||0)-(y.alloc||0))||listPrice(x)-listPrice(y));
   const L=all.slice(0,QN);
