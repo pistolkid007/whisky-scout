@@ -33,6 +33,7 @@ input:focus,select:focus,button:focus-visible{outline:2px solid var(--acc);outli
 .chip{flex:none;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--card);cursor:pointer;white-space:nowrap;font-size:14px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+body.halt #v-you,body.halt #stars,body.halt #rateClear{pointer-events:none;opacity:.5}
 </style>
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png"><link rel="manifest" href="manifest.json"></head>
 <body>
@@ -117,11 +118,16 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:7px 4px;b
   <section class="view" id="v-more">
     <div class="card"><h2>Home state</h2><button class="btn" id="stateBtn" style="width:100%;text-align:left"><span id="stateRow"></span></button><p class="small muted" style="margin:8px 0 0">Sets the fair-price line. State factors are estimates from tax type: NH ×0.95, control states ×1.00 (PA ×1.08), most states ×1.10, high-tax states ×1.20.</p></div>
     <div class="card"><h2>Appearance</h2><div class="chips" id="theme"></div></div>
-    <div class="card"><h2>Your data</h2><p class="small muted" id="dataNote" style="margin:0 0 8px">Profiles and ratings sync to your Claude account. Sightings and people also save on this phone.</p><div class="pricerow"><button class="btn" id="expBtn" style="flex:1">Back up</button><label class="btn" style="flex:1;display:flex;align-items:center;justify-content:center">Restore<input id="impIn" type="file" accept="application/json,.json" hidden></label></div></div>
+    <div class="card"><h2>Your data</h2><p class="small muted" id="dataNote" style="margin:0 0 8px">Profiles and ratings sync to your Claude account. Sightings and people also save on this phone.</p>
+      <div id="keyBox" hidden style="margin:0 0 12px"></div>
+      <div class="pricerow"><button class="btn" id="expBtn" style="flex:1">Back up</button><label class="btn" style="flex:1;display:flex;align-items:center;justify-content:center">Restore<input id="impIn" type="file" accept="application/json,.json" hidden></label></div>
+      <p class="small muted" id="lastBk" style="margin:8px 0 0"></p>
+      <h3 class="h3" style="margin-top:14px">Saved copies on this phone</h3><div id="bkBox" class="small"></div></div>
     <div class="card" id="hsCard"><h2>Add to Home Screen</h2><p class="small" style="margin:0">iPhone: open this page in Safari (signed in to claude.ai), tap the Share button, scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>.</p></div>
-    <div class="card"><h2>Where prices come from</h2>
-      <p class="small" style="margin:0">Bottles marked with a state source (NC ABC, Idaho, Utah, VA ABC) come from published control-state price lists. Everything marked <b>est.</b> is a starting estimate and gets replaced by the monthly refresh or by your own sightings. Taste and demand scores are a consensus estimate, not copied critic scores. Secondary values are rough.</p></div>
-    <div class="card"><h2>Version <span id="ver"></span></h2><div id="whatsnew" class="small"></div></div>
+    <div class="card"><details><summary class="btn" style="display:flex;align-items:center;font-family:'Barlow Condensed',Inter,sans-serif;font-size:20px">Where prices come from</summary>
+      <p class="small" style="margin:8px 0 0">Bottles marked with a state source (NC ABC, Idaho, Utah, VA ABC) come from published control-state price lists. Everything marked <b>est.</b> is a starting estimate and gets replaced by the monthly refresh or by your own sightings. Taste and demand scores are a consensus estimate, not copied critic scores. Secondary values are rough.</p></details></div>
+    <div class="card"><button class="btn" id="newsBtn" aria-expanded="false" style="width:100%;text-align:left;display:flex;justify-content:space-between;align-items:center"><span>What’s new</span><span id="newsCaret">▸</span></button><div id="whatsnew" class="small" hidden style="margin-top:10px"></div></div>
+    <div class="card"><h2>Version <span id="ver"></span></h2></div>
     <p class="small muted" style="text-align:center;margin:8px 0 16px">Prices are estimates. Not affiliated with any store, brewery or state agency.</p>
   </section>
 </div>
@@ -492,7 +498,52 @@ ml_shandy|Leinenkugel Summer Shandy|Leinenkugel|Shandy|C|8.49|2|5.6|lemonade,swe
 ml_dfh60r|Dogfish Head 60 Minute (retail)|Dogfish Head|IPA|C|10.04|2|7.2|citrus,bitter|abcfws $12.99 reg / 6x12
 `;
 {
-const VER='1.5.5';const HOSTED=!(window.claude&&typeof window.claude.use==='function');let FIRST=true;try{FIRST=!localStorage.getItem('ws_settings')}catch(e){}
+const VER='1.6.1-dev2';const SCHEMA=2;const HOSTED=!(window.claude&&typeof window.claude.use==='function');let FIRST=true;try{FIRST=!localStorage.getItem('ws_settings')}catch(e){}
+const DKEYS=['ws_settings','ws_sight','ws_profile','ws_wprofile','ws_brate','ws_custom','ws_people','ws_menu_look'];
+const STANDALONE=(()=>{try{return navigator.standalone===true||matchMedia('(display-mode: standalone)').matches}catch(e){return false}})();
+const SYNC_BASE='https://whisky-scout-sync.kurt-kuklewicz.workers.dev',BK_MAX=2000000;
+const lsGet=k=>{try{return localStorage.getItem(k)||''}catch(e){return ''}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+function rv(r){return typeof r.h==='number'?r.h:r.s}
+// ---- Safety copies (on this phone only): the last 3, saved before stored data is changed by a new version, a Restore or an Import
+let HALT=false;
+function bkList(){try{const a=JSON.parse(localStorage.getItem('ws_backups')||'[]');return Array.isArray(a)?a.filter(x=>x&&x.data&&typeof x.data==='object'):[]}catch(e){return []}}
+function lsUsed(skip){let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k===skip)continue;n+=k.length+(localStorage.getItem(k)||'').length}}catch(e){}return n}
+function bkSave(reason){try{const data={};DKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v!=null)data[k]=v});
+  const rec={at:new Date().toISOString(),reason,ver:VER,size:JSON.stringify(data).length,data};
+  let list=[rec,...bkList()].slice(0,3);const base=lsUsed('ws_backups')+'ws_backups'.length;
+  while(list.length>1&&base+JSON.stringify(list).length>BK_MAX)list.pop();
+  if(base+JSON.stringify(list).length>BK_MAX)return false;
+  const txt=JSON.stringify(list);localStorage.setItem('ws_backups',txt);return localStorage.getItem('ws_backups')===txt}catch(e){return false}}
+function enterHalt(){if(HALT)return;HALT=true;try{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(this===window.localStorage&&DKEYS.includes(k))return;return o.call(this,k,v)}}catch(e){}
+  document.addEventListener('DOMContentLoaded',haltBanner);if(document.body)haltBanner()}
+function haltBanner(){if(!document.body||document.getElementById('haltBar'))return;document.body.classList.add('halt');const d=document.createElement('div');d.id='haltBar';d.setAttribute('role','alert');
+  d.style.cssText='position:sticky;top:0;z-index:99;background:#b8332c;color:#fff;padding:10px 14px;font-size:14px';
+  d.innerHTML='Not saved: backup failed. Couldn’t save a safety copy, so nothing was changed and edits are switched off. Use Back up (file) in More, then <button id="haltRetry" style="min-height:36px;padding:0 12px;margin-left:6px">Retry</button>';document.body.insertBefore(d,document.body.firstChild);document.getElementById('haltRetry').onclick=()=>location.reload()}
+function haltGuard(){if(!HALT)return false;haltBanner();return true}
+try{if(localStorage.getItem('ws_settings')){if((+localStorage.getItem('ws_schema')||0)<SCHEMA){if(bkSave('before update to '+VER))localStorage.setItem('ws_schema',String(SCHEMA));else enterHalt()}}else localStorage.setItem('ws_schema',String(SCHEMA))}catch(e){}
+// ---- Sync sender (Home Screen app only; needs the key pasted in More)
+function syncKey(){return lsGet('ws_synckey')}
+function slimR(R){const o={};for(const[id,r]of Object.entries(R||{})){if(!r||typeof r.s!=='number')continue;const x={s:r.s,bk:r.bk||''};if(typeof r.h==='number')x.h=r.h;if(r.wb)x.wb=r.wb;o[id]=x}return o}
+function hash32(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return s.length+':'+(h>>>0)}
+let syncT=null,syncTry=0,syncClr=0,syncMsg='';
+function syncSoon(ms){if(!HOSTED||HALT||!syncKey())return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),ms==null?5000:ms)}
+function syncCount(add){const d=new Date(),day=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();let c={d:day,n:0};try{const x=JSON.parse(localStorage.getItem('ws_synccount')||'null');if(x&&x.d===day)c=x}catch(e){}if(add){c.n++;lsSet('ws_synccount',JSON.stringify(c))}return c.n}
+function syncNote(m){syncMsg=m;try{renderSyncLine()}catch(e){}}
+async function syncNow(confirmN){const key=syncKey(),id=lsGet('ws_syncid');if(!HOSTED||HALT||!key||!id||syncCount(0)>=20)return;
+  const rest={w:W,p:P,ratings:slimR(RATE)},sig=hash32(JSON.stringify(rest));if(sig===lsGet('ws_syncsent')||sig===lsGet('ws_syncdecl'))return;
+  const hd={'X-Sync-Key':key,'Content-Type':'application/json'};if(confirmN!=null)hd['X-Confirm-Fewer']=String(confirmN);
+  let r;try{r=await fetch(SYNC_BASE+'/p/'+id,{method:'PUT',headers:hd,body:JSON.stringify({updatedAt:new Date().toISOString(),...rest})})}catch(e){return}
+  if(r.status===429){if(++syncTry<=3)syncSoon(((+r.headers.get('Retry-After')||300)+2)*1000);return}
+  syncTry=0;
+  if(r.status===409){let j={};try{j=await r.json()}catch(e){}
+    if(j.error==='fewer'&&confirmN==null){const st=+j.stored,se=+j.sent;
+      if(syncClr>0&&st-se<=syncClr)return syncNow(st);
+      if(confirm('The live list has '+st+' ratings and this phone has '+se+'. Replace the live list with the '+se+'?'))return syncNow(st);
+      lsSet('ws_syncdecl',sig);syncNote('Not sent: waiting for you')}
+    return}
+  if(r.status===204||r.ok){syncCount(1);lsSet('ws_syncsent',sig);lsDel('ws_syncdecl');lsSet('ws_syncat',new Date().toISOString());syncClr=0;syncNote('')}}
 const NEWS=['1.5.5: New this week only counts beers first seen in the last 7 days, even if the brewery still tags them New, and a brewery’s first menu load no longer counts as new','1.5.4: brewery menus and prices reload each time you come back to the app, so new cans show up without closing it. The Brewery menus card shows when menus last loaded, with a Reload now link','1.5.3: Gift has Kurt built in. Pick Kurt to see gifts he’d actually like','1.5.2: removed the row of recently viewed bottles and beers under the filters','10 more breweries in Brewery menus: Lamplighter, Aeronaut and the Sam Adams Brewery (MA); Stark, 603, Throwback and Sea Dog (NH); Maine Beer Co, Bissell Brothers and Allagash (ME)','Stark Brewing has its full can list with to-go prices; the others show their lineup with styles so Match works, and prices fill in as they are found','Beer mode has its own filters: Dank & piney, Juicy & hazy, Light & crisp, Big & heavy, Dark & roasty, Sour & fruity, Sweet / dessert, sorted by your match','Filtering hides the Brewery menus card so your results come right up','New this week shows only real brewery drops: beers added since Dec 5, plus anything the brewery itself tags New'];
 const NEWS_141=['Real phone app: add it to your Home Screen from Safari for its own icon and full-screen launch','Check opens on every bottle (or beer), best match first; search and Budget/Shelf/Sought/Allocated/Unicorn filters stay pinned while you scroll','Gift: best picks for you or a saved person at $25, $50, $100 or your own budget, whisky and beer listed separately','You tab: separate Whisky and Beer profiles. Whisky covers smoke/peat, sweet vs spicy, single malt vs blend, casks, proof and every Scotch region explained','Match % on every bottle and beer, and you can rate both 1\u20135\u2605 to tune it','Beer profile adds light vs heavy and light lagers, American lagers and summery beers, with well-known examples','About 80 more bottles (Scotch from every region, more bourbon, Irish and Japanese) and 18 mainstream beers','5 themes: Dark, Light, Hoth, Cockpit, Coach','First-open setup, plus Back up / Restore of your data in More','Designer and reviewer pass: bigger tap targets, readable verdict colors in every theme, many fixes']
 const NEWS_D4=['Check opens on the full list of bottles (or beers), best match first, with Budget/Shelf/Sought/Allocated/Unicorn filters','Tap a bottle for the verdict; ← All bottles takes you back','Home Screen icon (see More for setup)','Search and filters stay pinned while you scroll; ← back returns to your spot','Designer pass: bigger tap targets, readable verdict colors in every theme, shorter header, grouped whisky profile, Gift splits whisky and beer','Rate whisky 1–5★ too; ratings tune your whisky matches','Fixes: Corona is an American lager, Crown Royal no longer counts as rye, island malts get a touch of smoke'];
@@ -630,12 +681,13 @@ const PROF0={v:1,updatedAt:'',jd:4,sweetTol:1,body:3,abvMin:null,abvMax:null,lik
 let P=JSON.parse(JSON.stringify(PROF0));try{const x=JSON.parse(localStorage.getItem('ws_profile')||'null');if(x&&x.likes)P={...P,...x,likes:{...P.likes,...x.likes},setMe:{...(x.setMe||{}),...Object.fromEntries(['light','amlager','summer','body'].filter(k=>k==='body'?x.body==null:x.likes[k]==null).map(k=>[k,1]))}}}catch(e){}
 let RATE={};try{RATE=JSON.parse(localStorage.getItem('ws_brate')||'{}')||{}}catch(e){}
 let MV=0;const MC=new Map();
-function saveProfile(remote=true){P.updatedAt=new Date().toISOString();MV++;MC.clear();try{localStorage.setItem('ws_profile',JSON.stringify(P))}catch(e){}if(remote&&db){db.doc('profile/beer').set(JSON.parse(JSON.stringify(P))).catch(()=>{})}}
-function learned(bk){let x=0;for(const r of Object.values(RATE))if(r&&r.bk===bk)x+=(r.s-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
+function saveProfile(remote=true){if(haltGuard())return;syncSoon();P.updatedAt=new Date().toISOString();MV++;MC.clear();try{localStorage.setItem('ws_profile',JSON.stringify(P))}catch(e){}if(remote&&db){db.doc('profile/beer').set(JSON.parse(JSON.stringify(P))).catch(()=>{})}}
+function learnedFrom(R,bk){let x=0;for(const r of Object.values(R||{}))if(r&&r.bk===bk)x+=(rv(r)-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
+function learned(bk){return learnedFrom(RATE,bk)}
 function match(b){if(MC.has(b))return MC.get(b);let out;
   const r=RATE[b.id];
-  if(r)out={m:[0,15,35,55,75,95][r.s],why:'You rated it '+r.s+'\u2605'};
-  else out=b.kind==='s'?matchW(b,W,true):matchB(b,P,true);
+  if(r){const A=[0,15,35,55,75,95],v=rv(r),lo=Math.floor(v),hi=Math.ceil(v);out={m:Math.round(A[lo]+(v-lo)*(A[hi]-A[lo])),why:'You rated it '+v+'\u2605'}}
+  else out=b.kind==='s'?matchW(b,W,RATE):matchB(b,P,RATE);
   MC.set(b,out);return out}
 const mPill=b=>{const x=match(b);return x.m==null?'<span class="mt">Match —</span>':`<span class="mt" style="color:${x.m>=75?'var(--buy)':x.m>=50?'var(--ink)':'var(--mute)'}">Match ${x.m}%</span>`};
 
@@ -679,8 +731,18 @@ function renderTH(){
 }
 
 // Ratings ("Had it")
-function rateBeer(b,s){RATE[b.id]={s,bk:b.kind==='b'?bucket(b):'',wb:b.kind==='s'?wbuckets(b):undefined,ts:new Date().toISOString(),n:b.n};try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MV++;MC.clear();if(db)db.collection('ratings').doc(b.id).set({...RATE[b.id]}).catch(()=>{});renderCheck();renderTH()}
-function rateRow(b){const r=RATE[b.id]?.s||0;return`<div class="card"><h2 style="font-size:19px">Had it? <span class="small muted" style="font-family:Inter">${r?'You gave it '+r+'★':'Rate it to tune your matches'}</span></h2><div class="chips" id="stars">${[1,2,3,4,5].map(n=>`<button class="chip${n<=r?' on':''}" data-s="${n}" aria-label="${n} stars">${n}★</button>`).join('')}</div></div>`}
+function rateBeer(b,h){if(haltGuard())return;const s=Math.max(1,Math.round(h));RATE[b.id]={s,h,bk:b.kind==='b'?bucket(b):'',wb:b.kind==='s'?wbuckets(b):undefined,ts:new Date().toISOString(),n:b.n};try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MV++;MC.clear();if(db)db.collection('ratings').doc(b.id).set({...RATE[b.id]}).catch(()=>{});syncSoon();renderCheck();renderTH()}
+function clearRating(b){if(haltGuard()||!RATE[b.id])return;if(!confirm('Clear your rating for '+b.n+'?'))return;delete RATE[b.id];try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MV++;MC.clear();if(db)db.collection('ratings').doc(b.id).delete().catch(()=>{});syncClr++;syncSoon();renderCheck();renderTH()}
+function rateRow(b){const r=RATE[b.id]?rv(RATE[b.id]):0;return`<div class="card"><h2 style="font-size:19px">Had it? <span class="small muted" style="font-family:Inter">${r?'You gave it '+r+'★':'Rate it to tune your matches'}</span></h2><div style="display:flex;align-items:center;gap:12px"><input type="range" id="stars" min="0.5" max="5" step="0.5" value="${r||3}" aria-label="Your rating, 0.5 to 5 stars" style="flex:1;min-height:40px"${HALT?' disabled':''}><span id="starVal" class="small" style="min-width:74px;text-align:right;font-weight:600">${r?r+'★':'Not rated'}</span></div>${r&&!HALT?'<button class="btn" id="rateClear" style="margin-top:8px;min-height:40px">Clear rating</button>':''}</div>`}
+// A tap that doesn't change the slider saves nothing. A rating is saved when the value changed (drag, track tap or arrow key) or the thumb was dragged 6 px or more.
+function bindRate(b){const el=$('stars');if(!el)return;const lab=$('starVal'),cl=$('rateClear');let x0=null,moved=false;
+  const commit=()=>{const v=+el.value,cur=RATE[b.id];if(cur&&rv(cur)===v)return;rateBeer(b,v)};
+  el.oninput=()=>{lab.textContent=(+el.value)+'★'};
+  el.onpointerdown=e=>{x0=e.clientX;moved=false};
+  el.onpointermove=e=>{if(x0!=null&&Math.abs(e.clientX-x0)>=6)moved=true};
+  el.onpointerup=()=>{const mv=moved;x0=null;moved=false;if(mv)setTimeout(commit,0)};
+  el.onpointercancel=()=>{x0=null;moved=false};
+  el.onchange=commit;if(cl)cl.onclick=()=>clearRating(b)}
 
 // Profile UI
 function renderProfile(){const el=$('profBox');if(!el)return;
@@ -706,7 +768,7 @@ function renderProfile(){const el=$('profBox');if(!el)return;
   $('pst').oninput=e=>{P.sweetTol=+e.target.value;$('stv').textContent=P.sweetTol};$('pst').onchange=rr;
   $('pamin').onchange=e=>{const v=parseFloat(e.target.value);P.abvMin=v>0?v:null;rr()};$('pamax').onchange=e=>{const v=parseFloat(e.target.value);P.abvMax=v>0?v:null;rr()};
   el.querySelectorAll('[data-k]').forEach(c=>c.onclick=()=>{P.likes[c.dataset.k]=+c.dataset.v;delete P.setMe[c.dataset.k];rr()});
-  $('clearLearned').onclick=()=>{for(const r of Object.values(RATE))if(r){r.bk='_cleared';r.wb=[]};try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MC.clear();rr()};
+  $('clearLearned').onclick=()=>{for(const r of Object.values(RATE))if(r){r.bk='_cleared';r.wb=[]};try{localStorage.setItem('ws_brate',JSON.stringify(RATE))}catch(e){}MC.clear();syncSoon();rr()};
 }
 
 // Snap a menu
@@ -815,7 +877,7 @@ function renderCheck(){
    <tr><td>MA street median <span class="muted small">your logs</span></td><td class="n">${st.m?money(st.m*sz):st.n?st.n+' of 3 logged':'none yet'}</td></tr>
    <tr><td>Secondary <span class="muted small">rough</span></td><td class="n">${money(b.sec*sz)}</td></tr>
   </table><p class="small muted" style="margin:8px 0 0">${esc(p?.src||b.src)}${asOf?' · as of '+esc(fmtDate(asOf)):''}${stale?' · stale':''}</p></div>${rateRow(b)}`;
-  bindCard();upd();$('stars').querySelectorAll('[data-s]').forEach(c=>c.onclick=()=>rateBeer(b,+c.dataset.s));
+  bindCard();upd();bindRate(b);
 }
 function bindCard(){
   $('checkCard').querySelectorAll('[data-sz]').forEach(c=>c.onclick=()=>{curSize=+c.dataset.sz;const v=$('price').value,d=$('can')?.value;renderCheck();$('price').value=v;if(d&&$('can'))$('can').value=d;upd()});
@@ -836,7 +898,7 @@ function renderBeer(){
    <tr><td>Fair at retail ${tapOf(b)?'<span class="muted small">to-go +15%</span>':'<span class="muted small">tier '+b.tier+' est.</span>'}</td><td class="n">${money(beerFair4(b))}</td></tr>
    <tr><td>MA street median <span class="muted small">your logs</span></td><td class="n">${st.m?money(st.m):st.n?st.n+' of 3 logged':'none yet'}</td></tr>
   </table><p class="small muted" style="margin:8px 0 0">${esc(b.br)} · ${esc(b.c)} · ${esc(PRICES[b.id]?.src||b.src)}${PRICES[b.id]?.asOf?' · as of '+esc(fmtDate(PRICES[b.id].asOf)):''}</p></div>${rateRow(b)}`;
-  $('stars').querySelectorAll('[data-s]').forEach(c=>c.onclick=()=>rateBeer(b,+c.dataset.s));
+  bindRate(b);
   bindCard();upd();
 }
 function upd(){const b=cur;if(!b)return;const shelf=parseFloat($('price').value),tag=$('tag'),ok=shelf>0;
@@ -872,9 +934,9 @@ function renderBrowse(){
   const vb=b=>beer?(b.unrated?0:11*(b.t/10)**2*(17/beerFair4(b))**0.6):value(b,fair(b));
   const key={demand:b=>-b.d,value:b=>-vb(b),taste:b=>-(match(b).m??-1)*100-b.t,price:b=>listPrice(b),gap:b=>beer?-b.d:-(b.sec/msrp(b))}[sk];
   L.sort((a,b)=>key(a)-key(b));$('count').textContent=L.length+(beer?' beers':' bottles');
-  const row=b=>`<li data-id="${esc(b.id)}"><span>${esc(b.n)}${beer?' <span class="small muted">'+esc(b.br)+'</span>':''}<br>${beer?`<span class="small">${esc(likeLine(b))}</span><br>${mPill(b)}${RATE[b.id]?' <span class="small muted">· you: '+RATE[b.id].s+'★</span>':''}${onMenu(b)?' <span class="small muted">· on a menu</span>':''}`:`<span class="small muted">${esc(b.c)} · D ${b.d} · V ${Math.min(10,vb(b)).toFixed(1)} · T ${forYou(b).toFixed(1)}${b.lottery?' · lottery':''}</span>`}</span><span class="p">${beer&&b.menu&&!tapOf(b)?'—':money(listPrice(b))}</span></li>`;
+  const row=b=>`<li data-id="${esc(b.id)}"><span>${esc(b.n)}${beer?' <span class="small muted">'+esc(b.br)+'</span>':''}<br>${beer?`<span class="small">${esc(likeLine(b))}</span><br>${mPill(b)}${RATE[b.id]?' <span class="small muted">· you: '+rv(RATE[b.id])+'★</span>':''}${onMenu(b)?' <span class="small muted">· on a menu</span>':''}`:`<span class="small muted">${esc(b.c)} · D ${b.d} · V ${Math.min(10,vb(b)).toFixed(1)} · T ${forYou(b).toFixed(1)}${b.lottery?' · lottery':''}</span>`}</span><span class="p">${beer&&b.menu&&!tapOf(b)?'—':money(listPrice(b))}</span></li>`;
   let rec='';
-  if(beer&&bCat==='All'&&!bF.size){const R=BR.filter(b=>match(b).m!=null&&!(RATE[b.id]&&RATE[b.id].s<=2)).sort((x,y)=>(match(y).m-match(x).m)||(onMenu(y)-onMenu(x))).slice(0,8);rec=`<li class="rech">Recommended for you</li>${R.map(row).join('')}<li class="rech">All beers</li>`}
+  if(beer&&bCat==='All'&&!bF.size){const R=BR.filter(b=>match(b).m!=null&&!(RATE[b.id]&&rv(RATE[b.id])<=2)).sort((x,y)=>(match(y).m-match(x).m)||(onMenu(y)-onMenu(x))).slice(0,8);rec=`<li class="rech">Recommended for you</li>${R.map(row).join('')}<li class="rech">All beers</li>`}
   $('list').innerHTML=rec+(L.map(row).join('')||'<li class="empty">Nothing matches those filters.</li>');
 }
 $('cats').onclick=e=>{const c=e.target.closest('[data-c]');if(c){bCat=c.dataset.c;renderBrowse()}};
@@ -894,7 +956,7 @@ async function addSight(b,price,size,store,canDate){
   $('lmsg').textContent=`Saved ${b.n} at ${money(price)}.`;
   if(db){try{await db.collection('sightings').doc(s.id).set(s)}catch(e){$('lmsg').textContent+=' Saved on this phone only.'}}
 }
-function persistLocal(){try{localStorage.setItem('ws_sight',JSON.stringify(SIGHT.slice(0,500)))}catch(e){}}
+function persistLocal(){if(haltGuard())return;try{localStorage.setItem('ws_sight',JSON.stringify(SIGHT.slice(0,500)))}catch(e){}}
 function renderLog(){
   const stores=[...new Set(SIGHT.map(s=>s.store).filter(Boolean))].slice(0,12);
   $('stores').innerHTML=stores.map(s=>`<option value="${esc(s)}">`).join('');
@@ -913,8 +975,34 @@ $('logList').onclick=async e=>{const li=e.target.closest('[data-del]');if(!li)re
 function renderMore(){
   $('stateRow').textContent=STN[S.state]+' · '+ST(S.state).b+' · ×'+ST(S.state).f.toFixed(2)+' est.';$('stChip').textContent=S.state+' ▾';
   $('theme').innerHTML=[['dark','Dark'],['light','Light'],['hoth','Hoth'],['cockpit','Cockpit'],['coach','Coach']].map(([k,l])=>`<button class="chip${S.theme===k?' on':''}" data-t="${k}">${l}</button>`).join('');
-  $('ver').innerHTML=esc(VER.replace(/-dev\d*/,''))+(/-dev/.test(VER)?' <span class="pill" style="color:var(--acc);border-color:var(--acc)">'+esc(VER.split('-')[1].toUpperCase())+'</span>':'');$('whatsnew').innerHTML='<ul style="margin:0;padding-left:18px">'+NEWS.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul><p class="muted" style="margin:10px 0 4px">1.4.1</p><ul style="margin:0;padding-left:18px" class="muted">'+NEWS_141.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul><p class="muted" style="margin:10px 0 4px">1.3.1</p><ul style="margin:0;padding-left:18px" class="muted">'+NEWS_131.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul><p class="muted" style="margin:10px 0 4px">1.2.1</p><ul style="margin:0;padding-left:18px" class="muted">'+NEWS_121.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul><p class="muted" style="margin:10px 0 4px">1.1.2</p><ul style="margin:0;padding-left:18px" class="muted">'+NEWS_112.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul><p class="muted" style="margin:10px 0 4px">1.0.1</p><ul style="margin:0;padding-left:18px" class="muted">'+NEWS_OLD.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul>';
+  $('ver').innerHTML=esc(VER.replace(/-dev\d*/,''))+(/-dev/.test(VER)?' <span class="pill" style="color:var(--acc);border-color:var(--acc)">'+esc(VER.split('-')[1].toUpperCase())+'</span>':'');
+  const V=newsList(),ul=(a,c)=>'<ul style="margin:4px 0 0;padding-left:18px"'+(c?' class="muted"':'')+'>'+a.map(n=>`<li>${esc(n)}</li>`).join('')+'</ul>';
+  $('whatsnew').innerHTML=V.map((x,k)=>{const h=esc(x.v)+(x.dev?' (dev build)':'');return k===0?`<h3 class="h3" style="margin:0">${h}</h3>${ul(x.items)}`:`<details style="margin-top:8px"><summary class="small" style="min-height:36px;display:flex;align-items:center">${h}</summary>${ul(x.items,1)}</details>`}).join('');
+  renderData();
 }
+function newsList(){return[{v:'1.6.1-dev2',dev:1,items:['Rate with a slider in half stars (0.5 to 5). Just tapping the slider no longer saves a rating, and a Clear rating button takes one back','Gift lists live people (Kurt included) when this copy can reach them, and falls back to the built-in Kurt when offline','In the Home Screen app, paste your sync key once in More under Your data to share your ratings','Safety copies: before an update changes your saved data, and before a Restore or Import, the app keeps a copy on this phone (the last 3). More shows them and restores any one','More is tidier: last backup date, saved copies, and this What’s new list behind a tap']},
+  {v:'1.5.5',items:NEWS.slice(0,1)},{v:'1.5.4',items:NEWS.slice(1,2)},{v:'1.5.3',items:NEWS.slice(2,3)},{v:'1.5.2',items:NEWS.slice(3)},{v:'1.4.1',items:NEWS_141},{v:'1.3.1',items:NEWS_131},{v:'1.2.1',items:NEWS_121},{v:'1.1.2',items:NEWS_112},{v:'1.0.1',items:NEWS_OLD}]}
+$('newsBtn').onclick=()=>{const b=$('whatsnew'),o=b.hidden;b.hidden=!o;$('newsBtn').setAttribute('aria-expanded',String(o));$('newsCaret').textContent=o?'▾':'▸'};
+// Your data: sync key (Home Screen app only), last backup, saved copies
+function fmtAt(iso){const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' '+d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
+function renderSyncLine(){const el=$('keyBox');if(!el)return;el.hidden=!STANDALONE;if(!STANDALONE)return;
+  const key=syncKey();
+  el.innerHTML=key?`<div class="small" id="syncLine">Syncing as ${esc(lsGet('ws_syncn')||lsGet('ws_syncid'))}${lsGet('ws_syncat')?' · last sent '+esc(new Date(lsGet('ws_syncat')).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})):''}${syncMsg?' · '+esc(syncMsg):''}</div><button class="btn" id="keyDel" style="margin-top:6px;min-height:40px">Remove key</button>`
+   :`<div class="small muted" style="margin-bottom:6px">Sync key: paste it once here to share your ratings. It stays on this phone and is never in a backup.</div><div class="pricerow"><input id="keyIn" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="Paste sync key" aria-label="Sync key" style="flex:1"><button class="btn" id="keySave">Save</button></div><div class="small" id="keyMsg" style="margin-top:4px;color:var(--acc)"></div>`;
+  if(key)$('keyDel').onclick=()=>{['ws_synckey','ws_syncid','ws_syncn','ws_syncat','ws_syncsent','ws_syncdecl'].forEach(lsDel);clearTimeout(syncT);syncMsg='';renderSyncLine()};
+  else $('keySave').onclick=async()=>{const v=$('keyIn').value.trim(),m=$('keyMsg');if(!v)return;let r;try{r=await fetch(SYNC_BASE+'/whoami',{headers:{'X-Sync-Key':v}})}catch(e){m.textContent='Couldn’t reach the sync server. Try again.';return}
+    if(r.status===200){let j={};try{j=await r.json()}catch(e){}if(!j.id){m.textContent='Key not recognized';return}lsSet('ws_synckey',v);lsSet('ws_syncid',j.id);lsSet('ws_syncn',j.n||j.id);syncSoon(1500);renderSyncLine()}else m.textContent='Key not recognized'}}
+function renderData(){renderSyncLine();const le=lsGet('ws_lastexp');$('lastBk').textContent='Last backup file: '+(le?fmtDate(le):'never');
+  const L=bkList(),used=lsUsed('')/1e6;
+  $('bkBox').innerHTML=(L.length?L.map((b,k)=>`<div class="pricerow" style="align-items:center;margin:6px 0"><span style="flex:1">${esc(fmtAt(b.at))} · ${esc(b.reason)}<br><span class="muted">${(b.size/1000).toFixed(0)} KB</span></span><button class="btn" data-bk="${k}" style="min-height:40px">Restore</button></div>`).join('')+'<button class="btn" id="bkDelAll" style="min-height:40px;margin-top:4px">Remove all copies</button>':'<span class="muted">None yet. A copy is saved before an update changes your data, and before a Restore.</span>')+`<div class="muted" style="margin-top:6px">Copies use ${(L.length?JSON.stringify(L).length/1e6:0).toFixed(1)} MB of about 5 MB. Everything on this site: ${used.toFixed(1)} MB.</div>`;
+  $('bkBox').querySelectorAll('[data-bk]').forEach(c=>c.onclick=()=>restoreCopy(+c.dataset.bk));
+  if($('bkDelAll'))$('bkDelAll').onclick=()=>{if(confirm('Remove all saved copies from this phone? Your data is not touched.')){lsDel('ws_backups');renderData()}}}
+// Restore reads the chosen copy into memory first, then saves a copy of today's data, then applies.
+function applyData(data){if(HALT)return false;DKEYS.forEach(k=>{if(typeof data[k]==='string')localStorage.setItem(k,data[k]);else localStorage.removeItem(k)});return true}
+function restoreCopy(k){const rec=bkList()[k];if(!rec)return;const data={...rec.data};
+  if(!confirm('Replace the data on this phone with the copy from '+fmtAt(rec.at)+' ('+rec.reason+')? A copy of today’s data is saved first.'))return;
+  if(!bkSave('before restore')){alert('Couldn’t save a safety copy first, so nothing was changed.');return}
+  try{applyData(data)}catch(e){alert('Restore failed. Nothing more was changed.');return}location.reload()}
 function openStates(){const sh=$('stSheet');sh.hidden=false;$('stQ').value='';drawStates();setTimeout(()=>$('stQ').focus(),50)}
 function drawStates(){const q=norm($('stQ').value);const ks=Object.keys(STN).filter(k=>!q||norm(k+' '+STN[k]).includes(q)).sort((x,y)=>(x===S.state?-1:y===S.state?1:x==='US'?1:y==='US'?-1:STN[x].localeCompare(STN[y])));
   $('stList').innerHTML=ks.map(k=>`<li data-st="${k}"><span>${esc(STN[k])} <span class="small muted">${k}</span></span><span class="small muted">×${ST(k).f.toFixed(2)} est.${k===S.state?' ✓':''}</span></li>`).join('')}
@@ -924,7 +1012,7 @@ $('theme').onclick=e=>{const c=e.target.closest('[data-t]');if(c){S.theme=c.data
 function applyTheme(){document.documentElement.dataset.theme=S.theme;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()}
 function rerender(){MC.clear();renderMore();renderYou();renderGift();renderQF();renderBrowse();renderLog();if(cur){const pv=$('price')?.value||'',cv=$('can')?.value||'';renderCheck();if(pv){$('price').value=pv;if(cv&&$('can'))$('can').value=cv;upd()}}}
 
-function go(v){if(v!=='check')markLook();if(v==='gift')renderGift();if(v==='you')renderYou();if(v==='check')renderQF();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
+function go(v){if(v!=='check')markLook();if(v==='gift'){renderGift();liveFetch()}if(v==='you')renderYou();if(v==='more')renderData();if(v==='check')renderQF();document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
 $('nav').onclick=e=>{const b=e.target.closest('[data-v]');if(b)go(b.dataset.v)};
 
 function setFresh(){const el=$('fresh');if(META?.asOf)el.textContent='Prices '+fmtDate(META.asOf);else el.textContent='Catalog Dec 2026'}
@@ -944,10 +1032,11 @@ const caskOf=b=>{const t=b.tags||[];return t.includes('sherry')?'sherry':(t.incl
 const proofOf=b=>{const t=b.tags||[];return t.includes('cask strength')?'cs':(t.includes('BiB')||/100|101|107|111|114|bonded/i.test(b.n))?'mid':'low'};
 const W0={v:1,updatedAt:'',smoke:3,ss:2,malt:'either',casks:{oak:1,sherry:1},proof:'mid',likes:{speyside:3,highland:3,islay:3,islands:3,lowland:3,campbeltown:3,blendsc:3,bourbon:4,wheated:5,highrye:3,bib:5,craft:4,rye:3,irish:3,japanese:3},setMe:{speyside:1,highland:1,islay:1,islands:1,lowland:1,campbeltown:1,blendsc:1,highrye:1,rye:1,irish:1,japanese:1,smoke:1}};
 let W=JSON.parse(JSON.stringify(W0));try{if(!localStorage.getItem('ws_wprofile')&&S.prefs){[['wheated','wheated'],['BiB','bib'],['craft','craft']].forEach(([a,k])=>{if(!S.prefs[a])W.likes[k]=3})}}catch(e){}try{const x=JSON.parse(localStorage.getItem('ws_wprofile')||'null');if(x&&x.likes)W={...W,...x,likes:{...W.likes,...x.likes}}}catch(e){}
-function saveW(remote=true){W.updatedAt=new Date().toISOString();MC.clear();try{localStorage.setItem('ws_wprofile',JSON.stringify(W))}catch(e){}if(remote&&db)db.doc('profile/whisky').set(JSON.parse(JSON.stringify(W))).catch(()=>{})}
-function wlearned(bk){let x=0;for(const r of Object.values(RATE))if(r&&r.wb&&r.wb.includes(bk))x+=(r.s-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
-function matchW(b,w,useLearn){const bks=wbuckets(b);if(!bks.length)return{m:null,why:''};
-  const like=Math.max(...bks.map(k=>Math.max(1,Math.min(5,(w.likes[k]||3)+(useLearn?wlearned(k):0)))));const S_=(like-1)/4;
+function saveW(remote=true){if(haltGuard())return;syncSoon();W.updatedAt=new Date().toISOString();MC.clear();try{localStorage.setItem('ws_wprofile',JSON.stringify(W))}catch(e){}if(remote&&db)db.doc('profile/whisky').set(JSON.parse(JSON.stringify(W))).catch(()=>{})}
+function wlearnedFrom(R,bk){let x=0;for(const r of Object.values(R||{}))if(r&&r.wb&&r.wb.includes(bk))x+=(rv(r)-3)*0.125;return Math.max(-1.5,Math.min(1.5,x))}
+function wlearned(bk){return wlearnedFrom(RATE,bk)}
+function matchW(b,w,R){const bks=wbuckets(b);if(!bks.length)return{m:null,why:''};
+  const like=Math.max(...bks.map(k=>Math.max(1,Math.min(5,(w.likes[k]||3)+(R?wlearnedFrom(R,k):0)))));const S_=(like-1)/4;
   const sm=smokeOf(b),ss=sweetSpice(b),F=0.6*(1-Math.abs(w.smoke-sm)/4)+0.4*(1-Math.abs(w.ss-ss)/4);
   const ck=caskOf(b),C=w.casks&&w.casks[ck]?1:(ck==='oak'?0.6:0.4);
   const pr=proofOf(b),ord={low:0,mid:1,cs:2},Pr=w.proof===pr?1:Math.abs(ord[w.proof]-ord[pr])===1?0.75:0.5;
@@ -957,8 +1046,8 @@ function matchW(b,w,useLearn){const bks=wbuckets(b);if(!bks.length)return{m:null
   return{m,why}}
 // Beer match, generalized to any profile
 
-function matchB(b,p,useLearn){const bk=bucket(b);if(!bk)return{m:null,why:''};
-  const like=Math.max(1,Math.min(5,(p.likes[bk]??3)+(useLearn?learned(bk):0))),S_=(like-1)/4;
+function matchB(b,p,R){const bk=bucket(b);if(!bk)return{m:null,why:''};
+  const like=Math.max(1,Math.min(5,(p.likes[bk]??3)+(R?learnedFrom(R,bk):0))),S_=(like-1)/4;
   const txt=(b.notes||'')+' '+(b.tags||[]).join(' ')+' '+b.c,fit=matchWords(txt,FIT_W).length+((b.tags||[]).includes('westcoast')?1:0),sw=matchWords(b.notes||'',SWEET_W).length+((b.tags||[]).includes('sweet')&&!b.notes?1:0),ju=matchWords(txt,JUICY_W).length+((b.tags||[]).includes('juicy')&&!b.notes?1:0);
   const jd=p.jd||3,st=p.sweetTol||3;
   let F=0.5+Math.min(3,fit)*0.1*(jd/3)+Math.min(3,ju)*0.05*((6-jd)/3)-0.15*Math.min(3,sw)*(5-st)/4;F=Math.max(0,Math.min(1,F));
@@ -971,26 +1060,37 @@ function matchB(b,p,useLearn){const bk=bucket(b);if(!bk)return{m:null,why:''};
 // People
 let PEOPLE=[];try{PEOPLE=JSON.parse(localStorage.getItem('ws_people')||'[]')||[]}catch(e){}
 PEOPLE=(Array.isArray(PEOPLE)?PEOPLE:[]).filter(p=>p&&p.id).map(p=>({...p,name:String(p.name||'Friend'),w:Array.isArray(p.w)?p.w:[],b:Array.isArray(p.b)?p.b:[]}));
-function savePeople(p){try{localStorage.setItem('ws_people',JSON.stringify(PEOPLE))}catch(e){}if(db&&p)db.collection('people').doc(p.id).set(JSON.parse(JSON.stringify(p))).catch(()=>{})}
+function savePeople(p){if(haltGuard())return;try{localStorage.setItem('ws_people',JSON.stringify(PEOPLE))}catch(e){}if(db&&p)db.collection('people').doc(p.id).set(JSON.parse(JSON.stringify(p))).catch(()=>{})}
 function personProfiles(pe){const wl={},bl={};WB.forEach(([k])=>wl[k]=pe.w&&pe.w.length?(pe.w.includes(k)?5:2):3);BUCKETS.forEach(([k])=>bl[k]=pe.b&&pe.b.length?(pe.b.includes(k)?5:2):3);
   return{w:{smoke:pe.smoke||2,ss:3,malt:'either',casks:{oak:1,sherry:1,wine:1,rum:1},proof:'mid',likes:wl},p:{jd:3,sweetTol:3,body:3,likes:bl}}}
 // Gifts
 const KURT={"id":"kurt","name":"Kurt","w":{"v":1,"smoke":5,"ss":2,"malt":"malt","casks":{"oak":1,"sherry":1},"proof":"cs","likes":{"speyside":4,"highland":4,"islay":5,"islands":3,"lowland":3,"campbeltown":3,"blendsc":4,"bourbon":5,"wheated":5,"highrye":4,"bib":5,"craft":3,"rye":3,"irish":3,"japanese":4},"setMe":{}},"p":{"v":1,"jd":4,"sweetTol":2,"body":4,"abvMin":null,"abvMax":null,"likes":{"light":2,"amlager":4,"summer":3,"ipa":5,"wc":5,"hazy":5,"dipa":5,"pale":4,"lager":4,"sour":4,"dark":2,"belgian":2,"wheat":3},"setMe":{}}};
+KURT.updatedAt='2026-12-10T00:00:00Z';KURT.ratings={};let liveBusy=false,LIVE={};
+function ksOk(x){return !!(x&&typeof x.updatedAt==='string'&&x.w&&x.p&&typeof x.w==='object'&&typeof x.p==='object'&&x.w.likes&&x.p.likes&&typeof x.w.smoke==='number'&&typeof x.w.ss==='number'&&x.ratings&&typeof x.ratings==='object'&&!Array.isArray(x.ratings))}
+try{const x=JSON.parse(lsGet('ws_live')||'{}');if(x&&typeof x==='object')for(const[id,v]of Object.entries(x))if(/^[a-z0-9-]{1,24}$/.test(id)&&ksOk(v))LIVE[id]=v}catch(e){}
+// Live people: the newest updatedAt wins per id; built-in Kurt is the fallback. Fetched data is only ever read by giftList; it never touches RATE, profiles or storage keys that the app saves from.
+function liveGet(id){const L=LIVE[id];if(id==='kurt')return L&&L.updatedAt>KURT.updatedAt?L:KURT;return L||null}
+async function liveFetch(){if(!HOSTED||liveBusy)return;liveBusy=true;try{
+  const get=async u=>{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),4000);try{const r=await fetch(u,{cache:'no-cache',signal:ac.signal});return r.ok?await r.json():null}catch(e){return null}finally{clearTimeout(t)}};
+  const idx=await get(SYNC_BASE+'/p');if(!Array.isArray(idx))return;let ch=false;
+  for(const e of idx){if(!e||!/^[a-z0-9-]{1,24}$/.test(String(e.id)))continue;const x=await get(SYNC_BASE+'/p/'+e.id);
+    if(ksOk(x)&&(!LIVE[e.id]||x.updatedAt>=LIVE[e.id].updatedAt)){LIVE[e.id]={id:e.id,name:String(e.n||e.id),updatedAt:x.updatedAt,w:x.w,p:x.p,ratings:x.ratings};ch=true}}
+  if(ch){lsSet('ws_live',JSON.stringify(LIVE));if($('v-gift').classList.contains('on'))renderGift()}}catch(e){}finally{liveBusy=false}}
 let G={who:'me',budget:50,cat:'either',hunt:false};
-function giftList(cat){cat=cat||G.cat;const me=G.who==='me',pe=PEOPLE.find(x=>x.id===G.who);const pp=me?{w:W,p:P}:G.who==='kurt'?{w:KURT.w,p:KURT.p}:pe?personProfiles(pe):{w:W,p:P};
+function giftList(cat){cat=cat||G.cat;const me=G.who==='me',lv=me?null:liveGet(G.who),pe=PEOPLE.find(x=>x.id===G.who),rr=me?RATE:lv?lv.ratings:null;const pp=me?{w:W,p:P}:lv?{w:lv.w,p:lv.p}:pe?personProfiles(pe):{w:W,p:P};
   const out=[];
-  if(cat!=='beer')for(const b of B){const mm=matchW(b,pp.w,me);if(mm.m==null)continue;if(me&&RATE[b.id]&&RATE[b.id].s<=2)continue;
+  if(cat!=='beer')for(const b of B){const mm=matchW(b,pp.w,rr);if(mm.m==null)continue;if(rr&&rr[b.id]&&rv(rr[b.id])<=2)continue;
     let price=fair(b),hunt=false;if(b.alloc>=2){if(!G.hunt)continue;hunt=true;if(b.alloc>=3)price=Math.max(price,b.sec||price)}
     if(price>G.budget)continue;out.push({b,price,mm,hunt})}
-  if(cat!=='whisky')for(const b of BR){if((b.tags||[]).includes('breweryonly'))continue;const mm=matchB(b,pp.p,me);if(mm.m==null)continue;if(me&&RATE[b.id]&&RATE[b.id].s<=2)continue;const ml=/^ml_/.test(b.id),price=ml?beerFair4(b)*144/64:beerFair4(b);if(price>G.budget)continue;out.push({b,price,mm,hunt:false,pk:ml?'per 12-pack':'per 4-pack'})}
+  if(cat!=='whisky')for(const b of BR){if((b.tags||[]).includes('breweryonly'))continue;const mm=matchB(b,pp.p,rr);if(mm.m==null)continue;if(rr&&rr[b.id]&&rv(rr[b.id])<=2)continue;const ml=/^ml_/.test(b.id),price=ml?beerFair4(b)*144/64:beerFair4(b);if(price>G.budget)continue;out.push({b,price,mm,hunt:false,pk:ml?'per 12-pack':'per 4-pack'})}
   const sc=x=>{const val=x.b.kind==='s'?Math.min(10,value(x.b,x.price/(1)))/10:0.6;const find=x.hunt?0.3:x.b.kind==='s'?(x.b.alloc===0?1:0.7):1;let s=0.7*x.mm.m/100+0.2*val+0.1*find;return s};const band=x=>x.b.kind==='s'&&x.price>=G.budget*0.5?1:0;
   return out.sort((a,b)=>(band(b)-band(a))||(sc(b)-sc(a)))}
 function giftRow(x,top){return`<li data-id="${esc(x.b.id)}"><span>${top?'<span class="pill" style="color:var(--buy);border-color:var(--buy);display:block;width:max-content;margin-bottom:3px">Top pick</span>':''}${esc(x.b.n)}${x.hunt?' <span class="pill" style="color:var(--fair);border-color:var(--fair)">Hunt</span>':''}<br><span class="small muted">${esc(x.mm.why)}</span></span><span class="p">${money(x.price)}<small>${x.b.kind==='b'?x.pk:x.hunt&&x.b.alloc>=3?'secondary':'fair '+esc(S.state)}</small><small>Match ${x.mm.m}%</small></span></li>`}
 function giftSec(title,L,n){const good=L.filter(x=>x.mm.m>=60),st=L.filter(x=>x.mm.m<60).slice(0,4),top=good.slice(0,n);
   return`${title?`<h3 class="h3">${title}</h3>`:''}<ul class="res">${top.map((x,i)=>giftRow(x,i===0)).join('')||'<li class="empty">Nothing strong at this budget. Try a bigger budget'+(G.hunt?'':' or turn on “OK with a hunt”')+'.</li>'}</ul>${st.length&&top.length<n?`<details style="margin-top:6px"><summary class="small muted" style="min-height:40px;display:flex;align-items:center">Stretch picks (under 60% match)</summary><ul class="res">${st.map(x=>giftRow(x,false)).join('')}</ul></details>`:''}`}
 function renderGift(){const el=$('giftBox');if(!el)return;
-  el.innerHTML=`<div class="card"><h2>Who’s it for?</h2><div class="chips">${[['me','Me'],['kurt','Kurt'],...PEOPLE.map(p=>[p.id,p.name])].map(([k,l])=>`<button class="chip${G.who===k?' on':''}" data-gw="${esc(k)}">${esc(l)}</button>`).join('')}<button class="chip" id="gAdd">+ Person</button></div>
-  ${G.who==='me'?'<p class="small muted" style="margin:6px 0 0">Uses your live whisky and beer profiles, so edits in You show up here.</p>':G.who==='kurt'?'<p class="small muted" style="margin:6px 0 0">Kurt’s whisky and beer tastes, built in. Shopping for Kurt? Start here.</p>':`<p class="small" style="margin:6px 0 0"><a href="#" id="gEdit" class="lnk btn" style="display:inline-flex;align-items:center;min-height:40px;text-decoration:none">✎ Edit ${esc((PEOPLE.find(p=>p.id===G.who)||{}).name||'')}</a></p>`}
+  el.innerHTML=`<div class="card"><h2>Who’s it for?</h2><div class="chips">${[['me','Me'],['kurt','Kurt'],...Object.values(LIVE).filter(x=>x.id!=='kurt').map(x=>[x.id,x.name]),...PEOPLE.map(p=>[p.id,p.name])].map(([k,l])=>`<button class="chip${G.who===k?' on':''}" data-gw="${esc(k)}">${esc(l)}</button>`).join('')}<button class="chip" id="gAdd">+ Person</button></div>
+  ${G.who==='me'?'<p class="small muted" style="margin:6px 0 0">Uses your live whisky and beer profiles, so edits in You show up here.</p>':G.who==='kurt'?'<p class="small muted" style="margin:6px 0 0">Kurt’s whisky and beer tastes ('+(liveGet('kurt')===KURT?'built in':'live list')+'). Shopping for Kurt? Start here.</p>':LIVE[G.who]?'<p class="small muted" style="margin:6px 0 0">'+esc(LIVE[G.who].name)+'’s live list.</p>':`<p class="small" style="margin:6px 0 0"><a href="#" id="gEdit" class="lnk btn" style="display:inline-flex;align-items:center;min-height:40px;text-decoration:none">✎ Edit ${esc((PEOPLE.find(p=>p.id===G.who)||{}).name||'')}</a></p>`}
   <h3 class="h3">Budget</h3><div class="chips">${[25,50,100].map(v=>`<button class="chip${G.budget===v?' on':''}" data-gb="${v}">$${v} or less</button>`).join('')}<input id="gCustom" inputmode="decimal" placeholder="Custom $" style="width:110px;min-height:36px;padding:6px 10px" value="${[25,50,100].includes(G.budget)?'':G.budget}"></div>
   <h3 class="h3">What</h3><div class="chips">${[['either','Either'],['whisky','Whisky'],['beer','Beer']].map(([k,l])=>`<button class="chip${G.cat===k?' on':''}" data-gc="${k}">${l}</button>`).join('')}</div><div class="sw" id="gHunt" role="switch" aria-checked="${G.hunt}" tabindex="0"><span>OK with a hunt<br><span class="small muted">Includes allocated bottles, priced at what they really go for.</span></span><i></i></div></div>
   <div class="card"><h2>Best picks under $${G.budget}</h2>${G.cat==='either'?giftSec('Whisky',giftList('whisky'),4)+giftSec('Beer',giftList('beer'),4):giftSec('',giftList(),5)}</div>`;
@@ -1075,13 +1175,13 @@ function renderWhisky(){const el=$('youBox');const rr=()=>{saveW();renderWhisky(
   el.querySelectorAll('details.grp').forEach(d=>d.ontoggle=()=>{if(d.open)WOPEN.add(d.dataset.g);else WOPEN.delete(d.dataset.g);WOPEN.add('_')});
   el.querySelectorAll('[data-wk]').forEach(c=>c.onclick=()=>{W.likes[c.dataset.wk]=+c.dataset.v;delete W.setMe[c.dataset.wk];rr()})}
 
-const DKEYS=['ws_settings','ws_sight','ws_profile','ws_wprofile','ws_brate','ws_custom','ws_people','ws_menu_look'];
 async function exportData(){const o={app:'whisky-scout',v:VER,at:new Date().toISOString(),data:{}};DKEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!=null)o.data[k]=v}catch(e){}});
   const fn='whisky-scout-backup-'+today()+'.json',txt=JSON.stringify(o);
-  if(!HOSTED){try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:fn,data:txt});return}}catch(e){if(e&&/declin|cancel/i.test(String(e.code||e.message)))return}}
-  const blob=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
-function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=='whisky-scout'||!o.data)throw 0;if(!confirm('Replace the data on this phone with this backup from '+String(o.at||'').slice(0,10)+'?'))return;DKEYS.forEach(k=>{if(typeof o.data[k]==='string')localStorage.setItem(k,o.data[k])});location.reload()}catch(e){alert('That file isn’t a Whisky Scout backup.')}};r.readAsText(f)}
+  if(!HOSTED){try{const dl=await claude.use('downloads');if(dl){await dl.save({filename:fn,data:txt});lsSet('ws_lastexp',today());try{renderData()}catch(e){}return}}catch(e){if(e&&/declin|cancel/i.test(String(e.code||e.message)))return}}
+  const blob=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);lsSet('ws_lastexp',today());try{renderData()}catch(e){}}
+function importData(f){if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(!o||o.app!=='whisky-scout'||!o.data)throw 0;if(!confirm('Replace the data on this phone with this backup from '+String(o.at||'').slice(0,10)+'? A copy of today’s data is saved first.'))return;if(!bkSave('before import')){alert('Couldn’t save a safety copy first, so nothing was changed.');return}DKEYS.forEach(k=>{if(typeof o.data[k]==='string')localStorage.setItem(k,o.data[k])});location.reload()}catch(e){alert('That file isn’t a Whisky Scout backup.')}};r.readAsText(f)}
 $('expBtn').onclick=exportData;$('impIn').onchange=e=>importData(e.target.files&&e.target.files[0]);
+if(STANDALONE)$('hsCard').style.display='none';
 if(HOSTED){$('hsCard').innerHTML='<h2>Add to Home Screen</h2><p class="small" style="margin:0">iPhone: in Safari tap the <b>Share</b> button, scroll down, tap <b>Add to Home Screen</b>, then <b>Add</b>. It opens full screen with its own icon.</p>';$('dataNote').textContent='Saved on this phone only. Back it up now and then.'}
 function onboard(){if(S.onboarded)return;let step=1;const picks=new Set();const sh=$('addSheet');sh.hidden=false;
   const QS=[['bourbon','Bourbon',()=>{W.likes.bourbon=5}],['wheated','Wheated (Weller, Maker’s)',()=>{W.likes.wheated=5;delete W.setMe.wheated}],['rye','Rye',()=>{W.likes.rye=5;delete W.setMe.rye}],['scotch','Scotch',()=>{['speyside','highland'].forEach(k=>{W.likes[k]=4;delete W.setMe[k]})}],['peat','Peaty / smoky',()=>{W.smoke=5;W.likes.islay=5;delete W.setMe.smoke;delete W.setMe.islay}],['irish','Irish',()=>{W.likes.irish=5;delete W.setMe.irish}],['hazy','Hazy IPA',()=>{P.likes.hazy=5;delete P.setMe.hazy}],['wc','West Coast IPA',()=>{P.likes.wc=5;delete P.setMe.wc}],['lager','Lagers',()=>{['lager','amlager'].forEach(k=>{P.likes[k]=5;delete P.setMe[k]})}],['light','Light beer',()=>{P.likes.light=5;delete P.setMe.light}],['sour','Sours',()=>{P.likes.sour=5;delete P.setMe.sour}],['dark','Stouts / porters',()=>{P.likes.dark=5;delete P.setMe.dark}]];
@@ -1121,6 +1221,7 @@ async function loadRemote(){if(LOADING)return;LOADING=true;renderTH();try{
   if(HOSTED){db=null;if(FIRST)try{markLook();renderTH()}catch(e){}}
 }finally{LOADING=false;LOADED=Date.now();renderTH()}}
 loadRemote();
+if(HOSTED&&syncKey())syncSoon(3000);
 // Reload menus and prices whenever the app comes back to the front (Home Screen apps resume instead of relaunching)
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-LOADED>60000)loadRemote()});
 window.addEventListener('pageshow',e=>{if(e.persisted)loadRemote()});
