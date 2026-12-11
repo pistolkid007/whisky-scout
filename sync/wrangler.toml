@@ -8,7 +8,7 @@ workers_dev = true
 [vars]
 # One JSON entry per person: id -> {n: display name, h: SHA-256 hex of that person's key}. "UNSET" = every PUT to that slot is refused (401).
 # The key itself is never stored here. To add a person: add an entry and push.
-SLOTS = '{"kurt":{"n":"Kurt","h":"UNSET"}}'
+SLOTS = '{"kurt":{"n":"Kurt","h":"a09bbfaeb7ce0c5ce5caed192f2d586e2e537d54580cac08b35e368f64b9e26a"}}'
 
 # No id: wrangler 4.45+ creates the namespace on first deploy and keeps it linked after that.
 [[kv_namespaces]]
