@@ -1,0 +1,84 @@
+# Deploys the Whisky Scout sync Worker (sync/). Runs when sync/** or this file changes on main, or from the Run workflow button.
+# A push that only touches index.html or dev/ does not run it. Tests run first; nothing deploys if they fail.
+name: Scout sync
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sync/**'
+      - '.github/workflows/sync.yml'
+  workflow_dispatch:
+    inputs:
+      action:
+        description: 'deploy = publish the Worker; delete = remove the Worker (the stored data stays)'
+        type: choice
+        options: [deploy, delete]
+        default: deploy
+concurrency:
+  group: scout-sync
+  cancel-in-progress: false
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 289e3a8a70c0a8e49a230530eab24968
+      ACTION: ${{ github.event.inputs.action || 'deploy' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test (nothing deploys if this fails)
+        if: env.ACTION == 'deploy'
+        run: node sync/test.mjs
+      - name: Delete the Worker
+        if: env.ACTION == 'delete'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error title=NO TOKEN::CLOUDFLARE_API_TOKEN is not set"; exit 1; fi
+          npx --yes "wrangler@>=4.45.0 <5" delete --name whisky-scout-sync --force
+      - name: Deploy
+        if: env.ACTION == 'deploy'
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::error title=NO TOKEN::CLOUDFLARE_API_TOKEN is not set"; exit 1; fi
+          # wrangler 4.45+ creates the KV namespace when the binding has no id
+          npx --yes "wrangler@>=4.45.0 <5" deploy --config sync/wrangler.toml 2>&1 | tee deploy.log
+          url=$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          if [ -z "$url" ]; then echo "::error title=NO URL::wrangler printed no workers.dev address"; exit 1; fi
+          echo "URL=$url" >> "$GITHUB_ENV"
+      - name: Log KV namespace
+        if: env.ACTION == 'deploy'
+        run: |
+          echo "--- KV lines from wrangler output ---"
+          grep -iE 'kv|namespace|provision|SYNC' deploy.log || echo "(no KV line in wrangler output)"
+      - name: Smoke test (live)
+        if: env.ACTION == 'deploy'
+        run: |
+          set -u
+          fail=0
+          chk() { if [ "$2" = "$3" ]; then echo "ok   $1 ($2)"; else echo "::error title=SMOKE::$1 got '$2', want '$3'"; fail=1; fi; }
+          # the new Worker can take a few seconds to answer
+          code=000
+          for i in $(seq 1 12); do
+            code=$(curl -s -o get.json -w '%{http_code}' --max-time 10 "$URL/p/kurt" || true)
+            [ "$code" = 200 ] && break; sleep 5
+          done
+          chk "GET /p/kurt" "$code" 200
+          chk "GET keys" "$(jq -cS 'keys' get.json 2>/dev/null)" '["p","ratings","updatedAt","w"]'
+          chk "GET /p" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$URL/p")" 200
+          chk "GET /p/nobody" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 "$URL/p/nobody")" 404
+          chk "PUT no key" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X PUT -H 'Content-Type: application/json' -d '{}' "$URL/p/kurt")" 401
+          chk "PUT wrong key" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X PUT -H 'X-Sync-Key: not-the-key' -H 'Content-Type: application/json' -d '{}' "$URL/p/kurt")" 401
+          chk "whoami wrong key" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -H 'X-Sync-Key: not-the-key' "$URL/whoami")" 401
+          cors=$(curl -s -D - -o /dev/null --max-time 10 -H 'Origin: https://pistolkid007.github.io' "$URL/p/kurt" | tr -d '\r' | grep -i '^access-control-allow-origin:' | awk '{print $2}')
+          chk "CORS github.io" "$cors" "https://pistolkid007.github.io"
+          pre=$(curl -s -D - -o /dev/null --max-time 10 -X OPTIONS -H 'Origin: https://pistolkid007.github.io' -H 'Access-Control-Request-Method: PUT' -H 'Access-Control-Request-Headers: x-sync-key,x-confirm-fewer,content-type' "$URL/p/kurt" | tr -d '\r')
+          chk "OPTIONS preflight status" "$(echo "$pre" | head -1 | awk '{print $2}')" 204
+          chk "OPTIONS allows X-Confirm-Fewer" "$(echo "$pre" | grep -i '^access-control-allow-headers:' | grep -ci 'x-confirm-fewer')" 1
+          [ "$fail" = 0 ] || exit 1

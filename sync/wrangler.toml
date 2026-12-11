@@ -1,0 +1,15 @@
+# Whisky Scout sync Worker: serves each person's public ratings list (GET /p/<id>) and takes updates from their Home Screen app.
+# Own name, own KV namespace. Never rename the Worker: a new name means a new, empty namespace.
+name = "whisky-scout-sync"
+main = "worker.js"
+compatibility_date = "2026-10-27"
+workers_dev = true
+
+[vars]
+# One JSON entry per person: id -> {n: display name, h: SHA-256 hex of that person's key}. "UNSET" = every PUT to that slot is refused (401).
+# The key itself is never stored here. To add a person: add an entry and push.
+SLOTS = '{"kurt":{"n":"Kurt","h":"UNSET"}}'
+
+# No id: wrangler 4.45+ creates the namespace on first deploy and keeps it linked after that.
+[[kv_namespaces]]
+binding = "SYNC"

@@ -1,0 +1,128 @@
+// Whisky Scout sync Worker (1.6.1-dev2). One public ratings list per person ("slot"), KV key "p:<id>".
+//   GET  /p            public: [{id, n, updatedAt}] for the configured slots
+//   GET  /p/<id>       public, 200, exactly {updatedAt, w, p, ratings}; unknown slot = 404
+//   GET  /whoami       header X-Sync-Key -> {id, n} or 401 (reads no KV)
+//   PUT  /p/<id>       header X-Sync-Key must match THAT slot's hash (a key for slot A is 401 on slot B)
+// PUT order: key (401) -> origin (403) -> size (413) -> shape (400) -> older updatedAt (409 older)
+//            -> fewer ratings than stored (409 fewer, unless X-Confirm-Fewer equals the stored count)
+//            -> byte-equal (204, no write) -> 5-minute gap per slot (429 + Retry-After) -> write (204).
+// Slots live in the SLOTS var (JSON): {"kurt":{"n":"Kurt","h":"<sha256 hex of the key>"}}. Hash "UNSET" = every PUT is 401.
+const ORIGIN_OK = 'https://pistolkid007.github.io';
+const MAX_BYTES = 128 * 1024;
+const GAP_MS = 5 * 60 * 1000;
+const ID_RE = /^[a-z0-9-]{1,24}$/;
+const EMPTY = () => ({ updatedAt: '', w: null, p: null, ratings: {} });
+
+function cors(req, extra) {
+  const h = Object.assign({ 'Cache-Control': 'no-cache', Vary: 'Origin' }, extra || {});
+  if (req.headers.get('Origin') === ORIGIN_OK) {
+    h['Access-Control-Allow-Origin'] = ORIGIN_OK;
+    h['Access-Control-Allow-Methods'] = 'GET, PUT, OPTIONS';
+    h['Access-Control-Allow-Headers'] = 'X-Sync-Key, X-Confirm-Fewer, Content-Type';
+    h['Access-Control-Expose-Headers'] = 'Retry-After';
+    h['Access-Control-Max-Age'] = '86400';
+  }
+  return h;
+}
+const reply = (req, status, body, extra) =>
+  new Response(body == null ? null : typeof body === 'string' ? body : JSON.stringify(body), {
+    status,
+    headers: cors(req, Object.assign(body != null && typeof body !== 'string' ? { 'Content-Type': 'application/json' } : {}, extra)),
+  });
+
+async function sha256hex(s) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+function sameHex(a, b) {
+  if (a.length !== b.length) return false;
+  let x = 0;
+  for (let i = 0; i < a.length; i++) x |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return x === 0;
+}
+function slots(env) {
+  try {
+    const o = JSON.parse(env.SLOTS || '{}');
+    const out = {};
+    if (o && typeof o === 'object') for (const [id, s] of Object.entries(o)) if (ID_RE.test(id) && s && typeof s === 'object') out[id] = { n: String(s.n || id), h: String(s.h || '') };
+    return out;
+  } catch (e) { return {}; }
+}
+async function hashMatches(key, want) {
+  want = String(want || '').toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(want)) return false; // "UNSET" or malformed: refuse
+  if (!key) return false;
+  return sameHex(await sha256hex(key), want);
+}
+const isObj = (x) => x !== null && typeof x === 'object' && !Array.isArray(x);
+function slim(b) {
+  if (!isObj(b) || typeof b.updatedAt !== 'string') return null;
+  if (!isObj(b.w) || !isObj(b.p) || !isObj(b.ratings)) return null;
+  return { updatedAt: b.updatedAt, w: b.w, p: b.p, ratings: b.ratings }; // only the 4 fields are kept
+}
+async function load(env, id) {
+  const raw = await env.SYNC.get('p:' + id);
+  if (!raw) return { data: EMPTY(), serverAt: 0, text: null };
+  try {
+    const o = JSON.parse(raw);
+    return { data: o.data, serverAt: o.serverAt || 0, text: JSON.stringify(o.data) };
+  } catch (e) {
+    return { data: EMPTY(), serverAt: 0, text: null };
+  }
+}
+const count = (d) => Object.keys((d && d.ratings) || {}).length;
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    const path = url.pathname;
+    const S = slots(env);
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(req) });
+
+    if (path === '/whoami') {
+      if (req.method !== 'GET') return reply(req, 405, { error: 'method not allowed' }, { Allow: 'GET, OPTIONS' });
+      const key = req.headers.get('X-Sync-Key');
+      for (const [id, s] of Object.entries(S)) if (await hashMatches(key, s.h)) return reply(req, 200, { id, n: s.n });
+      return reply(req, 401, { error: 'unauthorized' });
+    }
+    if (path === '/p') {
+      if (req.method !== 'GET') return reply(req, 405, { error: 'method not allowed' }, { Allow: 'GET, OPTIONS' });
+      const list = [];
+      for (const [id, s] of Object.entries(S)) list.push({ id, n: s.n, updatedAt: (await load(env, id)).data.updatedAt || '' });
+      return reply(req, 200, list);
+    }
+    const m = /^\/p\/([^/]+)$/.exec(path);
+    if (!m || !ID_RE.test(m[1]) || !S[m[1]]) return reply(req, 404, { error: 'not found' });
+    const id = m[1];
+
+    if (req.method === 'GET') {
+      const { data } = await load(env, id);
+      return reply(req, 200, { updatedAt: data.updatedAt, w: data.w, p: data.p, ratings: data.ratings });
+    }
+    if (req.method !== 'PUT') return reply(req, 405, { error: 'method not allowed' }, { Allow: 'GET, PUT, OPTIONS' });
+
+    if (!(await hashMatches(req.headers.get('X-Sync-Key'), S[id].h))) return reply(req, 401, { error: 'unauthorized' });
+    const origin = req.headers.get('Origin');
+    if (origin && origin !== ORIGIN_OK) return reply(req, 403, { error: 'origin not allowed' });
+    const declared = Number(req.headers.get('Content-Length') || 0);
+    if (declared > MAX_BYTES) return reply(req, 413, { error: 'too large' });
+    const buf = await req.arrayBuffer();
+    if (buf.byteLength > MAX_BYTES) return reply(req, 413, { error: 'too large' });
+    let body;
+    try { body = JSON.parse(new TextDecoder().decode(buf)); } catch (e) { return reply(req, 400, { error: 'bad json' }); }
+    const next = slim(body);
+    if (!next) return reply(req, 400, { error: 'bad shape' });
+
+    const cur = await load(env, id);
+    if (cur.data.updatedAt && next.updatedAt < cur.data.updatedAt) return reply(req, 409, { error: 'older' });
+    const stored = count(cur.data), sent = count(next);
+    if (sent < stored && req.headers.get('X-Confirm-Fewer') !== String(stored)) return reply(req, 409, { error: 'fewer', stored, sent });
+    const text = JSON.stringify(next);
+    if (cur.text === text) return new Response(null, { status: 204, headers: cors(req) }); // equal: no write
+    const now = Date.now();
+    const wait = cur.serverAt + GAP_MS - now;
+    if (wait > 0) return reply(req, 429, { error: 'too soon' }, { 'Retry-After': String(Math.ceil(wait / 1000)) });
+    await env.SYNC.put('p:' + id, JSON.stringify({ data: next, serverAt: now }));
+    return new Response(null, { status: 204, headers: cors(req) });
+  },
+};
