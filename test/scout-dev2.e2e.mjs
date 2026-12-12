@@ -22,7 +22,7 @@ const srv = http.createServer((q, r) => {
   if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); r.end(); return; }
   let body = fs.readFileSync(f);
   if (f.endsWith(".html")) {   // the app's code sits in a { } block: add a read/write window onto its let/const (served copy only, never on disk)
-    const hook = "\nwindow.__T={get RATE(){return RATE},set RATE(v){RATE=v},get W(){return W},get P(){return P},get G(){return G},get BR(){return BR},get B(){return B},get NOPE(){return NOPE},get MC(){return MC},get DKEYS(){try{return DKEYS}catch(e){}},get VER(){return VER},get HALT(){try{return HALT}catch(e){}},get LIVE(){try{return LIVE}catch(e){}},get KURT(){try{return KURT}catch(e){}},get mPill(){try{return mPill}catch(e){}},get exportData(){return exportData}};\n";
+    const hook = "\nwindow.__T={get RATE(){return RATE},set RATE(v){RATE=v},get W(){return W},get P(){return P},get G(){return G},get BR(){return BR},get B(){return B},get NOPE(){return NOPE},get MC(){return MC},get DKEYS(){try{return DKEYS}catch(e){}},get VER(){return VER},get HALT(){try{return HALT}catch(e){}},get LIVE(){try{return LIVE}catch(e){}},get KURT(){try{return KURT}catch(e){}},get mPill(){try{return mPill}catch(e){}},get exportData(){return exportData},get MENUS(){return MENUS}};\n";
     body = body.toString("utf8").replace(/\n\}\n<\/script><\/body><\/html>\s*$/, hook + "}\n</script></body></html>");
   }
   r.writeHead(200, { "Content-Type": f.endsWith(".html") ? "text/html" : "application/octet-stream" }); r.end(body);
@@ -94,12 +94,12 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
 // ---------- Done 9: index.html untouched ----------
 {
   const idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  ok(idx.includes("const VER='1.6.1'"), "9: index.html VER is 1.6.1 (released)");
+  ok(idx.includes("const VER='1.6.2'"), "9: index.html VER is 1.6.2 (released)");
   ok(idx === fs.readFileSync(path.join(ROOT, "dev/index.html"), "utf8"), "9: friends' page identical to Scout Dev");
   // the real 1.5.5 page, from the rollback point, for the back-compat checks
   fs.writeFileSync(path.join(ROOT, "v155.html"), execSync("git show a95adc0:index.html", { cwd: ROOT }));
   const dev = fs.readFileSync(path.join(ROOT, "dev/index.html"), "utf8");
-  ok(dev.includes("const VER='1.6.1'"), "9: dev VER is 1.6.1");
+  ok(dev.includes("const VER='1.6.2'"), "9: dev VER is 1.6.2");
   ok(!dev.includes("#k="), "1: no #k= code in dev/index.html");
 }
 
@@ -315,7 +315,7 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   const seed = { ws_brate: JSON.stringify(ratesA), ws_custom: '["marker-one"]', ws_synckey: KEY, ws_syncid: "kurt", ws_syncn: "Kurt" };
   let { page, ctx, st } = await open("/dev/index.html", { seed, standalone: true });
   let bk = JSON.parse(await ls(page, "ws_backups") || "[]");
-  ok(bk.length === 1 && bk[0].reason === "before update to 1.6.1" && bk[0].data.ws_brate === seed.ws_brate && bk[0].data.ws_custom === seed.ws_custom, "8: first run of dev2 on 1.5.5 data makes copy #1");
+  ok(bk.length === 1 && bk[0].reason === "before update to 1.6.2" && bk[0].data.ws_brate === seed.ws_brate && bk[0].data.ws_custom === seed.ws_custom, "8: first run of dev2 on 1.5.5 data makes copy #1");
   ok(!JSON.stringify(bk).includes(KEY) && !("ws_synckey" in bk[0].data) && !("ws_backups" in bk[0].data), "8: copy holds data keys only, no sync key");
   ok(await ls(page, "ws_schema") === "2", "8: ws_schema set");
   ok(await ls(page, "ws_brate") === seed.ws_brate && await ls(page, "ws_custom") === seed.ws_custom, "8: data unchanged by the update");
@@ -404,18 +404,18 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   await page.click("#newsBtn");
   ok(await page.locator("#whatsnew").isVisible(), "7: opens on tap");
   const heads = await page.evaluate(() => [...document.querySelectorAll("#whatsnew > h3, #whatsnew > details > summary")].map((e) => e.textContent.trim()));
-  ok(heads.join("|") === "1.6.1|1.5.5|1.5.4|1.5.3|1.5.2|1.4.1|1.3.1|1.2.1|1.1.2|1.0.1", "7: one heading per version, newest first, dev label (" + heads.join("|") + ")");
+  ok(heads.join("|") === "1.6.2|1.6.1|1.5.5|1.5.4|1.5.3|1.5.2|1.4.1|1.3.1|1.2.1|1.1.2|1.0.1", "7: one heading per version, newest first, dev label (" + heads.join("|") + ")");
   ok(await page.evaluate(() => [...document.querySelectorAll("#whatsnew details")].every((d) => !d.open)), "7: older versions folded");
-  ok(await page.evaluate(() => document.querySelectorAll("#whatsnew > ul li").length) === 10, "7: 1.6.1 shows all 10 items, no dev builds");
+  ok(await page.evaluate(() => document.querySelectorAll("#whatsnew > ul li").length) === 1, "7: 1.6.2 shows its 1 item, no dev builds");
   await page.click('#whatsnew details:has(summary:text-is("1.5.2")) summary');
-  ok(await page.evaluate(() => document.querySelectorAll('#whatsnew details:nth-of-type(4) li').length) === 6, "7: 1.5.2 holds its 6 items");
+  ok(await page.evaluate(() => document.querySelectorAll('#whatsnew details:nth-of-type(5) li').length) === 6, "7: 1.5.2 holds its 6 items");
   const all = await page.evaluate(() => [...document.querySelectorAll("#whatsnew li")].map((l) => l.textContent));
   ok(all.some((t) => t.startsWith("1.5.5: New this week only counts")) && all.some((t) => t.startsWith("1.5.4:")) && all.some((t) => t.startsWith("1.5.3:")), "7: existing 1.5.x wording kept");
   const order = await page.evaluate(() => [...document.querySelectorAll("#v-more > .card h2, #v-more > .card > details > summary, #newsBtn > span:first-child")].map((e) => e.textContent.trim().replace(/\s+/g, " ")));
-  ok(order.join("|") === "Home state|Appearance|Your data|Add to Home Screen|Where prices come from|What’s new|Version 1.6.1", "Kurt3: More order (" + order.join("|") + ")");
+  ok(order.join("|") === "Home state|Appearance|Your data|Add to Home Screen|Where prices come from|What’s new|Version 1.6.2", "Kurt3: More order (" + order.join("|") + ")");
   ok(await page.evaluate(() => !document.querySelector("#v-more .card:not(:has(#whatsnew)) details[open]")), "Kurt3: Where prices come from folded");
   ok(await page.locator("#lastBk").innerText().then((t) => t.includes("never")), "Kurt3: last backup 'never' before any Back up");
-  ok(await page.locator("#bkBox").innerText().then((t) => t.includes("before update to 1.6.1")), "Kurt3: saved copies listed");
+  ok(await page.locator("#bkBox").innerText().then((t) => t.includes("before update to 1.6.2")), "Kurt3: saved copies listed");
   ok(st.errors.length === 0, "7: no page errors " + st.errors);
   await ctx.close();
 }
@@ -503,6 +503,26 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   await ctx.close();
 }
 
+{ // 1.6.2: four Boston breweries (Trillium, Downeast menus from data; Night Shift, Harpoon built-in lineups)
+  const { page, ctx, st } = await open("/dev/index.html");
+  const r = await page.evaluate(() => {
+    applyMenu("trillium", { asOf: "2026-12-12T10:00:00-05:00", url: "https://example.com/", items: [{ name: "Congress Street", style: "IPA", abv: 7.2, price: 19.2 }, { name: "Grand Caravan", style: "West Coast IPA", abv: 7, price: 19.2, notes: "pine, resin" }, { name: "Pilsner", style: "Pilsner", price: 14.2 }] });
+    applyMenu("downeast", { asOf: "2026-12-12T10:00:00-05:00", items: [{ name: "Original Blend", style: "Cider", price: 9.99, pack: "4-pack (12oz)", notes: "apple, sweet" }, { name: "Blackberry", style: "Cider", price: 9.99, pack: "4-pack (12oz)" }, { name: "Imperial Original", style: "Cider", abv: 8, price: 10.99, pack: "4-pack (12oz)" }] });
+    seedMenus();
+    const n = (br) => __T.BR.filter((b) => b.br === br).length;
+    const cong = __T.BR.filter((b) => b.n === "Congress Street" && b.br === "Trillium");
+    const dc = __T.BR.find((b) => b.br === "Downeast Cider" && b.n === "Original Blend");
+    const hp = __T.BR.filter((b) => b.n === "Harpoon IPA" && b.br === "Harpoon");
+    return { keys: Object.keys(__T.MENUS), cong: cong.length, congId: cong[0] && cong[0].id, dcTap: dc && dc.tap, dcBucket: dc && bucket(dc), hp: hp.length, hpId: hp[0] && hp[0].id, ns: __T.MENUS.nightshift && __T.MENUS.nightshift.lineup, hpl: __T.MENUS.harpoon && __T.MENUS.harpoon.lineup, nTr: n("Trillium") };
+  });
+  ok(["trillium", "downeast", "nightshift", "harpoon"].every((k) => r.keys.includes(k)), "1.6.2: all four new breweries have a menu (" + r.keys.join(",") + ")");
+  ok(r.cong === 1 && r.congId === "tr_cong", "1.6.2: Trillium menu merges with the built-in tr_cong (no duplicate)");
+  ok(r.hp === 1 && r.hpId === "ml_harpoon", "1.6.2: Harpoon lineup merges with the built-in Harpoon IPA");
+  ok(r.dcTap === 0 && r.dcBucket == null, "1.6.2: cider 4-pack price shown as a pack (no per-16oz value), no taste bucket");
+  ok(r.ns === true && r.hpl === true, "1.6.2: Night Shift and Harpoon are lineup-only");
+  ok(st.errors.length === 0, "1.6.2: no page errors " + st.errors);
+  await ctx.close();
+}
 await browser.close(); srv.close();
 console.log(`scout dev2 e2e: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
