@@ -9,8 +9,8 @@ Live = 1.6.1 on both pages (main @ ff4c775). Friends' copy stays on 1.6.1 until 
 | # | Step | State |
 |---|------|-------|
 | 0 | Rollback branch `release-1.6.1` @ ff4c775 | done |
-| 1 | Coordinator recon of brewery pages (cloud browser) → recon.md | in progress |
-| 2 | Analyst intake.md | next |
+| 1 | Coordinator recon of brewery pages (cloud browser) → recon.md | done |
+| 2 | Analyst intake.md | in progress |
 | 3 | Designer + reviewer feasibility (together) | — |
 | 4 | Kurt approves design → scope freezes | STOP POINT |
 | 5 | Builder: 1.7.1-dev1, dev/index.html only, branch dev-1.7.1-dev1 | — |
