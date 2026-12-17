@@ -1,0 +1,69 @@
+{
+ "fetched": "2026-12-17T13:16:25.903Z",
+ "pages": {
+  "treehouse": {
+   "url": "https://orders.treehousebrew.com/oa/start-order?ml=50c4561a4b52ec164314",
+   "status": "ok",
+   "chars": 105651
+  },
+  "deciduous": {
+   "url": "https://deciduousbrewingcompany.toast.site/",
+   "status": "http 403",
+   "chars": 0
+  },
+  "zerogravity": {
+   "url": "https://order.toasttab.com/online/zerogravity",
+   "status": "http 403",
+   "chars": 0
+  },
+  "foam": {
+   "url": "https://foambrewers.com/menu",
+   "status": "ok",
+   "chars": 6041
+  },
+  "foam-cans": {
+   "status": "ok",
+   "count": 12
+  },
+  "stark": {
+   "url": "https://order.spoton.com/so-stark-brewing-company-and-restaurant-19563/manchester-nh/6659fcc7a6bab1003fdbc40e",
+   "status": "ok",
+   "chars": 13334
+  },
+  "lamplighter": {
+   "url": "https://lamplighterbrewing.com/collections/at-the-retail-counter",
+   "status": "ok",
+   "chars": 1443
+  },
+  "lamplighter-home": {
+   "url": "https://lamplighterbrewing.com/",
+   "status": "ok",
+   "chars": 1850
+  },
+  "trillium": {
+   "url": "https://order.toasttab.com/online/trillium-brewing-company-fort-point",
+   "status": "http 403",
+   "chars": 0
+  },
+  "downeast": {
+   "url": "https://order.toasttab.com/online/downeastciderhouse",
+   "status": "http 403",
+   "chars": 0
+  },
+  "spyglass": {
+   "url": "https://www.spyglassbrewing.com/cans-to-go?v=1797513385824",
+   "status": "ok",
+   "chars": 389
+  },
+  "kelsen": {
+   "url": "https://order.toasttab.com/online/kelsen-brewing-44-nashua-road",
+   "status": "http 403",
+   "chars": 0
+  },
+  "benny": {
+   "url": "https://order.toasttab.com/online/benny-brewing-co-1429-sans-souci-parkway",
+   "status": "http 403",
+   "chars": 0
+  }
+ }
+}

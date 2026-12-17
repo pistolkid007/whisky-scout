@@ -1,0 +1,7 @@
+# kelsen
+# url: https://order.toasttab.com/online/kelsen-brewing-44-nashua-road
+# final: https://order.toasttab.com/online/kelsen-brewing-44-nashua-road
+# http: 403
+# status: http 403
+# fetched: 2026-12-17T13:18:16.791Z
+
