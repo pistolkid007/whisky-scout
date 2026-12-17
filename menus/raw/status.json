@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-17T13:16:25.903Z",
+ "fetched": "2026-12-17T13:19:50.757Z",
  "pages": {
   "treehouse": {
    "url": "https://orders.treehousebrew.com/oa/start-order?ml=50c4561a4b52ec164314",
@@ -51,9 +51,9 @@
    "chars": 0
   },
   "spyglass": {
-   "url": "https://www.spyglassbrewing.com/cans-to-go?v=1797513385824",
+   "url": "https://www.spyglassbrewing.com/cans-to-go?v=1797513590626",
    "status": "ok",
-   "chars": 389
+   "chars": 2954
   },
   "kelsen": {
    "url": "https://order.toasttab.com/online/kelsen-brewing-44-nashua-road",
