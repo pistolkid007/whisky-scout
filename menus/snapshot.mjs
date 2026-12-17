@@ -19,7 +19,7 @@ const PAGES = [
   ['lamplighter-home', 'https://lamplighterbrewing.com/'],
   ['trillium', 'https://order.toasttab.com/online/trillium-brewing-company-fort-point'],
   ['downeast', 'https://order.toasttab.com/online/downeastciderhouse'],
-  ['spyglass', 'https://www.spyglassbrewing.com/cans-to-go?v=' + Date.now()],
+  ['spyglass', 'https://www.spyglassbrewing.com/cans-to-go?v=' + Date.now(), { noJs: true }],
   ['kelsen', 'https://order.toasttab.com/online/kelsen-brewing-44-nashua-road'],
   ['benny', 'https://order.toasttab.com/online/benny-brewing-co-1429-sans-souci-parkway'],
 ];
@@ -32,7 +32,7 @@ async function readPage(ctx, url) {
     const res = await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForLoadState('networkidle', { timeout: 30000 }).catch(() => {});
     // Scroll down in steps so lazy-loaded menu sections render (no clicks).
-    for (let i = 0; i < 25; i++) {
+    for (let i = 0; i < 25 && await page.evaluate(() => typeof window.scrollBy === 'function').catch(() => false); i++) {
       const done = await page.evaluate(() => {
         window.scrollBy(0, window.innerHeight);
         return window.scrollY + window.innerHeight >= document.body.scrollHeight - 5;
@@ -61,12 +61,14 @@ const ctx = await browser.newContext({
   locale: 'en-US',
   timezoneId: 'America/New_York',
 });
+// Scripts-off context: reads the server HTML as a plain fetch would (no age-page redirect, nothing clicked).
+const ctxNoJs = await browser.newContext({ javaScriptEnabled: false, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' });
 const status = { fetched: new Date().toISOString(), pages: {} };
 
 for (const [id, url, opt] of PAGES) {
   let r, st;
   try {
-    r = await readPage(ctx, url);
+    r = await readPage(opt?.noJs ? ctxNoJs : ctx, url);
     st = BOT.test(r.text.slice(0, 3000)) && r.text.length < 20000 ? 'blocked' : r.text.trim().length < 200 ? 'empty' : r.http >= 400 ? `http ${r.http}` : 'ok';
   } catch (e) {
     st = 'error: ' + String(e.message || e).split('\n')[0].slice(0, 200);
