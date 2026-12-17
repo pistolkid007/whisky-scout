@@ -1,0 +1,36 @@
+# Saves the text of each brewery to-go menu page to menus/raw/ (see menus/snapshot.mjs).
+# Runs Tue/Thu/Sat about 6:20 am Eastern, before the Claude menu refresh at 7:47, or from the Run workflow button.
+# Read-only on every site: no clicks, sign-ins, orders, age checks or bot checks.
+name: Menu snapshots
+on:
+  schedule:
+    - cron: '20 11 * * 2,4,6'
+  workflow_dispatch:
+concurrency:
+  group: menu-snapshots
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Playwright Chromium
+        run: |
+          cd menus && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+      - name: Snapshot menus
+        run: node menus/snapshot.mjs
+      - name: Commit snapshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add menus/raw
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "menus: raw snapshots $(TZ=America/New_York date +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && break; sleep 5; done
