@@ -69,11 +69,6 @@ India Pale Ale
 Label Artist:
 Dean Liebau
 SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
-SEASONAL
 Arc Of Petals
 India Pale Ale
 Label Artist:
@@ -234,11 +229,6 @@ India Pale Ale
 Label Artist:
 Dean Liebau
 SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
-SEASONAL
 Arc Of Petals
 India Pale Ale
 Label Artist:
@@ -392,11 +382,6 @@ India Pale Ale
 Label Artist:
 Dean Liebau
 SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
-SEASONAL
 Arc Of Petals
 India Pale Ale
 Label Artist:
@@ -540,11 +525,6 @@ Long Distance Driver
 India Pale Ale
 Label Artist:
 Dean Liebau
-SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
 SEASONAL
 Arc Of Petals
 India Pale Ale
@@ -701,11 +681,6 @@ India Pale Ale
 Label Artist:
 Dean Liebau
 SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
-SEASONAL
 Arc Of Petals
 India Pale Ale
 Label Artist:
@@ -861,11 +836,6 @@ India Pale Ale
 Label Artist:
 Dean Liebau
 SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
-SEASONAL
 Arc Of Petals
 India Pale Ale
 Label Artist:
@@ -1020,11 +990,6 @@ Long Distance Driver
 India Pale Ale
 Label Artist:
 Dean Liebau
-SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
 SEASONAL
 Arc Of Petals
 India Pale Ale
@@ -1185,11 +1150,6 @@ India Pale Ale
 Label Artist:
 Dean Liebau
 SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
-SEASONAL
 Arc Of Petals
 India Pale Ale
 Label Artist:
@@ -1336,171 +1296,6 @@ Long Distance Driver
 India Pale Ale
 Label Artist:
 Dean Liebau
-SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
-SEASONAL
-Arc Of Petals
-India Pale Ale
-Label Artist:
-Zoë Myers
-SEASONAL
-Heavy Water
-American Stout
-Label Artist:
-Will Gebhard
-LIMITED RELEASE
-The Factory
-Imperial Stout
-Label Artist:
-Jamie Tam
-LIMITED RELEASE
-Champagne From A Paper Cup
-American Lager
-Label Artist:
-Jamie Tam
-LIMITED RELEASE
-Pét Nat
-2022 Pétillant Naturel
-Label Artist:
-Montgomery Sheridan
-Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
-Friday, December 25, 2026
-Burlington - Waterfront
-Friday, January 1, 2027
-Burlington - Waterfront
-Friday, January 8, 2027
-Burlington - Waterfront
-Friday, January 15, 2027
-Burlington - Waterfront
-Friday, January 22, 2027
-Burlington - Waterfront
-Friday, January 29, 2027
-Burlington - Waterfront
-Friday, February 5, 2027
-Burlington - Waterfront
-Friday, February 12, 2027
-Burlington - Waterfront
-Location
-112 Lake St, Burlington, VT 05401
-Burlington Directions
-Hinesburg Directions
-Help
-Contact us
-Find Our Beer
-Jobs
-Canvas Contest
-PakTech Recycling
-Private Events
-FAQ
-Navigate
-Home
-Offerings
-About
-Shop
-Contact
-News
-Events
-Follow
-Instagram
-Facebook
-YouTube
-Twitter
-Beer Advocate
-Untappd
-Hours
-Mon. 12 PM - 8 PM
-Tue. 12 - 8 PM
-Wed. 12 - 8 PM
-Thu. 12 - 8 PM
-Fri. 12 PM - 11 PM
-Sat. 10 AM - 11 PM
-Sun. 10 AM - 7 PM
-
-
-=== https://foambrewers.com/cans/dead-wax
-Our Menu
-Releases
-About
-Events
-Shop
-Locations
-Dead Wax
-Style:
-India Pale Ale
-ABV:
-6.8%
-Size:
-4pk - 16oz Cans
-Description:
-
-Dead wax is the stretch of vinyl between the last song and the label. No music, just the needle riding it out. It’s also where engineers etch their little secrets into the record, which is fitting, because there’s a whole lot of Vic Secret in here.
-
-We start with pilsner malt and Vermont-grown flaked wheat for a soft, easy base, then dry hop it generously with Vic Secret and Sultana. The aroma is big citrus and tropical fruit. The sip is tangerine and ripe pineapple, sliding into a creamy, creamsicle finish that’s smoother than an IPA usually gets away with.
-
-The first time we tasted it, our full review was “damn, this is yummy.” We’ve poured a lot of it since 2019 and still haven’t come up with a better one.
-
-Tasting Notes:
-Tangerine, Pineapple, Creamsicle
-Artist:
-Sarah Letteney
-Currently Available to Purchase at our Burlington brewery.
-Takeaway Cans + Bottles
-
-Please note that while we do our best to keep this list up to date, it is not always (100%) accurate. If you are at the brewery, and looking to take some beer home with you, please ask your server for the most up to date can and growler availability.
-
-LIMITED RELEASE
-Horizon Lines
-Fruited Imperial IPA
-Label Artist:
-Will Gebhard
-LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
-Dizzy In My Head
-Double IPA
-Label Artist:
-Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
-YEAR ROUND
-Built To Spill
-Double IPA
-Label Artist:
-Jackson Tupper
-YEAR ROUND
-Dead Flowers
-India Pale Ale
-Label Artist:
-Sarah Ingraham
-YEAR ROUND
-Tranquil Pils
-A Foam Brewers Original Lager
-Label Artist:
-Alyssa McCabe
-YEAR ROUND
-Canvas
-Pale Ale
-Label Artist:
-Jackson Glover
-YEAR ROUND
-Long Distance Driver
-India Pale Ale
-Label Artist:
-Dean Liebau
-SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
 SEASONAL
 Arc Of Petals
 India Pale Ale
@@ -1660,11 +1455,6 @@ India Pale Ale
 Label Artist:
 Dean Liebau
 SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
-SEASONAL
 Arc Of Petals
 India Pale Ale
 Label Artist:
@@ -1812,10 +1602,156 @@ India Pale Ale
 Label Artist:
 Dean Liebau
 SEASONAL
-Dead Wax
+Arc Of Petals
 India Pale Ale
 Label Artist:
-Sarah Letteney
+Zoë Myers
+SEASONAL
+Heavy Water
+American Stout
+Label Artist:
+Will Gebhard
+LIMITED RELEASE
+The Factory
+Imperial Stout
+Label Artist:
+Jamie Tam
+LIMITED RELEASE
+Champagne From A Paper Cup
+American Lager
+Label Artist:
+Jamie Tam
+LIMITED RELEASE
+Pét Nat
+2022 Pétillant Naturel
+Label Artist:
+Montgomery Sheridan
+Upcoming Beer Releases
+Friday, December 18, 2026
+Burlington - Waterfront
+Friday, December 25, 2026
+Burlington - Waterfront
+Friday, January 1, 2027
+Burlington - Waterfront
+Friday, January 8, 2027
+Burlington - Waterfront
+Friday, January 15, 2027
+Burlington - Waterfront
+Friday, January 22, 2027
+Burlington - Waterfront
+Friday, January 29, 2027
+Burlington - Waterfront
+Friday, February 5, 2027
+Burlington - Waterfront
+Friday, February 12, 2027
+Burlington - Waterfront
+Location
+112 Lake St, Burlington, VT 05401
+Burlington Directions
+Hinesburg Directions
+Help
+Contact us
+Find Our Beer
+Jobs
+Canvas Contest
+PakTech Recycling
+Private Events
+FAQ
+Navigate
+Home
+Offerings
+About
+Shop
+Contact
+News
+Events
+Follow
+Instagram
+Facebook
+YouTube
+Twitter
+Beer Advocate
+Untappd
+Hours
+Mon. 12 PM - 8 PM
+Tue. 12 - 8 PM
+Wed. 12 - 8 PM
+Thu. 12 - 8 PM
+Fri. 12 PM - 11 PM
+Sat. 10 AM - 11 PM
+Sun. 10 AM - 7 PM
+
+
+=== https://foambrewers.com/cans/the-factory
+Our Menu
+Releases
+About
+Events
+Shop
+Locations
+The Factory
+Style:
+Imperial Stout
+ABV:
+10.0%
+Size:
+4pk - 16oz Cans
+Description:
+
+The Factory is a concept that was born many years ago. Inspired by Terry's Chocolate Orange, The Factory is a smooth yet indulgent experience. Brewed with the juice and zest of hundreds of freshly picked California oranges, cocao nibs, and a significant portion of wheat, it is nearly impossible to notice the oh so gentle 10% abv. Perfect for a stocking stuffer, or unwinding after this sometimes exhausting family gatherings.
+
+Tasting Notes:
+Freshly Cracked Orange Peel, Milk Chocolate, Citrus, Tootsie Roll
+Artist:
+Jamie Tam
+Currently Available to Purchase at our Burlington brewery.
+Takeaway Cans + Bottles
+
+Please note that while we do our best to keep this list up to date, it is not always (100%) accurate. If you are at the brewery, and looking to take some beer home with you, please ask your server for the most up to date can and growler availability.
+
+LIMITED RELEASE
+Horizon Lines
+Fruited Imperial IPA
+Label Artist:
+Will Gebhard
+LIMITED RELEASE
+Distopian Dream Girl
+India Pale Ale
+Label Artist:
+Jackson Tupper
+LIMITED RELEASE
+Dizzy In My Head
+Double IPA
+Label Artist:
+Abbie Cates
+LIMITED RELEASE
+Blotto Brew
+German Style Pilsner
+YEAR ROUND
+Built To Spill
+Double IPA
+Label Artist:
+Jackson Tupper
+YEAR ROUND
+Dead Flowers
+India Pale Ale
+Label Artist:
+Sarah Ingraham
+YEAR ROUND
+Tranquil Pils
+A Foam Brewers Original Lager
+Label Artist:
+Alyssa McCabe
+YEAR ROUND
+Canvas
+Pale Ale
+Label Artist:
+Jackson Glover
+YEAR ROUND
+Long Distance Driver
+India Pale Ale
+Label Artist:
+Dean Liebau
 SEASONAL
 Arc Of Petals
 India Pale Ale

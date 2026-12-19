@@ -1,10 +1,10 @@
 {
- "fetched": "2026-12-17T13:19:50.757Z",
+ "fetched": "2026-12-19T13:23:02.347Z",
  "pages": {
   "treehouse": {
    "url": "https://orders.treehousebrew.com/oa/start-order?ml=50c4561a4b52ec164314",
    "status": "ok",
-   "chars": 105651
+   "chars": 119718
   },
   "deciduous": {
    "url": "https://deciduousbrewingcompany.toast.site/",
@@ -19,7 +19,7 @@
   "foam": {
    "url": "https://foambrewers.com/menu",
    "status": "ok",
-   "chars": 6041
+   "chars": 6288
   },
   "foam-cans": {
    "status": "ok",
@@ -33,12 +33,12 @@
   "lamplighter": {
    "url": "https://lamplighterbrewing.com/collections/at-the-retail-counter",
    "status": "ok",
-   "chars": 1443
+   "chars": 1482
   },
   "lamplighter-home": {
    "url": "https://lamplighterbrewing.com/",
    "status": "ok",
-   "chars": 1850
+   "chars": 1836
   },
   "trillium": {
    "url": "https://order.toasttab.com/online/trillium-brewing-company-fort-point",
@@ -51,9 +51,9 @@
    "chars": 0
   },
   "spyglass": {
-   "url": "https://www.spyglassbrewing.com/cans-to-go?v=1797513590626",
+   "url": "https://www.spyglassbrewing.com/cans-to-go?v=1797686582284",
    "status": "ok",
-   "chars": 2954
+   "chars": 3205
   },
   "kelsen": {
    "url": "https://order.toasttab.com/online/kelsen-brewing-44-nashua-road",

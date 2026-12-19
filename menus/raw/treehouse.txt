@@ -3,7 +3,7 @@
 # final: https://orders.treehousebrew.com/oa/order/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-17T13:19:58.661Z
+# fetched: 2026-12-19T13:23:11.645Z
 
 Tree House Brewing Company
 Sign Up
@@ -32,7 +32,7 @@ Whole Bean Coffee
 Seltzer & Soda
 Gratuity
 Filter
-This store is currently closed and will begin accepting orders again Today @ 9:00 AM – 8:00 PM
+This store is currently closed and will begin accepting orders again Today @ 9:00 AM – 9:00 PM
 Mixed Cases/Variety Packs
 Joy to the Juice Mix [4-Pack]
 
@@ -45,6 +45,30 @@ Santa's Stout Mix Vol. 2 [4-Pack]
 Forget the milk! Santa wants these Stouts with his cookies! Contains: 1 Coquito Stout (Milk Stout, 7.6% ABV, 16oz) 1 Moment of Clarity Holiday Cocoa (Milk Stout, 6.4% ABV, 16oz) 1 Single Shot Peppermint Stick (Coffee Milk Stout, 6.4% ABV, 16oz) 1 Single Shot - Winter Edition (Coffee Milk Stout, 6.4% ABV, 16oz)
 
 $21.95
+View Details
+Sappy Holidays [12-Pack]
+
+We'll be the sappiest bunch of beer lovers this side of the brewery! Contains: 2 King Sap (Double IPA, 7.8% ABV, 16oz) 2 Sap (American IPA, 7% ABV, 16oz) 2 Sapling (American Pale Ale, 5.2% ABV, 16oz) 2 SSSappp (American IPA, 7% ABV, 16oz) 2 Super Sap (American Double IPA, 7.9% ABV, 16oz) 2 Very Sappy (American Double IPA, 8.2% ABV, 16oz)
+
+$55.10
+View Details
+Hazy Little Hopsmas Mix [12-Pack]
+
+Have yourself a hazy little hopsmas... Contains: 2 Gift of Hops (Double IPA, 7.7% ABV, 16oz) 1 All I Want For Christmas Is Juice (American Double IPA, 8.1% ABV, 16oz) 1 All Is Bright (Double IPA, 7.8% ABV, 16oz) 1 Candle Light (Pale Ale, 4% ABV, 16oz) 1 Gift of Haze (Double IPA, 8% ABV, 16oz) 1 Heavenly Peace (American Pale Ale, 5.5% ABV, 16oz) 1 Hopsmas (Double IPA, 8.1% ABV, 16oz) 1 It's The Most Wonderful Time For This Beer (American Double IPA, 8.2% ABV, 16oz) 1 JJJuliusss - Festive Edition (American IPA, 6.8% ABV, 16oz) 1 Jolly Juice (American Double IPA, 8.2% ABV, 16oz) 1 Wafflebanger Festive Morning (Double IPA, 8% ABV, 16oz)
+
+$59.85
+View Details
+Holiday Hero Mix [12-Pack]
+
+Not all heroes wear capes... here's your chance to own the holiday! Contains: 1 All I Want For Christmas Is Juice (American Double IPA, 8.1% ABV, 16oz) 1 All Is Bright (Double IPA, 7.8% ABV, 16oz) 1 Curiosity 165 (Double IPA, 7.8% ABV, 16oz) 1 Gift of Haze (Double IPA, 8% ABV, 16oz) 1 Gift of Hops (Double IPA, 7.7% ABV, 16oz) 1 Hopsmas (Double IPA, 8.1% ABV, 16oz) 1 Hunker Down (German Ale, 5.4% ABV, 16oz) 1 It's The Most Wonderful Time For This Beer (American Double IPA, 8.2% ABV, 16oz) 1 JJJuliusss - Festive Edition (American IPA, 6.8% ABV, 16oz) 1 Juicy All The Way (American Double IPA, 8% ABV, 16oz) 1 Pomegranate Tart (Tart Wheat Beer, 5.4% ABV, 16oz) 1 Single Shot - Winter Edition (Coffee Milk Stout, 6.4% ABV, 16oz)
+
+$58.80
+View Details
+Hoppy Holi-Daze [12-Pack]
+
+Let the holidaze commence! Contains: 2 Daze (American IPA, 6.9% ABV, 16oz) 2 Gift of Hops (Double IPA, 7.7% ABV, 16oz) 2 It's The Most Wonderful Time For This Beer (American Double IPA, 8.2% ABV, 16oz) 1 Bomb Cyclone (American Double IPA, 8.4% ABV, 16oz) 1 King Julius (Double IPA, 8.2% ABV, 16oz) 1 Jolly Juice (American Double IPA, 8.2% ABV, 16oz) 1 JJJuliusss - Festive Edition (American IPA, 6.8% ABV, 16oz) 1 On The Fly (Double IPA, 8.1% ABV, 16oz) 1 Sapling (American Pale Ale, 5.2% ABV, 16oz)
+
+$58.30
 View Details
 Now That's What I Call a HOLIDAY Mix! [24-Pack]
 
@@ -70,23 +94,11 @@ Dream Team [12-Pack]
 
 $51.80
 View Details
-Tree House Stout-Mas Mix [12-Pack]
+Dream Team Mix [24-Pack]
 
-Sleigh the season, one stout at a time. Contains: 2 Chocolate Chip Coffee Cake Stout (American Stout, 7.6% ABV, 16oz) 2 Coquito Stout (Milk Stout, 7.6% ABV, 16oz) 2 Moment of Clarity Holiday Cocoa (Milk Stout, 6.4% ABV, 16oz) 2 Peppermint Chocolate Stout (American Stout, 8.2% ABV, 16oz) 2 Single Shot Peppermint Stick (Coffee Milk Stout, 6.4% ABV, 16oz) 2 Single Shot - Winter Edition (Coffee Milk Stout, 6.4% ABV, 16oz)
+Original greatness, together again! Contains: 8 Julius- Our Flagship American IPA 8 Green- Flagship Cross Continental IPA 8 Haze- Flagship Double IPA
 
-$64.90
-View Details
-I Want It All! [12-Pack]
-
-(Limit 4 Per Person) And you can have it all! Contains: 1 When the Rivers Freeze (Pilsner, 5.4% ABV, 16oz) 1 Double Peach Tart (Tart Wheat Ale, 5.4% ABV, 16oz) 1 Trail Fresh Hop Idaho 7 (Pilsner, 5.1% ABV, 12oz) 1 Eureka w/ Peacharine (Blonde Ale, 4.2% ABV, 16oz) 1 Nomad Oak 12oz (Oak-Conditioned Czech Dark Lager, 4.8% ABV, 12oz) 1 All That Is & All That Ever Will Be (Milk Stout, 6.5% ABV, 16oz) 1 Single Shot Vanilla Bean (Sweet Milk Stout, 6.4% ABV, 16oz) 1 Juicy Machine (IPA, 7.1% ABV, 16oz) 1 O-Six (American IPA, 6.8% ABV, 16oz) 1 Juice Project Citra + Rakau (Double IPA, 8.4% ABV, 16oz) 1 Tiny Treat (Pale Ale, 5.4% ABV, 16oz) 1 Diamond Fern (Double IPA, 7.8% ABV, 16oz)
-
-$52.35
-View Details
-Crispy Singles Mix [12-Pack]
-
-(Limit 4 Per Person) Twelve Beers, One Mission: Pure Drinkability Contains: 1 Belgian Blonde 12oz Can (Belgian-style Blonde Ale, 5.8% ABV, 12oz) 1 Charlton Lager (Lager, 4.5% ABV, 16oz) 1 Cranberry Tart (Tart Wheat Beer, 5% ABV, 16oz) 1 Kindling (Lager, 4.7% ABV, 16oz) 1 Komorebi: Natsukashii (Japanese Rice Lager, 4.7% ABV, 16oz) 1 Meemaw (Harvest Ale, 4.7% ABV, 16oz) 1 Old Man (Extra Special Bitter, 5.4% ABV, 16oz) 1 Parel 12oz (Belgian Pilsner, 5% ABV, 12oz) 1 The Three Sisters Fruit Basket (Sour Saison, 5.5% ABV, 16oz) 1 Trailbreaker (Oak-Conditioned German Pils, 5.1% ABV, 12oz) 1 Turas (Scotch Ale, 5.8% ABV, 16oz) 1 Twigs (Rauch Altbier, 5.5% ABV, 16oz)
-
-$46.40
+$103.60
 View Details
 Ultimate Cold Brew Collection [12-Pack]
 
@@ -94,7 +106,43 @@ A celebration of the Tree House Coffee Company cold brew program. This one is fo
 
 $48.50
 View Details
+Ultimate Canned Cocktail Combo
+
+(Craft Canned Cocktails, 7-8.5% ABV, 12oz, Limit 4 Per Person) Enjoy our deliciously unique craft canned cocktails in this 12-Pack Mix Contains: 2 Admiral Percy's Punch (Craft Canned Cocktail, 7% ABV, 12oz) 2 Airmail (Craft Canned Cocktail, 7% ABV, 12oz) 2 Caddie Cooler (Craft Canned Cocktail, 7% ABV, 12oz) 2 Pomegranate Vodka Soda (Craft Canned Cocktail, 5% ABV, 12oz) 2 Transfusion (Craft Canned Cocktail, 7% ABV, 12oz) 2 Wild Strawberry & Basil Vodka Soda (Canned Cocktail, 7% ABV, 12oz)
+
+$47.50
+View Details
+Tree House Seltzer & Soda Sampler [12-Pack]
+
+(Non-alcoholic Seltzer, 12oz) A mix of our flavorful and refreshing seltzers & newest prebiotic soda! Contains: 2 Cinnamon Sugar Cookie Seltzer 1 Codder Seltzer 1 Grapefruit Seltzer 1 Lime Seltzer 1 Strawberry Lemonade Seltzer 1 Razzy Seltzer 1 Razzy Sour Seltzer 1 Sunset Seltzer 1 Cherry Soda 1 Lemon Lime Soda 1 Ginger Ale Soda
+
+$17.25
+View Details
+Bubble Hop Sampler [12-Pack]
+
+(Limit 4 Per Person) Seed your gut with happiness! Contains: 3 Bubble Hop Citra (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Galaxy (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Mosaic (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Motueka (Non-Alcoholic Hop Sparkling Beverage, 12oz)
+
+$21.00
+View Details
 Beer Cans
+Julius [Full Case]
+
+(American IPA, 6.8% ABV, 16oz) An entire case of Julius!? Bursting with pungent American hops, Julius - our flagship American IPA - is a bright, juicy beer filled with flavors and aromas of mango, peach, passionfruit, and a melange of citrus juice. A soft, pillowy mouthfeel and rounded bitterness ensure Julius will never tire the palate - a true joy to drink!
+
+$99.60
+View Details
+Green [Full Case]
+
+(American IPA, 7.5% ABV, 16oz) Our cross-continental IPA! Made with Australian and American hops, this tropical heavy IPA opens up in the glass with hugely flavorful notes of lemon-lime, pineapple, orange sorbet, and tangerine. It has a soft but pointed bitterness and a rich, velvety mouth feel. Intensely kettle and dry hopped yet balanced and flavorful, Green is a beloved crew favorite here at Tree House!
+
+$99.60
+View Details
+Haze [Full Case]
+
+(Double IPA, 8.2% ABV, 16oz) Our Double IPA! We smell a ton of peach on the nose, with complimentary notes of orange and passionfruit. The flavor is similar with a blast of citrus fruit & peach quickly followed by a bounty of tropical fruit. A lingering and pleasant saturated hop oil finish awaits. . . . A real juice bomb of a beer!
+
+$111.60
+View Details
 Joy to the Juice Mix [4-Pack]
 
 A holly jolly lineup of hazy holiday cheer. Contains: 1 All I Want For Christmas Is Juice (American Double IPA, 8.1% ABV, 16oz) 1 It's The Most Wonderful Time For This Beer (American Double IPA, 8.2% ABV, 16oz) 1 I'm Dreaming of a Hazy Christmas (American Double IPA, 7.9% ABV, 16oz) 1 Juicy All The Way (American Double IPA, 8% ABV, 16oz)
@@ -113,6 +161,13 @@ All I Want For Christmas is Juice [4-Pack]
 
 $21.00
 View Details
+New!
+All is Bright [4-Pack]
+
+(Double IPA, 7.8%, 16oz) All is Bright is a West Coast Double IPA that pours with brilliant clarity and a crown of resinous foam. A homecoming of sorts from our travels west, we blended Citra, Cascade, Centennial, Chinook, Columbus, Amarillo, Mosaic, and Simcoe hops. It bursts with sticky notes of pine sap, tropical citrus, stone fruit and berry jams, culminating in a properly dank finish.
+
+$20.00
+View Details
 Bomb Cyclone [4-Pack]
 
 (American Double IPA, 8.4%, 16z) The snow is liable to fall any day here in New England, leaving the landscape blanketed in a peaceful and comforting embrace of white. Pouring an opaque yellow color in the glass, Bomb Cyclone carries intense notes of citrus, coconut, guava gummies, and strawberry bubble gum. There is a pleasant bitterness on the finish that beautifully entices your next sip. An extra kettle and dry-hopped rendition of our winter seasonal Snow, Bomb Cyclone only comes around once a year, and we will relish this beer the way we do a deep and fluffy snowfall in the dead of winter—enjoy!
@@ -124,6 +179,19 @@ Brighter Lights [4-Pack]
 (Pale Ale with Peach Puree, 5.5%, 16oz) Brighter Lights is a rendition of Heavenly Peace conditioned on peach purée! This soft and fluffy Pale Ale is brewed with a blend of Citra and Peacharine hops that burst with notes of grapefruit peel, mango juice, peach rings, and ripe nectarines! The addition of peach purée adds a sweet and sticky swirl of summer stone fruit that lingers between each sip!
 
 $16.80
+View Details
+Brighter Than Starlight [4-Pack]
+
+(Double IPA, 8.3%, 16oz) Brighter Than Starlight is a beer that celebrates unconditional love, and the idea that such a bond grows more inseparable and important as time goes on. It is a milestone beer and one we are truly excited to share with you! Brewed with oats, Citra, Nelson, and Galaxy hops, Brighter Than Starlight is a straight juice bomb.
+
+$21.00
+View Details
+New!
+Candle Light [4-Pack]
+
+(Pale Ale, 4%, 16oz) Candlelight is a Pale Ale meant to be shared as we unwind from the bitter New England cold. Soft and sessionable, we blended select lots of Citra and Amarillo that float over its fluffy head of foam. Aromas of juicy clementines, sweet lemon custard, and orange vanilla taffy give way to notes of stone fruit and mango.
+
+$15.80
 View Details
 New!
 Curiosity 165 [4-Pack]
@@ -137,6 +205,12 @@ Daze [4-Pack]
 (American IPA, 6.9%, 16oz) A single IPA rendition of our exemplary flagship Double IPA, Haze, Daze features everything you love about Haze in a slightly lower alcohol package. Pouring a glowing yellow color in the glass, we experience notes of peach, orange juice, and apricot balanced by a gentle, refreshing bitterness. Daze makes no compromises and has immediately carved out a place in the core line-up by holding its own against established Tree House heavyweights. Enjoy!
 
 $16.80
+View Details
+Emperor Julius [4-Pack]
+
+(Double IPA, 8.8%ABV, 16oz) - Emperor Julius stands tall alongside Very HHHazyyy at the very top of the Tree House family tree. We don't take brewing a beer like this lightly. It has to make sense, and the flavors have to be soft, rounded, elegant, and easy to drink all the way through the glass. To that end, we consider Emperor Julius to be a triumph. It pours a most beautiful opaque orange color in the glass and gives off notes of rich orange juice, orange starburst, melon Hi-Chews, and overripe mango.
+
+$23.00
 View Details
 Eureka Nelson [4-Pack]
 
@@ -152,11 +226,11 @@ Eureka Nelson Peach [4-Pack]
 $17.80
 View Details
 New!
-Evergreen [4-Pack]
+Gift of Haze [4-Pack]
 
-(IPA, 7.8%, 16oz) Evergreen is a rendition of Green brewed with spruce tips. This addition serves to thoughtfully complement its hoppy pineapple notes with a burst of the woodland's hidden gems. It pours a glowing yellow color and carries aromas of overripe pineapple, pineapple gummies, citrus zest, juicy berries, and pine. It is a shining example of what is possible when delicious, simple ingredients are paired with refined brewing expertise. Enjoy!
+(Double IPA, 8%, 16oz) Gift of Haze is a Double IPA crafted to capture our favorite attributes of Tree House-style hoppy beer. What begins as a grist with a heavy dose of wheat and oats undergoes a variety of novel hot-side processes to heighten a massive charge of hops. Bursting from a fluffy, creamy body, Peacharine, Citra, pESHarine, and Tangier create waves of Cara Cara orange, sweet kiwi, yellow nectarine, and bright lychee notes. We hope you enjoy this hop-saturated, effortlessly drinkable delight with those you love.
 
-$17.80
+$20.00
 View Details
 Gift of Hops [4-Pack]
 
@@ -193,6 +267,12 @@ Heavenly Peace [4-Pack]
 (American Pale Ale, 5.5%, 16oz) Heavenly Peace is a pale ale brewed with Peacharine hops and an incredibly exciting hop from our friends at Freestyle Hops in New Zealand. Peach for days, with complex tropical notes that are wholly unique.
 
 $15.80
+View Details
+Hopsmas [4-Pack]
+
+(Double IPA, 8.1%, 16oz) A beer fit for a festive occasion, Hopsmas is an all-encompassing look at our worldly travels spent hand-selecting the finest lots and representing the full spectrum of aromatics unique to New Zealand’s terroir. It pours a cloudy orange color, with heaps of foam clinging to the glass. The combination of a remarkable nine different hop lineages creates a cornucopia of topicality bursting with notes of Gala melon, passionfruit, white grape, stone fruit jams, and citrus juice.  We hope it serves as an elevated tasting experience to share with friends and family alike this holiday season—Enjoy!
+
+$22.00
 View Details
 I'm Dreaming of a Hazy Christmas [4-Pack]
 
@@ -278,9 +358,10 @@ JJJuicyyy Machine [4-Pack]
 
 $19.80
 View Details
-Juice Project Citra + Eggers Special [4-Pack]
+New!
+Juice Project Citra + Mandarina Bavaria [4-Pack]
 
-(Double IPA, 8.4%, 16oz) Utilizing our transformative Juice Project approach, Juice Project Citra + Eggers Special is a blend of Northern and Southern Hemisphere hops. With minimal hops in the boil and a staggering amount on the cold side, the result is an absolute juice bomb with minimal bitterness! Citra and Eggers Special combine to create potent notes of mango nectar, candied citrus peel, ripe pineapple, and stone fruit smoothies. This beer represents the possibilities that emerge when inventive recipe creation is paired with the finest hand-selected hops from around the world.
+(Double IPA, 8.4%, 16oz) Utilizing our transformative Juice Project approach, Juice Project Citra + Mandarina Bavaria creates a vibrant medley of citrus notes from its novel pairing. With minimal hops in the boil and a staggering amount on the cold side, the result is an absolute juice bomb with minimal bitterness! Citra and Mandarina Bavaria combine to create a swirl of juicy mango and snappy grapefruit notes beneath soft aromas of mandarin orange, orange blossom honey, and tangerine. This beer represents the possibilities that emerge when inventive recipe creation is paired with the finest hand-selected hops from around the world.
 
 $21.00
 View Details
@@ -297,18 +378,24 @@ Juice Project Citra + New Zealand Cascade [4-Pack]
 
 $21.00
 View Details
+King Sap [4-Pack]
+
+(Double IPA, 7.8%, 16oz) King Sap is a Double IPA that unites two of our favorite juice bombs! Pouring a rich orange color with layers of sticky foam, hop-saturated notes cascade over the palate. Massive doses of the king's Citra bring sweet aromas of orange sorbet and juicy mangos. Chinook bursts atop this creamy base with notes of sweet berries, bright white grapefruit, and a rush of pine resin! Long live the king!
+
+$20.00
+View Details
+Lights Out [4-Pack]
+
+(American Pale Ale, 5.8%, 16oz) Lights Out is a historic Tree House Pale Ale brewed to celebrate our past, and the various iterations through which we have grown and evolved as creative individuals. It aims to pack all of the flavor and character of a Tree House IPA or Double IPA into a more rounded, sessionable beverage. Soft, citrusy, and delightful—Enjoy!
+
+$15.80
+View Details
 New!
 Long December [4-Pack]
 
 (Pale Ale, 5.2%, 16oz) We're closer to a new beginning than the year we're in, and there's reason to believe it'll be even better than the last. Long December is a Pale Ale utilizing a novel yeast strain and hand-selected New Zealand hops. Featuring 100% Riwaka from our friends at Eggers Hops, a rollicking biotransformation amplified its already intense tropical aromas. Underneath a sea of sticky foam, notes of lime popsicles, pink grapefruit candies, and passionfruit juice greet the senses. It is effortlessly drinkable and a bright reminder of good things to come.
 
 $15.80
-View Details
-Lucky Break [4-Pack]
-
-(Double IPA, 8%, 16oz) Lucky Break is a Double IPA with a creamy body and a blast of tropicality from a novel blend of hops. Atop a generous helping of oats and flaked wheat, Citra and Cashmere lend aromas of grapefruit peel, lime zest, honeydew melon, and juicy peaches. We then added a charge of the experimental variety HBC 1183, which pops with intense notes of pineapple ice cream, blueberry jam, and mango gummies.
-
-$20.00
 View Details
 On the Fly [4-Pack]
 
@@ -334,11 +421,37 @@ Sapling [4-Pack]
 
 $14.80
 View Details
+SSSappp [4-Pack]
+
+(American IPA, 7%, 16oz) SSSappp is a new rendition of Sap designed to push the original flavor profile to a heightened level of depth and intensity through the use of additional kettle and dry hops! Don't let the name fool you - this beer is loaded with notes of rich red grapefruit, apricot, and earthy citrus. A supple mouthfeel and full body help lend balance to the pleasant and complex onslaught of flavors. It just feels right.
+
+$18.80
+View Details
 Super Sap [4-Pack]
 
 (American Double IPA, 7.9% ABV, 16oz) We are excited that you are holding a Tree House Double India Pale Ale made with Chinook and Simcoe hops —Super Sap! Super Sap is intensely kettle and dry hopped resulting in an immensely hop saturated beverage! Don’t be fooled by the name—Super Sap pours a hazy yellow color in the glass and emits notes of grapefruit, tangerine, papaya, and Hawaiian punch tropical fruit drink. It then follows suit with pulpy grapefruit and orange notes balanced by a soft pine-like bitterness and fluffy mouthfeel—Enjoy!
 
 $19.80
+View Details
+Super Treat [4-Pack]
+
+(American Double IPA, 8.3% ABV, 16oz) Super Treat is a riff on Treat utilizing even larger kettle and dry hop additions applied to a richer, denser base beer than Treat. It is intended to coax sweet hop candy flavors from a blend of citrus forward American hops paired with our house yeast. Saturated flavors of orange starburst, sweet tangerine, lychee, and unfiltered fresh squeezed orange juice play nicely with a gently carbonated body lending to a beer that is intensely enjoyable and eminently drinkable. It’s a Super Treat, indeed!
+
+$20.00
+View Details
+New!
+Super Tasty Treat [2-Pack]
+
+(Double IPA, 8.3%, 16oz) Super Tasty Treat is exactly what it sounds like: delicious! This rendition of Super Treat features an addition of marshmallow and orange purée! Super Treat’s sweet and tropical aromas from our hand-selected hops get a nostalgic boost that reminds us of summer marshmallow sundaes! Pouring a glowing yellow color into the glass, it bursts with notes of tropical fruit juice, pulpy citrus, and creamy vanilla marshmallow topping. Enjoy!
+
+$12.00
+View Details
+New!
+Super Treat Snickerdoodle [2-Pack]
+
+(Double IPA, 8.3%, 16oz) Super Treat Snickerdoodle is a rendition of Super Treat conditioned on peach purée and Cinnamon sticks. A massive blend of our most tropical lots of hops creates saturated notes of orange starburst, sweet tangerine, lychee, and fresh-squeezed orange juice. Floating above these hoppy notes is a wave of stone fruit and cinnamon sugar aroma that carries through within its gentle carbonation and soft finish. The holidays just got a little sweeter. Enjoy!
+
+$12.00
 View Details
 Tangy [4-Pack]
 
@@ -351,6 +464,13 @@ Very Sappy [4-Pack]
 (American Double IPA, 8.2%, 16oz) Very Sappy is the ultimate rendition of our Chinook focused family of IPAs here at Tree House. The name could easily fool you until you dive into the glass and discover ripe and pungent notes of ruby red grapefruit, puppy oranges juice, and ripe papaya balanced by an oily and firm finish. The Sap family is one of our most unique here at Tree House, utilizing old school hops to produce something decidedly new age and wonderful. We love it dearly and believe you will as well. Enjoy it with friends and family this holiday season!
 
 $20.00
+View Details
+New!
+Wafflebanger Festive Morning [4-Pack]
+
+(Double iPA, 8%, 16oz) Sometimes you make the joke enough times that the joke becomes a reality. Well, here we are. You are holding Wafflebanger Festive Morning. The legend has often been told of this elusive treat, and the world has willed it into existence. Brewed with grade-A maple syrup, cinnamon sticks, and the very best Mosaic hops we could find in Washington, Wafflebanger Festive Morning presents with notes of sweet maple intertwining with layers of spice and rich blueberry-like hop complexity. It works beautifully and encapsulates the spirit of a rich and fulfilling, carbohydrate-heavy breakfast on Christmas morning! Enjoy! Who knows if we’ll make this seasonal twist again...
+
+$23.00
 View Details
 White Blaze [4-Pack]
 
@@ -578,12 +698,6 @@ Hold On To Sunshine [4-Pack]
 
 $21.00
 View Details
-Human Condition Extra Coconut [2-Pack]
-
-(Milk Stout, 7.9%, 16oz) Human Condition Extra Coconut is a rich and delicious Tree House stout brewed with caramel, chocolate, and an extra massive charge of toasted coconut! It is designed to capture the spirit and flavor of caramel coconut cookies with chocolate drizzle. Pouring a deep black color into the glass, its frothy tan head releases aromas of toasted coconut, milk chocolate, and creamy coffee. With our first sip, we taste notes of soft baked macaroons and chocolate ice cream topped with crunchy coconut flakes, fading into a caramel candy finish. In the breadth of the human condition, we hope this beer can offer a moment of joy amidst the endless ups and downs we encounter as we make our way through this fortunate journey of life.
-
-$12.00
-View Details
 Leagues Below [4-Pack]
 
 (Belgian-style Stout, 7%, 16oz) Leagues Below is a deceptively light-bodied Belgian-style Stout, despite its impenetrable black color. We used a Belgian yeast strain combined with a traditional malt bill and a flash of American hops. Underneath its coffee-colored head are notes of burnt sugar, espresso roast, cherry, and a hint of spice. Its velvety profile quickly fades into a snappy finish, inviting further exploration.
@@ -634,6 +748,13 @@ Tree of Spice [2-Pack]
 $16.00
 View Details
 Bottles
+New!
+Tree of the Living - 12oz
+
+(Barrel-Aged Barleywine, 19.2%, 12oz, Limit 6 Per Person) Tree of the Living is a Double Barrel Barleywine born from years of patience and artful blending. Over the course of three and a half years, multiple threads journeyed between bourbon and rum barrels, with each successive re-racking adding layers of depth and complexity to its robust body. Underneath a flash of oak and char, we experience notes of brown sugar, toffee, molasses, fig, black cherry, rum-soaked Bundt cake, and vanilla bourbon caramels. Its strength guards a tapestry of complex flavors, some hovering in the bell of the glass when first poured and others unfolding as it opens alongside good conversation. Much like the years spent bringing it to life, time will reward those who set a bottle aside for celebrations yet to come.
+
+$24.00
+View Details
 Take the Long Way - 12oz
 
 (Barleywine Ale, 16.6%, 12oz) The bottle you are holding has taken a circuitous route through our barrel cellar, each stop along its journey building a rich and complex profile. Take the Long Way is a Blonde Barleywine that rested for two and a half years in select bourbon barrels before being transferred to peach liqueur and Banyuls casks for an additional six months. We then added a secondary thread of Barleywine aged in our House Kola and bourbon casks before conditioning the resulting blend on Tahitian vanilla beans. We taste notes of honey graham crackers, toffee-drizzled blondies, vanilla peach caramels, and hints of dried cherries and pipe tobacco. When you know where you're headed, an extra leg of the journey adds to the stories we tell.
@@ -659,6 +780,12 @@ Illuminate - 500ml
 $8.00
 View Details
 Canned Cocktails
+Ultimate Canned Cocktail Combo
+
+(Craft Canned Cocktails, 7-8.5% ABV, 12oz, Limit 4 Per Person) Enjoy our deliciously unique craft canned cocktails in this 12-Pack Mix Contains: 2 Admiral Percy's Punch (Craft Canned Cocktail, 7% ABV, 12oz) 2 Airmail (Craft Canned Cocktail, 7% ABV, 12oz) 2 Caddie Cooler (Craft Canned Cocktail, 7% ABV, 12oz) 2 Pomegranate Vodka Soda (Craft Canned Cocktail, 5% ABV, 12oz) 2 Transfusion (Craft Canned Cocktail, 7% ABV, 12oz) 2 Wild Strawberry & Basil Vodka Soda (Canned Cocktail, 7% ABV, 12oz)
+
+$47.50
+View Details
 Touquet Spritz [4-Pack]
 
 (Spritz Cocktail, 7.5% ABV, 12oz) Hello, Touquet Spritz. Touquet, blended with local sparkling wine and a splash of club soda. Garnish with orange and enjoy straight from the bottle or over ice. Touquet is our red aperitivo, built on New England cranberries, orange peel, and a traditional blend of bitter botanicals. It opens with a flash of sweetness, deepens into rich cranberry, and finishes nearly dry, with a lingering hint of sweet orange peel. A classic gently coaxed with regional character.
@@ -676,6 +803,12 @@ Admiral Percy's Punch [4-Pack]
 (Craft Canned Cocktail, 7% ABV, 12oz) Admiral Percy's Punch contains Percy's New England Dry Gin with black tea, cranberry, apple cider, maple syrup, cinnamon, and other natural flavors. Refreshment comes in many forms—but it’s particularly satisfying when it comes in an ice-cold can! The original cocktail, punch, can take many forms, so we developed a recipe that would celebrate the magic of Autumn. Freshly brewed black tea lends balancing tannins to the cranberry, ample, and apple cider, while sweet spice and gin add delicious complexity.
 
 $16.00
+View Details
+Cafe Da Lat [4-Pack]
+
+(Craft Canned Cocktail, 8.5% ABV, 12oz) Made with our very own Kola Coffee Liqueur and Richley Rum, this delicious canned cocktail is ready to drink. Refreshment comes in many forms—but it’s particularly satisfying when it comes in an ice-cold can! A divine combination of House-brewed coffee and creamy condensed milk, our Café Ðà Lạt is an inspired expression of our carefully curated coffees and fine local malts. Joining our Kola Coffee Liqueur and Richley Rum in harmony, Café Ðà Lạt is a delightfully decadent drink infused with a gentle amount of nitrogen for ultimate creaminess. De-licious!Keep it icy cold and shake gently before enjoying, as natural settling may occur.
+
+$18.00
 View Details
 Coquito [4-Pack]
 
@@ -822,6 +955,12 @@ House Vodka Wheat
 
 $39.00
 View Details
+Krystall Peppermint Schnapps
+
+(Schnapps, 50% Alc/Vol, 200mL) Distilling isn't always about making delicious spirits, it can also be an academic pursuit! Over the past year our distillers have been hard at work pouring through old manuscripts to help revive a long lost spirit known as Krystall Schnapps. Combining both aesthetic and gastronomic virtues, our Krystall Peppermint Schnapps starts off by steeping heaps of fragrant peppermint in our House Vodka. From there, this dark tincture is then distilled into a concentrated crystalline essence. This is where the magic begins! Schnapps, normally bottled with a low alcohol content, features a fair amount of sugar– however, when you increase the alcohol content (say to 100 proof like ours!) the sugar has less water to dissolve into, the result– crystals! And lots of them. Each hand-filled bottle features a unique and dazzling crystal structure inside. Hang a bottle on the tree or if you're inclined to share, leave a little out for you know who aside the milk and cookies.
+
+$29.00
+View Details
 Kola Coffee Liqueur
 
 (Coffee Liqueur, 20% ABV, 750ml) Kola begins its journey as a coffee liqueur unlike any other, with a single malt stout mash fermented clean and then distilled to a sweet cocoa and vanilla-forward spirit. Following its time in the still, Kola is laid to condition atop freshly sliced vanilla beans and a potent infusion of custom House-roasted and extracted cold brew. Inspired and characterful, Kola showcases the heightened potential of purposeful intent applied from grain to bottle in the spirit-making process. Enjoy!
@@ -839,6 +978,12 @@ Mai Tai 750ml
 (Hand Crafted Premium Cocktail, 27% ABV, 750ml) We took care of the mixing, all you need to do is give it a shake! Featuring our Le Fruitiér Curaçao, Richley Hogo Rum, and house-made orgeat, the Mai Tai is the perfect cocktail. Simply pour into a tin (or mason jar) filled with ice and give it a shake! For an authentic Mai Tai, strain this into a glass packed with crushed ice and garnish with a lime wheel and a fresh sprig of mint. This tiki classic is sure to delight as the temperatures begin to climb. Contains nuts (almond). Natural separation may occur.
 
 $38.00
+View Details
+Old Fashioned 200ml
+
+(200ml, 40%) Crafted from Tree House Bourbon Whiskey and a dash of bitters and sweetness, this characterful drink is ready for you to enjoy with a simple stir and orange rind. Our bourbon is crafted from locally grown ingredients and is mashed, fermented, and distilled in-House - an important distinction we are proud of and makes the bourbon truly our own.
+
+$18.50
 View Details
 Old Fashioned 750ml
 
@@ -895,11 +1040,23 @@ A celebration of the Tree House Coffee Company cold brew program. This one is fo
 
 $48.50
 View Details
+Peppermint Mocha Oat Latte [4-Pack]
+
+(12oz) Whether you are one to embrace the cold at a nearby farm looking to find the perfect Christmas tree, or someone who chooses an artificial route, it’s nearly impossible to get through the holidays without stopping for the traditional delicacies that make our spirits bright. Our first stop this December is the way of the Peppermint Mocha. Our Peppermint Mocha Latte is the union of our full-bodied Monochrome concentrate, house-made chocolate syrup, peppermint extract, and creamy oat milk. This product is the perfect balance of flavors, with our creamy and chocolate-forward House Latte base amplified by classic mocha overtones with an aromatic and crisp peppermint finish.
+
+$19.00
+View Details
 Wish List Blend Cold Brew [4-Pack]
 
 (12oz) Tree House Coffee Company's holiday offering is here! We are happy to bring back Wish List just in time for all of the hustle and bustle of the December ahead. This year’s blend features a full bodied and clean coffee base from Nicaragua, sourced from the northern highlands of Matagalpa and Jinotega. To mix it up this year we also added a sprinkle of a creamy cherry cola co-ferment from Brayan Alvear, a producer from Las Palmas in Huila Colombia. The chocolatey flavor profile of a classic washed Nicaragua coffee with a touch of cherry cola magic really comes alive in the cup, as Tree House tastes notes of cherry pie and hot cocoa. Best shared as always, we hope you find some moments of reflection on the joy and goodness that surrounds you during this holiday season. Oh that we could always see such spirit through the year.
 
 $15.00
+View Details
+Andres Martinez Gesha Single Origin Cold Brew [2-Pack]
+
+(12oz) We were elated to meet coffee biochemical engineer and coffee producer Andrés Martinez earlier this year at the World of Coffee Expo in San Diego and excited to bring you another coffee from him. Previous coffees you may be familiar with are his floral caturra and blackberry co-ferment. This gesha variety undergoes a meticulous process, driven by Andrés' passion for showcasing the bean’s purest profile and unlocking its full potential. The cherries first undergo a 48-hour fermentation with beer yeast (you read that right), enhancing oxidation and stabilizing the flavor. The coffee cherries are then de-pulped and honey-processed for 24 hours followed by a two step drying period: seven days at low temperature and 2-3 weeks at higher temperature until they reach 12% moisture. Enjoy notes of wildflowers and pear crisp as we celebrate an absolutely stunning coffee to end the year on.
+
+$9.00
 View Details
 Ana Donneys Pink Ranger Cold Brew [4-Pack]
 
@@ -912,18 +1069,6 @@ El Paraiso Cardamom Castillo Cold Brew [2-Pack]
 (12oz) Earlier this year, Tree House Coffee released our first limited offering from the world-renowned coffee producing Bermudez family at El Paraíso in Cauca, Colombia. Paraíso has redefined the standard of experimental fermentations in coffee, and have such garnered the reputation as being masters of the industry. This time around we are giving another one of their unforgettable coffees a larger release complete with cold brew treatment. After a peak ripeness harvest, castillo cherries undergo a 12-hour anaerobic fermentation before they are submerged in water with a baking yeast culture. After the cherries are de-pulped, there a second fermentation, this time with an addition of cardamom seeds. The coffee is then thermal-shock washed and later dehumidified to preserve both sweetness and aromatics. The meticulous work going into El Paraíso's processing results in dynamic flavors that are pretty difficult not to stand out on a cupping table. Enjoy a coffee that feels perfect for the season ahead with unique notes of cardamom cake and spiced black tea.
 
 $9.00
-View Details
-Jairo Arcila Sudan Rume Cold Brew [2-Pack]
-
-(12oz) While geshas and pink bourbons have become the popular coffee varieties, sudan rume is truly a "real ones know" cult favorite. Tree House is proud to release our first of this rare, low yielding arabica variety originally descending from wild coffee plants found in South Sudan's Boma Plateau. Jairo Arcila is a third generation coffee farmer and is known in Quindio Colombia for producing a number of exciting coffees, including this yellow mutation of the sudan rume, a variety often known for diverse aromatics and delicate tropical fruit sweetness. Jairo's extended natural fermentation only enhances that overall winey juiciness, delivering quite a remarkable cup of coffee. We hope you enjoy this unique find from our importing friends at Cofinet, as we perceive tasting notes of grape bubblegum and lavender.
-
-$9.00
-View Details
-Hazelnut Sugar Cookie Oat Latte [4-Pack]
-
-(12oz) The season calls for cookie cutters, rolling pins, and a refreshing pick-me-up to boot! A holiday sugar cookie gets a toasted hazelnut twist. We build the hazelnut flavor from house-toasted hazelnuts, making an in-house extract and pairing its mellow nuttiness with vanilla bean and Tahitian vanilla extract. Brown sugar brings a warm, bakery-like richness, while a touch of salt balances the sweetness and rounds out the cookie flavor. Blended with smooth cold brew coffee and creamy oat milk, it’s a cozy treat for slow mornings and festive afternoons.
-
-$19.00
 View Details
 Gingerbread Oat Latte [4-Pack]
 
@@ -940,6 +1085,12 @@ View Details
 Bokeh Decaf Cold Brew [4-Pack]
 
 (Cold Brew, 12oz) The word "bokeh" takes origin from the Japanese word boke—meaning haze, or blur. In the world of photography, bokeh refers to the out of focus areas that can be rendered with a narrow depth of field for a smooth and satisfying aesthetic. This camera technique gives appeal to a normally indistinct background and pulls focus and attention from the viewing audience. The coffee team at Tree House sought to take a similar approach towards the often overlooked decaf coffee. Bokeh was our first attempt at shifting the perspective of of decaf, sourcing and creating a blend of incredible and uncompromising decaf coffees that we think deserve a seat at the table amongst our single origins and core blends. We are elated to have our Bokeh decaf blend of Mexico and Ethiopia back for a second year. The Mexico base is a fully traceable decaffeinated mountain water processed coffee from the Yajalon province of Chiapas, while the Swiss water processed Ethiopian component comes from the Shakiso Tero outgrowers in Guji. Roasted and brewed with much consideration, the team tastes notes of lemon, raspberry, and cocoa powder.
+
+$13.00
+View Details
+Paragon Espresso Blend Cold Brew [4-Pack]
+
+(12oz) Featuring our Espresso Blend, Paragon, this cold brew carries a robust body and texture akin to a magical espresso shot! We taste milk chocolate, marzipan, and a hint of berries. Enjoy it from the can or over ice!
 
 $13.00
 View Details
@@ -962,11 +1113,11 @@ Wish List Whole Bean Coffee
 
 $27.00
 View Details
-Jairo Arcila Sudan Rume Whole Bean Coffee
+Andres Martinez Gesha Single Origin Whole Bean Coffee
 
-While geshas and pink bourbons have become the popular coffee varieties, sudan rume is truly a "real ones know" cult favorite. Tree House is proud to release our first of this rare, low yielding arabica variety originally descending from wild coffee plants found in South Sudan's Boma Plateau. Jairo Arcila is a third generation coffee farmer and is known in Quindio Colombia for producing a number of exciting coffees, including this yellow mutation of the sudan rume, a variety often known for diverse aromatics and delicate tropical fruit sweetness. Jairo's extended natural fermentation only enhances that overall winey juiciness, delivering quite a remarkable cup of coffee. We hope you enjoy this unique find from our importing friends at Cofinet, as we perceive tasting notes of grape bubblegum and lavender.
+We were elated to meet coffee biochemical engineer and coffee producer Andrés Martinez earlier this year at the World of Coffee Expo in San Diego and excited to bring you another coffee from him. Previous coffees you may be familiar with are his floral caturra and blackberry co-ferment. This gesha variety undergoes a meticulous process, driven by Andrés' passion for showcasing the bean’s purest profile and unlocking its full potential. The cherries first undergo a 48-hour fermentation with beer yeast (you read that right), enhancing oxidation and stabilizing the flavor. The coffee cherries are then de-pulped and honey-processed for 24 hours followed by a two step drying period: seven days at low temperature and 2-3 weeks at higher temperature until they reach 12% moisture. Enjoy notes of wildflowers and pear crisp as we celebrate an absolutely stunning coffee to end the year on.
 
-$30.00
+$36.00
 View Details
 Aurora Blend - Whole Bean Coffee
 
@@ -1022,7 +1173,31 @@ Monochrome Instant Coffee
 
 $12.00
 View Details
+Monochrome 2lb Bag - Whole Bean Coffee
+
+(2lb) Monochrome is an entry into our core whole bean offerings featuring the blend of beans in our House Blend roasted to a darker level. A careful development phase during roasting allows us to retain bright flavors while introducing bolder notes of fudge, walnut, and hints of clove without overly carbonic or bitter notes typical of less precise roasts. You are going to love this coffee!
+
+$46.00
+View Details
+House Blend 2lb Bag - Whole Bean Coffee
+
+(2lb) House Blend is dutifully blended to be familiar, yet progressive. It holds up well to any brewing method and presents with comforting notes of milk chocolate and caramel. After months of trial and error, hyper-focused cupping sessions, and many different configurations, we genuinely believe this is a coffee you will fall in love with.
+
+$46.00
+View Details
 Seltzer & Soda
+Tree House Seltzer & Soda Sampler [12-Pack]
+
+(Non-alcoholic Seltzer, 12oz) A mix of our flavorful and refreshing seltzers & newest prebiotic soda! Contains: 2 Cinnamon Sugar Cookie Seltzer 1 Codder Seltzer 1 Grapefruit Seltzer 1 Lime Seltzer 1 Strawberry Lemonade Seltzer 1 Razzy Seltzer 1 Razzy Sour Seltzer 1 Sunset Seltzer 1 Cherry Soda 1 Lemon Lime Soda 1 Ginger Ale Soda
+
+$17.25
+View Details
+Bubble Hop Sampler [12-Pack]
+
+(Limit 4 Per Person) Seed your gut with happiness! Contains: 3 Bubble Hop Citra (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Galaxy (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Mosaic (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Motueka (Non-Alcoholic Hop Sparkling Beverage, 12oz)
+
+$21.00
+View Details
 Ginger Ale Soda [4-Pack]
 
 (12oz) Ginger Ale Soda is made from real ginger! Ice-cold and effervescent, it balances gentle sweetness with a lively spice and fresh-grated ginger notes. This treat is fantastic on its own or mixed with a Tree House spirit as an inventive cocktail!

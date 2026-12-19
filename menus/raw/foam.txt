@@ -3,7 +3,7 @@
 # final: https://foambrewers.com/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-17T13:20:12.032Z
+# fetched: 2026-12-19T13:23:24.280Z
 
 Our Menu
 Releases
@@ -21,19 +21,6 @@ AVAILABLE CANS
 *We do not guarantee that this list is always up to date. Please call ahead if there is something in particular that you are looking for.
 Draft Beer
 The below beers are available for onsite pours and growler fills, unless otherwise noted. Growlers are to take home. If you don't have your own growler, you may purchase one of ours for $3.
-No One Knows
-3.5%
-
-Wet Hop Session IPA Ft. CVH Triumph
-
-Tasting Notes:
-
-Fresh, Lemon, Melon
-
-8oz - $4
-/
-12oz - $6
-Growler To-Go - $10
 Lake Street Light
 4.5%
 
@@ -61,17 +48,19 @@ Tasting Notes:
 Biscuit, Toffee, Delicate Hop Character
 
 14oz - $7
-Blotto Brew
+Tranquil Pils
 5.0%
 
-German Style Pilsner
+German Pilsner
 
 Tasting Notes:
 
 Biscuity, Spicy, Crisp
 
-16oz - $7
-Can Pour
+10oz - $5
+/
+14oz - $7
+16oz Mug - $8
 Regal Lager
 5.4%
 
@@ -97,9 +86,9 @@ Tasting Notes:
 
 Mixed Berry, Apricot, Soft Pine, Resin
 
-*Onsite Only - No Growler Fills
-16oz - $8
-Can Pour
+8oz - $5
+/
+12oz - $7
 Heavy Water
 5.8%
 
@@ -112,6 +101,30 @@ Black Coffee, Dark Chocolate Truffle, Hint Of Raspberry
 10oz - $5
 /
 14oz $7
+Dead Flowers
+6.0%
+
+India Pale Ale
+
+Tasting Notes:
+
+Fresh Melon, Tropical Fruit Juice, Hint Of Lime & Creamsicle
+
+8oz - $6
+/
+12oz - $8
+Favor and Fiction
+6.0%
+
+India Pale Ale
+
+Tasting Notes:
+
+Fresh Clementine, Orange Push Pop, Apricot
+
+8oz - $6
+/
+12oz -$8
 Arc of Petals
 6.4%
 
@@ -149,6 +162,22 @@ Fruit Cocktail, Crunch Berries, Ripe Peach
 /
 12oz - $8
 Growler To-Go - $15
+Space Broccoli - Freaky Friday
+7.9%
+
+DDH Imperial IPA
+
+Collab:
+
+Other Half Brewing
+
+Tasting Notes:
+
+Tropical Fruit, Pine, Subtle Dankness
+
+8oz - $6
+/
+12oz - $8
 Built To Spill
 8.0%
 
@@ -169,6 +198,18 @@ Double IPA
 Tasting Notes:
 
 Crushed Pineapple, Papaya, Soft
+
+8oz - $6
+/
+12oz - $8
+Experimental Jet Set
+9.2%
+
+Double IPA
+
+Tasting Notes:
+
+Tropical Fruit, Soft Resin, Nutty
 
 8oz - $6
 /
@@ -242,8 +283,6 @@ Coke, Diet Coke, Ginger Ale, Rootbeer
 $5
 Iced Tea
 $3
-Foam Grapefruit Seltzer
-$3
 Queen City Kombucha
 $7
 Juice Box
@@ -286,10 +325,6 @@ Bar Snacks
 Spanish Cocktail Snack Mix
 
 $7
-
-Buttermilk Ranch Oyster Crackers
-
-$3
 
 Chocolate Stout Cake
 Bundt Style Cake With A Chocolate Ganache Topping
@@ -397,11 +432,6 @@ Long Distance Driver
 India Pale Ale
 Label Artist:
 Dean Liebau
-SEASONAL
-Dead Wax
-India Pale Ale
-Label Artist:
-Sarah Letteney
 SEASONAL
 Arc Of Petals
 India Pale Ale

@@ -1,14 +1,14 @@
 # spyglass
-# url: https://www.spyglassbrewing.com/cans-to-go?v=1797513590626
-# final: https://www.spyglassbrewing.com/cans-to-go?v=1797513590626
+# url: https://www.spyglassbrewing.com/cans-to-go?v=1797686582284
+# final: https://www.spyglassbrewing.com/cans-to-go?v=1797686582284
 # http: 200
 # status: ok
-# fetched: 2026-12-17T13:21:46.203Z
+# fetched: 2026-12-19T13:24:50.437Z
 
  0
 CANS TO GO
 AVAILABILITY SUBJECT TO CHANGE
-COMING THIS WEEK:
+NEW THIS WEEK:
 IPAS
 DOUBLE IPAS
 CRISPY LAGERS, ALES, AND MORE…
@@ -40,6 +40,10 @@ A New England style IPA kettle and dry hopped with Citra and Riwaka hops.
 
 DOUBLE
 
+Spatial Proximity 8% Double IPA… $5.00 (#8 on Tap)
+
+A Double IPA Double dry hopped with Citra, Motueka, Mosaic, and Idaho Gem Hops.
+
 Code Path 8% Double IPA… $5.00 (#6B on Tap)
 
 A wheat heavy hazy Double IPA kettle and dry hopped with Citra, Strata, and Nectaron hops.
@@ -69,6 +73,10 @@ Decoherence 8.1% Double IPA… $5.00 (#7B on Tap)
 A Double IPA hopped with Citra, Motueka, Amarillo, and Nelson Sauvin Hops.
 
 CRISPY LAGERS, ALES, AND MORE…
+
+Solstice 7% Spiced Winter Ale… $3.75 (#12B on Tap)
+
+A Midwest Style spiced winter ale with honey, ginger, and cinnamon.
 
 Klarissa 5.1% German Pilsner… $3.75 (#16B on Tap)
 
