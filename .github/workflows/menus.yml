@@ -1,10 +1,11 @@
 # Saves the text of each brewery to-go menu page to menus/raw/ (see menus/snapshot.mjs).
-# Runs Tue/Thu/Sat about 6:20 am Eastern, before the Claude menu refresh at 7:47, or from the Run workflow button.
+# Runs Tue/Thu/Sat about 3:20 am Eastern (GitHub cron can start late), well before the Claude menu refresh at 7:47.
+# The refresh also starts this job itself when the snapshots are stale, or use the Run workflow button.
 # Read-only on every site: no clicks, sign-ins, orders, age checks or bot checks.
 name: Menu snapshots
 on:
   schedule:
-    - cron: '20 11 * * 2,4,6'
+    - cron: '20 8 * * 2,4,6'
   workflow_dispatch:
 concurrency:
   group: menu-snapshots

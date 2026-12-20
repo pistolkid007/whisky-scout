@@ -94,12 +94,12 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
 // ---------- Done 9: index.html untouched ----------
 {
   const idx = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  ok(idx.includes("const VER='1.6.3'"), "9: index.html VER is 1.6.3 (released)");
+  ok(idx.includes("const VER='1.6.4'"), "9: index.html VER is 1.6.4 (released)");
   ok(idx === fs.readFileSync(path.join(ROOT, "dev/index.html"), "utf8"), "9: friends' page identical to Scout Dev");
   // the real 1.5.5 page, from the rollback point, for the back-compat checks
   fs.writeFileSync(path.join(ROOT, "v155.html"), execSync("git show a95adc0:index.html", { cwd: ROOT }));
   const dev = fs.readFileSync(path.join(ROOT, "dev/index.html"), "utf8");
-  ok(dev.includes("const VER='1.6.3'"), "9: dev VER is 1.6.3");
+  ok(dev.includes("const VER='1.6.4'"), "9: dev VER is 1.6.4");
   ok(!dev.includes("#k="), "1: no #k= code in dev/index.html");
 }
 
@@ -315,7 +315,7 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   const seed = { ws_brate: JSON.stringify(ratesA), ws_custom: '["marker-one"]', ws_synckey: KEY, ws_syncid: "kurt", ws_syncn: "Kurt" };
   let { page, ctx, st } = await open("/dev/index.html", { seed, standalone: true });
   let bk = JSON.parse(await ls(page, "ws_backups") || "[]");
-  ok(bk.length === 1 && bk[0].reason === "before update to 1.6.3" && bk[0].data.ws_brate === seed.ws_brate && bk[0].data.ws_custom === seed.ws_custom, "8: first run of dev2 on 1.5.5 data makes copy #1");
+  ok(bk.length === 1 && bk[0].reason === "before update to 1.6.4" && bk[0].data.ws_brate === seed.ws_brate && bk[0].data.ws_custom === seed.ws_custom, "8: first run of dev2 on 1.5.5 data makes copy #1");
   ok(!JSON.stringify(bk).includes(KEY) && !("ws_synckey" in bk[0].data) && !("ws_backups" in bk[0].data), "8: copy holds data keys only, no sync key");
   ok(await ls(page, "ws_schema") === "2", "8: ws_schema set");
   ok(await ls(page, "ws_brate") === seed.ws_brate && await ls(page, "ws_custom") === seed.ws_custom, "8: data unchanged by the update");
@@ -404,18 +404,18 @@ const sameRatings = (live, mine) => { const a = {}; for (const [k, r] of Object.
   await page.click("#newsBtn");
   ok(await page.locator("#whatsnew").isVisible(), "7: opens on tap");
   const heads = await page.evaluate(() => [...document.querySelectorAll("#whatsnew > h3, #whatsnew > details > summary")].map((e) => e.textContent.trim()));
-  ok(heads.join("|") === "1.6.3|1.6.2|1.6.1|1.5.5|1.5.4|1.5.3|1.5.2|1.4.1|1.3.1|1.2.1|1.1.2|1.0.1", "7: one heading per version, newest first, dev label (" + heads.join("|") + ")");
+  ok(heads.join("|") === "1.6.4|1.6.3|1.6.2|1.6.1|1.5.5|1.5.4|1.5.3|1.5.2|1.4.1|1.3.1|1.2.1|1.1.2|1.0.1", "7: one heading per version, newest first, dev label (" + heads.join("|") + ")");
   ok(await page.evaluate(() => [...document.querySelectorAll("#whatsnew details")].every((d) => !d.open)), "7: older versions folded");
-  ok(await page.evaluate(() => document.querySelectorAll("#whatsnew > ul li").length) === 1, "7: 1.6.3 shows its 1 item, no dev builds");
+  ok(await page.evaluate(() => document.querySelectorAll("#whatsnew > ul li").length) === 1, "7: 1.6.4 shows its 1 item, no dev builds");
   await page.click('#whatsnew details:has(summary:text-is("1.5.2")) summary');
-  ok(await page.evaluate(() => document.querySelectorAll('#whatsnew details:nth-of-type(6) li').length) === 6, "7: 1.5.2 holds its 6 items");
+  ok(await page.evaluate(() => document.querySelectorAll('#whatsnew details:nth-of-type(7) li').length) === 6, "7: 1.5.2 holds its 6 items");
   const all = await page.evaluate(() => [...document.querySelectorAll("#whatsnew li")].map((l) => l.textContent));
   ok(all.some((t) => t.startsWith("1.5.5: New this week only counts")) && all.some((t) => t.startsWith("1.5.4:")) && all.some((t) => t.startsWith("1.5.3:")), "7: existing 1.5.x wording kept");
   const order = await page.evaluate(() => [...document.querySelectorAll("#v-more > .card h2, #v-more > .card > details > summary, #newsBtn > span:first-child")].map((e) => e.textContent.trim().replace(/\s+/g, " ")));
-  ok(order.join("|") === "Home state|Appearance|Your data|Add to Home Screen|Where prices come from|What’s new|Version 1.6.3", "Kurt3: More order (" + order.join("|") + ")");
+  ok(order.join("|") === "Home state|Appearance|Your data|Add to Home Screen|Where prices come from|What’s new|Version 1.6.4", "Kurt3: More order (" + order.join("|") + ")");
   ok(await page.evaluate(() => !document.querySelector("#v-more .card:not(:has(#whatsnew)) details[open]")), "Kurt3: Where prices come from folded");
   ok(await page.locator("#lastBk").innerText().then((t) => t.includes("never")), "Kurt3: last backup 'never' before any Back up");
-  ok(await page.locator("#bkBox").innerText().then((t) => t.includes("before update to 1.6.3")), "Kurt3: saved copies listed");
+  ok(await page.locator("#bkBox").innerText().then((t) => t.includes("before update to 1.6.4")), "Kurt3: saved copies listed");
   ok(st.errors.length === 0, "7: no page errors " + st.errors);
   await ctx.close();
 }
