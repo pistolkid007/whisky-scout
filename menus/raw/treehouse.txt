@@ -3,7 +3,7 @@
 # final: https://orders.treehousebrew.com/oa/order/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-22T12:51:42.224Z
+# fetched: 2026-12-22T15:56:14.186Z
 
 Tree House Brewing Company
 Sign Up
@@ -19,6 +19,7 @@ Tewksbury, MA 01876
 
 Edit
 Store Details
+Group Order
 
 Categories:
 
@@ -32,8 +33,13 @@ Whole Bean Coffee
 Seltzer & Soda
 Gratuity
 Filter
-This store is currently closed and will begin accepting orders again Today @ 9:00 AM – 9:00 PM
 Mixed Cases/Variety Packs
+Holiday Party Pack [12-Pack]
+
+Very special beer to spread holiday cheer! Contains: 2 Gift of Hops (Double IPA, 7.7% ABV, 16oz) 1 Brighter Than Starlight (Double IPA, 8.3% ABV, 16oz) 1 Daze (American IPA, 6.9% ABV, 16oz) 1 Emperor Julius (Double IPA, 8.8% ABV, 16oz) 1 Gift of Haze (Double IPA, 8% ABV, 16oz) 1 Happy New Year 2027 (Double IPA, 8% ABV, 16oz) 1 Hopsmas (Double IPA, 8.1% ABV, 16oz) 1 It's The Most Wonderful Time For This Beer (American Double IPA, 8.2% ABV, 16oz) 1 JJJuicyyy Machine (IPA, 7.3% ABV, 16oz) 1 SSSappp (American IPA, 7% ABV, 16oz) 1 Super Treat Snickerdoodle (American Double IPA, 8.3% ABV, 16oz)
+
+$62.35
+View Details
 Dream Team [12-Pack]
 
 (Limit 4 Per Person) The Ultimate Lineup! Contains: 4 Green (American IPA, 7.5% ABV, 16oz) 4 Haze (American Double IPA, 8.2% ABV, 16oz) 4 Julius (American IPA, 6.8% ABV, 16oz)
@@ -51,12 +57,6 @@ Ultimate Cold Brew Collection [12-Pack]
 A celebration of the Tree House Coffee Company cold brew program. This one is for the cold brew lovers of the world! Contains: 2 Ana Donneys Pink Ranger Cold Brew 2 Aurora Blend Cold Brew 2 El Paraiso Cardamom Castillo Cold Brew 2 Jairo Arcila Sudan Rume Cold Brew 2 Monochrome Blend Cold Brew 2 Wish List Blend Cold Brew
 
 $48.50
-View Details
-Ultimate Canned Cocktail Combo
-
-(Craft Canned Cocktails, 7-8.5% ABV, 12oz, Limit 4 Per Person) Enjoy our deliciously unique craft canned cocktails in this 12-Pack Mix Contains: 2 Admiral Percy's Punch (Craft Canned Cocktail, 7% ABV, 12oz) 2 Airmail (Craft Canned Cocktail, 7% ABV, 12oz) 2 Caddie Cooler (Craft Canned Cocktail, 7% ABV, 12oz) 2 Pomegranate Vodka Soda (Craft Canned Cocktail, 5% ABV, 12oz) 2 Transfusion (Craft Canned Cocktail, 7% ABV, 12oz) 2 Wild Strawberry & Basil Vodka Soda (Canned Cocktail, 7% ABV, 12oz)
-
-$47.50
 View Details
 Tree House Seltzer & Soda Sampler [12-Pack]
 
@@ -88,12 +88,6 @@ Haze [Full Case]
 (Double IPA, 8.2% ABV, 16oz) Our Double IPA! We smell a ton of peach on the nose, with complimentary notes of orange and passionfruit. The flavor is similar with a blast of citrus fruit & peach quickly followed by a bounty of tropical fruit. A lingering and pleasant saturated hop oil finish awaits. . . . A real juice bomb of a beer!
 
 $111.60
-View Details
-All I Want For Christmas is Juice [4-Pack]
-
-(American Double IPA, 8.1%, 16oz) All I Want For Christmas Is Juice is an American Double IPA brewed with a fruit-forward blend of American hops along with authentic Japanese sobacha tea paired with vanilla chamomile tea. Sobacha tea is made from organic roasted buckwheat grown in Hokkaido Japan. Pouring a hazy orange color in the glass, it carries notes of orange jam, guava soft candy, a hint of vanilla chamomile, and a pervasive and pleasant nutty undertone from the Sobacha Tea addition. This is a thoughtful beer that is carefully constructed to be a balanced and interesting representation of the ingredients it contains. It's also meant to be fun - enjoy it with friends and family this holiday season.
-
-$21.00
 View Details
 New!
 All is Bright [4-Pack]
@@ -172,6 +166,12 @@ Green [4-Pack]
 
 $16.60
 View Details
+Happy New Year 2027 [4-Pack]
+
+(Double IPA, 8%, 16oz) We are entering the new year filled with hope for the future. We would like to express our gratitude for your support and also express our awe at what the Tree House team was able to accomplish this past year. Let's enjoy this one together with optimism. The future is bright, and there is light for both the present moment and the future before us. Be good to each other.
+
+$21.00
+View Details
 Haze [4-Pack]
 
 (Double IPA, 8.2% ABV, 16oz) Our Double IPA! We smell a ton of peach on the nose, with complimentary notes of orange and passionfruit. The flavor is similar with a blast of citrus fruit & peach quickly followed by a bounty of tropical fruit. A lingering and pleasant saturated hop oil finish awaits. . . . A real juice bomb of a beer!
@@ -231,12 +231,6 @@ Jolly Juice [4-Pack]
 (Double IPA, 7.8%, 16oz) Following the wonderfully successful Jingle Juice, Jolly Juice is also brewed utilizing an intriguing ingredient paired with an onslaught of hops. By steeping dried Osmanthus flowers in the wort during every phase of the process, we are able to extract incredible stone fruit-like character from this marvelous and mysterious ingredient. The resulting beer is highly enjoyable for its unique profile, with floral stone fruit notes, ripe peach, and mild acidity resulting from the use of this rare ingredient. We are pleased to bring you another chapter in this wonderfully creative series. Enjoy!
 
 $20.00
-View Details
-Juicy All the Way [4-Pack]
-
-(American Double IPA, 8%, 16oz) Juicy All the Way is an American Double IPA brewed with a fruit-forward blend of American hops along with Orange Honeybush Tea. To impart additional complexity, we also added heaps of sweet orange peel! Pouring a hazy orange color in the glass, it carries notes of orange candy, pulpy pineapple juice, and an ever-gentle touch of fruity honeybush tea. It is a genuinely novel flavor profile that is sure to delight your senses! This is a thoughtful beer that is carefully constructed to be a balanced and interesting representation of the ingredients it contains. It's also meant to be fun - enjoy it with friends and family this holiday season!
-
-$21.00
 View Details
 Juice Machine [4-Pack]
 
@@ -451,6 +445,12 @@ Nomad Oak 12oz [4-Pack]
 
 $13.80
 View Details
+Off the Ground [4-Pack]
+
+(Coffee Lager, 5%, 16oz) Off the Ground is a homage to this ancient lore and the spirit of serendipity. With the foundation of a clean malt bill, a delicate blend of Citra, Cascade, and Huell Melon hops brings forth notes of citrus, earthy pine, and honeydew melon. Our coffee department then roasted and ground an Ethiopian heirloom varietal from Yirgacheffe at the Danche Washing Station. Underneath a delicate layer of roast, these beans deliver bright citrus fruit character, lively acidity, and floral undertones. Off the Grounds’ zippy body and soft toastiness present as parallel notes before converging within its wholly unique fruity profile.
+
+$16.80
+View Details
 Old Hat [4-Pack]
 
 (American Amber Lager, 5.4%, 16oz) Old Hat is our American Amber Lager. Brewed with a complex assortment of malts to impart a rich base and hopped gently with Cascade hops, it is a modern and bright expression of this widely admired style. Following primary fermentation with our American lager yeast, we allow Old Hat to condition for almost eight weeks in horizontal stainless to brilliant clarity. Pouring a deep amber color in the glass, it carries caramel-like malt notes with hints of honey and biscuit offset by a gentle citrusy hop character. It's a marvelous little beer that brings us great joy to make.
@@ -572,6 +572,12 @@ Fleeting Moment [2-Pack]
 
 $17.00
 View Details
+Heavenly [4- Pack]
+
+(Oatmeal Stout, 5.7% ABV, 16oz) Heavenly is our Oatmeal Stout. Brewed with a hyper-complex assortment of pale, chocolate, caramel, and roasted malts and a massive dose of oats, Heavenly is loaded with character. The heavenly experience begins as soon as you open the can. Immediately you are greeted with a pitch black beer that pours like dark chocolate into your glass. The bouquet presents with notes of fudge and deep caramel with the flavor following suit. The body is rich and velvety no doubt influenced by the rich texture of the oats that it contains. Heavenly is one in a long line of Tree House beers that looks to history for it's execution and presentation while layering in our own touch and consideration. We hope you are able to enjoy it in good health and in good cheer.
+
+$16.80
+View Details
 Hold On To Sunshine [4-Pack]
 
 (Milk Stout, 7.6% ABV, 16oz) Hold On To Sunshine is a rich and delicious stout intended to be savored and enjoyed around the campfire. Brewed with Pale and Chocolate Malts, Lactose, Coffee, Cacao, and Peanut Butter, it exhibits notes of rich milk chocolate, dark brown sugar, creamy espresso, and chocolate-covered peanut butter cups. A luxurious mouthfeel and creamy body contribute to a beer that feels much bigger than it is - a decadent treat and one that won’t overwhelm you with heaviness, yet is loaded with delicious bold flavors that express themselves as it warms. Life can come at us fast and hit us with unexpected hardship, inducing stress, fear, anger, confusion, sadness, and uncertainty. But together we must find solace and comfort in each other, and in something wonderful, equal, and free for everyone to hold on to - Sunshine.
@@ -623,6 +629,12 @@ Tree of the Living - 12oz
 
 $24.00
 View Details
+Amedee - 12oz
+
+(Belgian Dark Strong Ale, 12.2% ABV, 12 oz.) Amedee is our Belgian Dark Strong Ale. Brewed in the summer and bottle-conditioned for several months to peak maturity, this traditional celebratory beer is sure to warm you up this winter.Pouring a nearly black, dark-brown color in the glass, Amedee carries notes of rich caramel, varied dark fruits, brown sugar, holiday spice, and Belgian Candi Syrup atop a creamy malt base.With warming alcohol on the finish, Amedee is the ideal beer to share and let warm in front of a blazing fire in winter. It will evolve gracefully for five years or more.
+
+$5.00
+View Details
 Take the Long Way - 12oz
 
 (Barleywine Ale, 16.6%, 12oz) The bottle you are holding has taken a circuitous route through our barrel cellar, each stop along its journey building a rich and complex profile. Take the Long Way is a Blonde Barleywine that rested for two and a half years in select bourbon barrels before being transferred to peach liqueur and Banyuls casks for an additional six months. We then added a secondary thread of Barleywine aged in our House Kola and bourbon casks before conditioning the resulting blend on Tahitian vanilla beans. We taste notes of honey graham crackers, toffee-drizzled blondies, vanilla peach caramels, and hints of dried cherries and pipe tobacco. When you know where you're headed, an extra leg of the journey adds to the stories we tell.
@@ -642,12 +654,6 @@ Illuminate - 500ml
 $8.00
 View Details
 Canned Cocktails
-Ultimate Canned Cocktail Combo
-
-(Craft Canned Cocktails, 7-8.5% ABV, 12oz, Limit 4 Per Person) Enjoy our deliciously unique craft canned cocktails in this 12-Pack Mix Contains: 2 Admiral Percy's Punch (Craft Canned Cocktail, 7% ABV, 12oz) 2 Airmail (Craft Canned Cocktail, 7% ABV, 12oz) 2 Caddie Cooler (Craft Canned Cocktail, 7% ABV, 12oz) 2 Pomegranate Vodka Soda (Craft Canned Cocktail, 5% ABV, 12oz) 2 Transfusion (Craft Canned Cocktail, 7% ABV, 12oz) 2 Wild Strawberry & Basil Vodka Soda (Canned Cocktail, 7% ABV, 12oz)
-
-$47.50
-View Details
 Touquet Spritz [4-Pack]
 
 (Spritz Cocktail, 7.5% ABV, 12oz) Hello, Touquet Spritz. Touquet, blended with local sparkling wine and a splash of club soda. Garnish with orange and enjoy straight from the bottle or over ice. Touquet is our red aperitivo, built on New England cranberries, orange peel, and a traditional blend of bitter botanicals. It opens with a flash of sweetness, deepens into rich cranberry, and finishes nearly dry, with a lingering hint of sweet orange peel. A classic gently coaxed with regional character.
@@ -786,6 +792,18 @@ Daiquiri 750ml
 (750ml, 22.5%, Ready to Shake Cocktail) A true classic, our ready-to-shake Daiquiri is a perfect combination of Richley Rum, Lime, and Cane Sugar. Pour all ingredients into a shaker with ice cubes, shake well, and strain into your chilled cocktail glass.
 
 $38.00
+View Details
+Espresso Martini 200ml
+
+(Ready to Shake Cocktail, 20% ABV, 200ml) Our spin on a classic Espresso Martini combines our gold-medal winning House Wheat Vodka and Kola Coffee Liqueur with our coffee department's rich and chocolatey Monochrome cold brew. The result is a decadently frothy and delicious dram, perfect for after-dinner sipping. Shake once without ice, and once with to create a beautiful crema that you can garnish with anything from coffee beans to cocoa powder.
+
+$12.00
+View Details
+Espresso Martini 750ml
+
+(Ready to Shake Cocktail, 20% ABV, 750ml) Our spin on a classic Espresso Martini combines our gold-medal winning House Wheat Vodka and Kola Coffee Liqueur with our coffee department's rich and chocolatey Monochrome cold brew. The result is a decadently frothy and delicious dram, perfect for after-dinner sipping. Shake once without ice, and once with to create a beautiful crema that you can garnish with anything from coffee beans to cocoa powder.
+
+$39.00
 View Details
 Fernet di Giulia
 
@@ -944,12 +962,6 @@ Andres Martinez Gesha Single Origin Whole Bean Coffee
 We were elated to meet coffee biochemical engineer and coffee producer Andrés Martinez earlier this year at the World of Coffee Expo in San Diego and excited to bring you another coffee from him. Previous coffees you may be familiar with are his floral caturra and blackberry co-ferment. This gesha variety undergoes a meticulous process, driven by Andrés' passion for showcasing the bean’s purest profile and unlocking its full potential. The cherries first undergo a 48-hour fermentation with beer yeast (you read that right), enhancing oxidation and stabilizing the flavor. The coffee cherries are then de-pulped and honey-processed for 24 hours followed by a two step drying period: seven days at low temperature and 2-3 weeks at higher temperature until they reach 12% moisture. Enjoy notes of wildflowers and pear crisp as we celebrate an absolutely stunning coffee to end the year on.
 
 $36.00
-View Details
-Big Star - Whole Bean Coffee
-
-(12oz) Light-Medium Roast with notes of Toffee and Cherry.
-
-$18.00
 View Details
 Bokeh Decaf - Whole Bean Coffee
 

@@ -1,9 +1,9 @@
 # spyglass
-# url: https://www.spyglassbrewing.com/cans-to-go?v=1797943893416
-# final: https://www.spyglassbrewing.com/cans-to-go?v=1797943893416
+# url: https://www.spyglassbrewing.com/cans-to-go?v=1797954965662
+# final: https://www.spyglassbrewing.com/cans-to-go?v=1797954965662
 # http: 200
 # status: ok
-# fetched: 2026-12-22T12:53:18.907Z
+# fetched: 2026-12-22T15:58:21.979Z
 
  0
 CANS TO GO
@@ -96,6 +96,10 @@ SOURS
 Reflectance 6.6% Fruited Sour Ale… $5.00
 
 A sour ale with Raspberries, Cranberries, and Oranges.
+
+Jamberry Holograham 5.2% Berry Cheesecake Sour Ale… $5.00
+
+A Sour Ale with strawberries, blueberries, blackberries, raspberries, graham crackers, vanilla, and cheesecake extract.
 
 SELTZERS
 
