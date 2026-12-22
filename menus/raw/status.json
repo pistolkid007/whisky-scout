@@ -1,10 +1,10 @@
 {
- "fetched": "2026-12-20T03:58:00.186Z",
+ "fetched": "2026-12-22T12:51:33.510Z",
  "pages": {
   "treehouse": {
    "url": "https://orders.treehousebrew.com/oa/start-order?ml=50c4561a4b52ec164314",
    "status": "ok",
-   "chars": 111012
+   "chars": 100608
   },
   "deciduous": {
    "url": "https://deciduousbrewingcompany.toast.site/",
@@ -19,7 +19,7 @@
   "foam": {
    "url": "https://foambrewers.com/menu",
    "status": "ok",
-   "chars": 6318
+   "chars": 6188
   },
   "foam-cans": {
    "status": "ok",
@@ -28,7 +28,7 @@
   "stark": {
    "url": "https://order.spoton.com/so-stark-brewing-company-and-restaurant-19563/manchester-nh/6659fcc7a6bab1003fdbc40e",
    "status": "ok",
-   "chars": 380
+   "chars": 13378
   },
   "lamplighter": {
    "url": "https://lamplighterbrewing.com/collections/at-the-retail-counter",
@@ -51,7 +51,7 @@
    "chars": 0
   },
   "spyglass": {
-   "url": "https://www.spyglassbrewing.com/cans-to-go?v=1797739080080",
+   "url": "https://www.spyglassbrewing.com/cans-to-go?v=1797943893416",
    "status": "ok",
    "chars": 3205
   },

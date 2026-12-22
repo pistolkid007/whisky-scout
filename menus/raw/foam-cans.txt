@@ -31,18 +31,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -94,8 +86,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -112,165 +102,7 @@ Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
 Burlington - Waterfront
-Location
-112 Lake St, Burlington, VT 05401
-Burlington Directions
-Hinesburg Directions
-Help
-Contact us
-Find Our Beer
-Jobs
-Canvas Contest
-PakTech Recycling
-Private Events
-FAQ
-Navigate
-Home
-Offerings
-About
-Shop
-Contact
-News
-Events
-Follow
-Instagram
-Facebook
-YouTube
-Twitter
-Beer Advocate
-Untappd
-Hours
-Mon. 12 PM - 8 PM
-Tue. 12 - 8 PM
-Wed. 12 - 8 PM
-Thu. 12 - 8 PM
-Fri. 12 PM - 11 PM
-Sat. 10 AM - 11 PM
-Sun. 10 AM - 7 PM
-
-
-=== https://foambrewers.com/cans/distopian-dream-girl
-Our Menu
-Releases
-About
-Events
-Shop
-Locations
-Distopian Dream Girl
-Style:
-India Pale Ale
-ABV:
-7%
-Size:
-4pk - 16oz Cans
-Description:
-
-We first brewed Distopian Dream Girl in 2017 as the not-so-little sister to our favorite Double IPA, Built to Spill.
-
-Like its big brother, Distopian Dream Girl is brewed with fine pilsner malt and wheat. The same Galaxy & Citra hop bill saturates the beer with citrus and tropical fruit. Think bright orange sorbet, a touch of vanilla reminiscent of a creamsicle, and notes of ripe pineapple and mango. We’ve missed this one.
-
-After a multi-year hiatus, we figured it was time for a wardrobe change. We wanted the family resemblance to come through on the can, so we called our pal Jackson Tupper, the artist behind the Built to Spill label. You can see the connection, and it’s a look all its own. Thanks, Jackson. You nailed it.
-
-And a big thank you to Heidi Geist, who designed the original Distopian Dream Girl label during her 48 Beer Project many moons ago. Good times.
-
-
-7% India Pale Ale w/ Citra & Galaxy
-
-Tasting Notes:
-Tropical, Orange Sorbet, Creamsicle
-Artist:
-Jackson Tupper
-Currently Available to Purchase at our Burlington brewery.
-Takeaway Cans + Bottles
-
-Please note that while we do our best to keep this list up to date, it is not always (100%) accurate. If you are at the brewery, and looking to take some beer home with you, please ask your server for the most up to date can and growler availability.
-
-LIMITED RELEASE
-Horizon Lines
-Fruited Imperial IPA
-Label Artist:
-Will Gebhard
-LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
-Dizzy In My Head
-Double IPA
-Label Artist:
-Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
-YEAR ROUND
-Built To Spill
-Double IPA
-Label Artist:
-Jackson Tupper
-YEAR ROUND
-Dead Flowers
-India Pale Ale
-Label Artist:
-Sarah Ingraham
-YEAR ROUND
-Tranquil Pils
-A Foam Brewers Original Lager
-Label Artist:
-Alyssa McCabe
-YEAR ROUND
-Canvas
-Pale Ale
-Label Artist:
-Jackson Glover
-YEAR ROUND
-Long Distance Driver
-India Pale Ale
-Label Artist:
-Dean Liebau
-SEASONAL
-Arc Of Petals
-India Pale Ale
-Label Artist:
-Zoë Myers
-SEASONAL
-Heavy Water
-American Stout
-Label Artist:
-Will Gebhard
-LIMITED RELEASE
-The Factory
-Imperial Stout
-Label Artist:
-Jamie Tam
-LIMITED RELEASE
-Champagne From A Paper Cup
-American Lager
-Label Artist:
-Jamie Tam
-LIMITED RELEASE
-Pét Nat
-2022 Pétillant Naturel
-Label Artist:
-Montgomery Sheridan
-Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
-Friday, December 25, 2026
-Burlington - Waterfront
-Friday, January 1, 2027
-Burlington - Waterfront
-Friday, January 8, 2027
-Burlington - Waterfront
-Friday, January 15, 2027
-Burlington - Waterfront
-Friday, January 22, 2027
-Burlington - Waterfront
-Friday, January 29, 2027
-Burlington - Waterfront
-Friday, February 5, 2027
-Burlington - Waterfront
-Friday, February 12, 2027
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -344,18 +176,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -407,8 +231,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -424,6 +246,8 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -461,156 +285,6 @@ Fri. 12 PM - 11 PM
 Sat. 10 AM - 11 PM
 Sun. 10 AM - 7 PM
 
-
-=== https://foambrewers.com/cans/blotto-brew
-Our Menu
-Releases
-About
-Events
-Shop
-Locations
-Blotto Brew
-Style:
-German Style Pilsner
-ABV:
-5.0%
-Size:
-Tasting Notes:
-Biscuity, Spicy, Crisp
-Currently Available to Purchase at our Burlington brewery.
-Takeaway Cans + Bottles
-
-Please note that while we do our best to keep this list up to date, it is not always (100%) accurate. If you are at the brewery, and looking to take some beer home with you, please ask your server for the most up to date can and growler availability.
-
-LIMITED RELEASE
-Horizon Lines
-Fruited Imperial IPA
-Label Artist:
-Will Gebhard
-LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
-Dizzy In My Head
-Double IPA
-Label Artist:
-Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
-YEAR ROUND
-Built To Spill
-Double IPA
-Label Artist:
-Jackson Tupper
-YEAR ROUND
-Dead Flowers
-India Pale Ale
-Label Artist:
-Sarah Ingraham
-YEAR ROUND
-Tranquil Pils
-A Foam Brewers Original Lager
-Label Artist:
-Alyssa McCabe
-YEAR ROUND
-Canvas
-Pale Ale
-Label Artist:
-Jackson Glover
-YEAR ROUND
-Long Distance Driver
-India Pale Ale
-Label Artist:
-Dean Liebau
-SEASONAL
-Arc Of Petals
-India Pale Ale
-Label Artist:
-Zoë Myers
-SEASONAL
-Heavy Water
-American Stout
-Label Artist:
-Will Gebhard
-LIMITED RELEASE
-The Factory
-Imperial Stout
-Label Artist:
-Jamie Tam
-LIMITED RELEASE
-Champagne From A Paper Cup
-American Lager
-Label Artist:
-Jamie Tam
-LIMITED RELEASE
-Pét Nat
-2022 Pétillant Naturel
-Label Artist:
-Montgomery Sheridan
-Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
-Friday, December 25, 2026
-Burlington - Waterfront
-Friday, January 1, 2027
-Burlington - Waterfront
-Friday, January 8, 2027
-Burlington - Waterfront
-Friday, January 15, 2027
-Burlington - Waterfront
-Friday, January 22, 2027
-Burlington - Waterfront
-Friday, January 29, 2027
-Burlington - Waterfront
-Friday, February 5, 2027
-Burlington - Waterfront
-Friday, February 12, 2027
-Burlington - Waterfront
-Location
-112 Lake St, Burlington, VT 05401
-Burlington Directions
-Hinesburg Directions
-Help
-Contact us
-Find Our Beer
-Jobs
-Canvas Contest
-PakTech Recycling
-Private Events
-FAQ
-Navigate
-Home
-Offerings
-About
-Shop
-Contact
-News
-Events
-Follow
-Instagram
-Facebook
-YouTube
-Twitter
-Beer Advocate
-Untappd
-Hours
-Mon. 12 PM - 8 PM
-Tue. 12 - 8 PM
-Wed. 12 - 8 PM
-Thu. 12 - 8 PM
-Fri. 12 PM - 11 PM
-Sat. 10 AM - 11 PM
-Sun. 10 AM - 7 PM
-
-X
-Unlock 10% Off Your Next Order!
-
-Subscribe to our newsletter and enjoy 10% off your first online order. Stay updated on exclusive beer releases, live music, and special events!
-
-Submit
 
 === https://foambrewers.com/cans/built-to-spill-3
 Our Menu
@@ -649,18 +323,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -712,8 +378,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -729,6 +393,8 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -804,18 +470,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -867,8 +525,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -884,6 +540,8 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -959,18 +617,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -1022,8 +672,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -1039,6 +687,8 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -1118,18 +768,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -1181,8 +823,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -1198,6 +838,8 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -1265,18 +907,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -1328,8 +962,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -1345,6 +977,8 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -1423,18 +1057,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -1486,8 +1112,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -1503,6 +1127,8 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -1570,18 +1196,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -1633,8 +1251,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -1650,6 +1266,8 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401
@@ -1687,12 +1305,6 @@ Fri. 12 PM - 11 PM
 Sat. 10 AM - 11 PM
 Sun. 10 AM - 7 PM
 
-X
-Unlock 10% Off Your Next Order!
-
-Subscribe to our newsletter and enjoy 10% off your first online order. Stay updated on exclusive beer releases, live music, and special events!
-
-Submit
 
 === https://foambrewers.com/cans/the-factory
 Our Menu
@@ -1727,18 +1339,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
@@ -1790,8 +1394,6 @@ Pét Nat
 Label Artist:
 Montgomery Sheridan
 Upcoming Beer Releases
-Friday, December 18, 2026
-Burlington - Waterfront
 Friday, December 25, 2026
 Burlington - Waterfront
 Friday, January 1, 2027
@@ -1807,6 +1409,294 @@ Burlington - Waterfront
 Friday, February 5, 2027
 Burlington - Waterfront
 Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
+Burlington - Waterfront
+Location
+112 Lake St, Burlington, VT 05401
+Burlington Directions
+Hinesburg Directions
+Help
+Contact us
+Find Our Beer
+Jobs
+Canvas Contest
+PakTech Recycling
+Private Events
+FAQ
+Navigate
+Home
+Offerings
+About
+Shop
+Contact
+News
+Events
+Follow
+Instagram
+Facebook
+YouTube
+Twitter
+Beer Advocate
+Untappd
+Hours
+Mon. 12 PM - 8 PM
+Tue. 12 - 8 PM
+Wed. 12 - 8 PM
+Thu. 12 - 8 PM
+Fri. 12 PM - 11 PM
+Sat. 10 AM - 11 PM
+Sun. 10 AM - 7 PM
+
+
+=== https://foambrewers.com/cans/champagne-from-a-paper-cup
+Our Menu
+Releases
+About
+Events
+Shop
+Locations
+Champagne From a Paper Cup
+Collaboration:
+Highlight - Burlington's NYE
+Style:
+American Lager
+ABV:
+4.6%
+Size:
+4pk - 16oz Cans
+Description:
+
+Some people ring in the New Year with a $90 bottle and a pair of flutes. We'll be over here with a paper cup. Champagne From a Paper Cup is our nod to a certain American classic. You know the one. It's a clean, crisp 4.6% lager with notes of corn flakes, honey and fresh-baked bread, and a clipped, dry finish that's gone before the ball drops.
+
+Tasting Notes:
+Corn Flakes, Honey, Fresh Baked Bread, Clipped Finish
+Artist:
+Jamie Tam
+Currently Available to Purchase at our Burlington brewery.
+Takeaway Cans + Bottles
+
+Please note that while we do our best to keep this list up to date, it is not always (100%) accurate. If you are at the brewery, and looking to take some beer home with you, please ask your server for the most up to date can and growler availability.
+
+LIMITED RELEASE
+Horizon Lines
+Fruited Imperial IPA
+Label Artist:
+Will Gebhard
+LIMITED RELEASE
+Dizzy In My Head
+Double IPA
+Label Artist:
+Abbie Cates
+YEAR ROUND
+Built To Spill
+Double IPA
+Label Artist:
+Jackson Tupper
+YEAR ROUND
+Dead Flowers
+India Pale Ale
+Label Artist:
+Sarah Ingraham
+YEAR ROUND
+Tranquil Pils
+A Foam Brewers Original Lager
+Label Artist:
+Alyssa McCabe
+YEAR ROUND
+Canvas
+Pale Ale
+Label Artist:
+Jackson Glover
+YEAR ROUND
+Long Distance Driver
+India Pale Ale
+Label Artist:
+Dean Liebau
+SEASONAL
+Arc Of Petals
+India Pale Ale
+Label Artist:
+Zoë Myers
+SEASONAL
+Heavy Water
+American Stout
+Label Artist:
+Will Gebhard
+LIMITED RELEASE
+The Factory
+Imperial Stout
+Label Artist:
+Jamie Tam
+LIMITED RELEASE
+Champagne From A Paper Cup
+American Lager
+Label Artist:
+Jamie Tam
+LIMITED RELEASE
+Pét Nat
+2022 Pétillant Naturel
+Label Artist:
+Montgomery Sheridan
+Upcoming Beer Releases
+Friday, December 25, 2026
+Burlington - Waterfront
+Friday, January 1, 2027
+Burlington - Waterfront
+Friday, January 8, 2027
+Burlington - Waterfront
+Friday, January 15, 2027
+Burlington - Waterfront
+Friday, January 22, 2027
+Burlington - Waterfront
+Friday, January 29, 2027
+Burlington - Waterfront
+Friday, February 5, 2027
+Burlington - Waterfront
+Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
+Burlington - Waterfront
+Location
+112 Lake St, Burlington, VT 05401
+Burlington Directions
+Hinesburg Directions
+Help
+Contact us
+Find Our Beer
+Jobs
+Canvas Contest
+PakTech Recycling
+Private Events
+FAQ
+Navigate
+Home
+Offerings
+About
+Shop
+Contact
+News
+Events
+Follow
+Instagram
+Facebook
+YouTube
+Twitter
+Beer Advocate
+Untappd
+Hours
+Mon. 12 PM - 8 PM
+Tue. 12 - 8 PM
+Wed. 12 - 8 PM
+Thu. 12 - 8 PM
+Fri. 12 PM - 11 PM
+Sat. 10 AM - 11 PM
+Sun. 10 AM - 7 PM
+
+
+=== https://foambrewers.com/cans/natural-hack-pet-nat-2
+Our Menu
+Releases
+About
+Events
+Shop
+Locations
+Pét Nat
+Style:
+2022 Pétillant Naturel
+ABV:
+11.0%
+Size:
+750ml Bottle
+Description:
+
+The 100% Marquette grape used in this naturally sparkling wine were harvested and de-stemmed in September of 2022. Naturally fermented in an oak tank sans-oxygen, the grape must was pressed, and we allowed time to pass until the remaining sugar content in the grape juice tastes right. Natural yeast was used in the bottle for the final stage of fermentation to occur. This unfiltered Pét-Nat presents exciting, funky aromas and flavor. It’s light, dry and jammy. Earthy, fruity with a hint of black pepper.
+
+Artist:
+Montgomery Sheridan
+Currently Available to Purchase at our Burlington brewery.
+Takeaway Cans + Bottles
+
+Please note that while we do our best to keep this list up to date, it is not always (100%) accurate. If you are at the brewery, and looking to take some beer home with you, please ask your server for the most up to date can and growler availability.
+
+LIMITED RELEASE
+Horizon Lines
+Fruited Imperial IPA
+Label Artist:
+Will Gebhard
+LIMITED RELEASE
+Dizzy In My Head
+Double IPA
+Label Artist:
+Abbie Cates
+YEAR ROUND
+Built To Spill
+Double IPA
+Label Artist:
+Jackson Tupper
+YEAR ROUND
+Dead Flowers
+India Pale Ale
+Label Artist:
+Sarah Ingraham
+YEAR ROUND
+Tranquil Pils
+A Foam Brewers Original Lager
+Label Artist:
+Alyssa McCabe
+YEAR ROUND
+Canvas
+Pale Ale
+Label Artist:
+Jackson Glover
+YEAR ROUND
+Long Distance Driver
+India Pale Ale
+Label Artist:
+Dean Liebau
+SEASONAL
+Arc Of Petals
+India Pale Ale
+Label Artist:
+Zoë Myers
+SEASONAL
+Heavy Water
+American Stout
+Label Artist:
+Will Gebhard
+LIMITED RELEASE
+The Factory
+Imperial Stout
+Label Artist:
+Jamie Tam
+LIMITED RELEASE
+Champagne From A Paper Cup
+American Lager
+Label Artist:
+Jamie Tam
+LIMITED RELEASE
+Pét Nat
+2022 Pétillant Naturel
+Label Artist:
+Montgomery Sheridan
+Upcoming Beer Releases
+Friday, December 25, 2026
+Burlington - Waterfront
+Friday, January 1, 2027
+Burlington - Waterfront
+Friday, January 8, 2027
+Burlington - Waterfront
+Friday, January 15, 2027
+Burlington - Waterfront
+Friday, January 22, 2027
+Burlington - Waterfront
+Friday, January 29, 2027
+Burlington - Waterfront
+Friday, February 5, 2027
+Burlington - Waterfront
+Friday, February 12, 2027
+Burlington - Waterfront
+Friday, February 19, 2027
 Burlington - Waterfront
 Location
 112 Lake St, Burlington, VT 05401

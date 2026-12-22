@@ -1,22 +1,598 @@
 # stark
 # url: https://order.spoton.com/so-stark-brewing-company-and-restaurant-19563/manchester-nh/6659fcc7a6bab1003fdbc40e
-# final: https://order.spoton.com/so-stark-brewing-company-and-restaurant-19563/manchester-nh/6659fcc7a6bab1003fdbc40e/ordering-unavailable
+# final: https://order.spoton.com/so-stark-brewing-company-and-restaurant-19563/manchester-nh/6659fcc7a6bab1003fdbc40e
 # http: 200
 # status: ok
-# fetched: 2026-12-20T04:00:16.847Z
+# fetched: 2026-12-22T12:52:48.773Z
 
 Skip to main content
 Stark Brewing Company and Restaurant
 Sign in
+Your bag
+Order type selection
+Pickup
+
+Delivery
+unavailable
+
+Today at 11:20 AM
 
 From:
 
 500 North Commercial St., Manchester, NH
 
-Change location
-Online ordering not available.
+Appetizers
+Shareables
+Soup
+Salads
+Sandwiches
+Burgers
+Quesadillas
+Pizza
+Plates
+Sides
+N/A Beverages
+Brewer's Cocktails
+Can Beers To Go
+Dessert
+Distillery
+Events
+Flights
+Lunch Sides
+Macros
+Retail - Misc.
+St As
+Sub/Wraps
+The Dog House
+Weekly Specials
+Picked For You
+Bavarian Pretzel
+A jumbo Bavarian Pretzel baked, buttered, and salted then served with beer cheese, and our house mustard.
+$17.00
+Chicken Tenders
+Five of our buttermilk tenders hand breaded and served with honey mustard.
+$15.00
+Wings
+Eight deep fried, or flame broiled, served with your choice of our house sauces.
+$14.00
+Nachos
+Our house fried tortilla chips baked with tomatoes, peppers, red onions, olives, fresh cut jalapenos, and cheddar cheese, then topped with queso poblano. Add beef, chicken, pulled pork, or brisket.
+$16.00
+Flight of 6
+$8.32
+Southwest Eggrolls
+Chicken, peppers, onions, black beans, corn, and cheese. Served with our house Siracha Ranch.
+$16.00
+Appetizers
+Bacon Wrapped Scallop Skewers (6)
+Six bacon wrapped scallops, skewered and fried to perfection, served with maple bacon glaze for your dipping pleasure.
+$18.00
+Bang Bang Shrimp
+$17.00
+Bavarian Pretzel
+A jumbo Bavarian Pretzel baked, buttered, and salted then served with beer cheese, and our house mustard.
+$17.00
+Mozzarella Sticks
+$13.00
+Chicken Tenders
+Five of our buttermilk tenders hand breaded and served with honey mustard.
+$15.00
+Fried Pickle Chips
+Breaded pickle chips fried crispy and served with a sriracha ranch dipping sauce.
+$14.00
+Pot Stickers
+$15.00
+App Combo
+$20.00
+Southwest Eggrolls
+Chicken, peppers, onions, black beans, corn, and cheese. Served with our house Siracha Ranch.
+$16.00
+Wings
+Eight deep fried, or flame broiled, served with your choice of our house sauces.
+$14.00
+Shareables
+BBQ Brisket Poutine
+Eight ounces of crispy French Fries topped with shredded barbeque brisket and melted cheddar cheese curds and a drizzle of queso.
+$19.00
+Buffalo Chicken Poutine
+Eight ounces of crispy French fries topped with shredded chicken, tomatoes, blue cheese crumbles creamy
+$16.00
+Caprese Stuffed Mushrooms
+Three Portobello mushrooms stuffed with fresh mozzarella cheese, and slices of cherry tomatoes, baked, and drizzled with balsamic glaze, and a sprinkle of fresh basil.
+$15.00
+Carolina BBQ Pork Poutine
+Eight ounces of crispy French fries topped with pulled pork melted cheddar cheese curds and drizzled with Carolina Golden Barbeque sauce.
+$17.00
+Med Plate
+Our house made hummus served with tabbouleh, broccoli, cauliflower, carrots, celery, cucumbers, and pita wedges.
+$14.00
+Nachos
+Our house fried tortilla chips baked with tomatoes, peppers, red onions, olives, fresh cut jalapenos, and cheddar cheese, then topped with queso poblano. Add beef, chicken, pulled pork, or brisket.
+$16.00
+Potato Skins
+Gluten-free, bacon, cheddar jack, and sour cream.
+$14.00
+Poutine
+Eight ounces of crispy French fries topped with creamy melted cheddar cheese curds, and our house gravy.
+$14.00
+Soup
+Beef Stew
+Chili
+Clam Chowder
+French Onion
+Our house made French onion soup topped with croutons, melted Swiss cheese, provolone cheese, and a sprinkle of fresh scallions.
+$9.00
+Salads
+Wedge Salad
+Gluten-free, mixed greens, candied walnuts, almonds, dried cranberries, goat cheese crumbles, and balsamic dressing.
+$13.00
+Caesar Salad
+$13.00
+Summer Salad
+$13.00
+Caprese Salad
+Fresh slices of tomatoes and fresh mozzarella drizzled with olive oil and balsamic glaze, and topped with a sprinkle of fresh basil.
+$13.00
+Cobb Salad
+Mixed greens topped with bacon, a hard boiled egg, grilled chicken, tomatoes, and bleu cheese crumbles. Your choice of dressing.
+$19.00
+Garden Salad
+Spring mix topped with slices of red onion, halved cherry tomatoes, slices of cucumber, and croutons. Served with your choice of dressing.
+$11.00
+Greek Salad
+$13.00
+Side Caesar Salad
+$7.00
+Side Garden Salad
+$7.00
+Side Greek Salad
+Spring mix topped with sliced red onion, halved cherry tomatoes, slices of cucumbers, pepperoncini’s, olives, and feta. Served with pita wedges, and your choice of dressing.
+$7.00
+Sandwiches
+Brewstrami Reuben
+Steamed pastrami and sauerkraut sandwiched between thousand island dressing and Swiss cheese on grilled rye.
+$17.00
+Brisket Manwich
+Barbeque Brisket, caramelized onions and melted cheddar cheese on a brioche bun served with your choice of side.
+$20.00
+Cajun Chicken Gyro
+$17.00
+Club's
+The classic club sandwich with your choice of ham, turkey, or roast beef. Served with your choice of side.
+$16.00
+Grilled Chicken Sandwich
+Grilled chicken served with lettuce, tomato, and mayonnaise on a brioche bun, with your choice of side.
+$17.00
+Gyro Sandwich
+Three pieces of grilled lamb on a toasted pita with lettuce, tomato, and tzatziki sauce. Served with your choice of side.
+$15.00
+Fried Fish Sandwich
+A classic fried haddock sandwich served on a brioche bun with lettuce and tomato, a side of tartar sauce, and your choice of side.
+$17.00
+Peters Spicy
+Grilled chicken topped with bacon, jalapeno’s, and cheddar jack cheese on a brioche bun with lettuce, tomato, and barbeque sauce.
+$18.00
+Pulled Pork Melt
+Barbequed pulled pork, bacon, cheddar jack cheese and coleslaw on grilled sour dough bread. Served with your choice of side.
+$17.00
+Stark Chicken
+A fried chicken breast topped with bacon, mozzarella, and ranch on a toasted brioche bun with lettuce and tomato. Served with your choice of side.
+$18.00
+Peter's Monte Cristo
+$13.00
+Burgers
 
-Please try again later or choose a different location.
+All of our 8 oz angus burgers come with lettuce, tomato, sliced red onion, and pickles.
+
+Bacon, Mushroom, Swiss Burger
+Just like the name says, our 8 oz burger topped with grilled mushrooms, bacon, and melted swiss cheese.
+$17.00
+Fermenter Burger
+Our 8 oz burger topped with grilled onion and peppers, bacon and melted provolone cheese, on a brioche bun. Served with you choice of side.
+$18.00
+Build-A-Burger
+$16.00
+Gouda Vibes Burger
+Our 8 oz burger topped with tomato onion, bacon, melted gouda cheese, and our smokey secret sauce on a brioche bun. Served with your choice of side.
+$17.00
+Quesadillas
+Brewhouse Quesadilla
+Seasoned chicken, peppers, onions, and cheddar jack cheese in a grilled tortilla.
+$17.00
+Brisket Quesadilla
+Barbeque brisket grilled red onions, and melted cheddar jack cheese in a grilled tortilla.
+$20.00
+Buffalo Quesadilla
+Buffalo chicken, cheddar jack cheese, bleu cheese crumbles, and tomatoes in a grilled tortilla.
+$18.00
+Steak & Cheese Quesadilla
+Seasoned hamburger, grilled onions, tomatoes, and melted cheddar jack cheese in a grilled tortilla.
+$18.00
+Pulled Pork Quesadilla
+Barbeque Pulled pork, grilled red onions, and melted cheddar jack cheese in a grilled tortilla.
+$18.00
+Pizza
+BBQ Chicken Pizza
+White garlic base, chicken, bacon, caramelized onions, mozzarella, and drizzled with barbeque sauce.
+Bo's Pizza
+Sausage, red roasted peppers, caramelized onions, pepperoncini, and mozzarella.
+Buffalo Chicken Ranch Pizza
+Buffalo sauce base, chicken, bacon, tomatoes, mozzarella, and drizzled with ranch dressing.
+Cheese Pizza
+House tossed crust topped with our house made sauce and mozzarella.
+Meat Lovers Pizza
+Sausage, pepperoni, hamburger, bacon bits, and mozzarella.
+Pepperoni & Hot Honey Pizza
+Our freshly house sliced extra large pepperoni, mozzarella, then drizzled with hot honey.
+Veggie Pizza
+Onions, peppers, mushrooms, broccoli, olives, and mozzarella.
+Plates
+Meatloaf
+$22.00
+Chicken Broccoli Alfredo
+Grilled marinated chicken, fresh steamed broccoli, and penne, tossed in a garlic parmesan sauce, served with garlic bread
+$18.00
+Fish & Chips
+Our house beer battered Haddock fried and served with fries, and coleslaw. You also have the option for baked haddock, for a gluten free meal.
+$20.00
+Tender Dinner
+Five of our buttermilk tenders hand breaded and fried, served with French fries and your choice of sauce.
+$18.00
+Lasagna
+$17.00
+Fisherman's Platter
+$27.00
+Shepherd's Pie
+$17.00
+Mac & Cheese
+Stark’s famous Macaroni and cheese just the way you like it, choose from our selection of proteins and veggies to customize it your way, or just keep it classic. Options: beef, chicken, pulled pork, brisket, bacon bits, onions, peppers, tomatoes, mushrooms, or jalapenos.
+$14.00
+Med Chicken Rice Bowl
+Diced tomatoes, red onions, and kalamata olives on a bed of jasmine rice topped with grilled chicken, and a dollop of tzatziki.
+$18.00
+Sides
+Baked Potato
+$6.00
+Broccoli
+$5.00
+Cheesy Fries
+$7.00
+Coleslaw
+$2.00
+French Fries
+$5.00
+Hand-Cut Chips
+$4.00
+Jasmine Rice
+$5.00
+Loaded Baked Potato
+$7.00
+Mashed Potatoes
+$5.00
+Onion Rings
+$6.00
+Side Garden
+$7.00
+Side Caesar
+$7.00
+Side Mac'n'Cheese
+$6.00
+Side Soup
+$5.00
+Sweet Fries
+$6.00
+Veggie Medley
+$6.00
+N/A Beverages
+Alert
+$3.25
+Celsius
+$4.00
+Club Soda
+$3.00
+Coffee
+$3.00
+Cranberry Juice
+$2.50
+Diet Pepsi
+$3.00
+Ginger Ale
+$3.00
+Hot Chocolate
+$4.00
+Hot Tea
+$3.00
+Kids Drink
+$1.50
+Lemonade
+$3.00
+Maple Cream Soda
+$4.00
+Mountain Dew
+$3.00
+N/A Athletic
+$5.00
+OJ
+$3.00
+Orange Juice
+$2.50
+Pepsi
+$3.00
+Pineapple Juice
+$2.50
+Shirley Temple
+$3.00
+Sierra Mist
+$3.00
+Stark (Soda 6 Pack)
+$20.00
+Stark Birch Beer
+$4.00
+Stark Cream
+$4.00
+Stark Ginger Beer
+$4.00
+Stark Grape Soda
+$4.00
+Stark Lemon Lime
+$4.00
+Stark Orange
+$4.00
+Stark Raspberry Lime
+$4.00
+Stark Root Beer
+$4.00
+Sweet Tea
+$3.00
+Tomato Juice
+$2.50
+Tonic
+$3.00
+Unsweet Tea
+$3.00
+Water Bottle
+$4.00
+Brewer's Cocktails
+The Labrador
+$14.50
+The Shepherd
+$14.50
+Can Beers To Go
+Blood Orange Bruiser 4pk
+$18.00
+BOs Scotch Ale 6pk
+$16.00
+Bruiser 4pk
+$18.00
+Cotton Candy 4pk
+$18.00
+Grumpy Pumpkin 6pk
+$12.00
+John Stark Porter 4pk
+$18.00
+Limited Variety 4pk
+$18.00
+Manchvegas 4pk
+$18.00
+Merlinweizen 4pk
+$16.00
+Mt. U Cream Ale 6 Pack
+$12.00
+Peach Please 4pk
+$16.00
+Puppy Dog Pilsner 4pk
+$16.00
+Razz Lime Sour 4pk
+$16.00
+Stark Cider 4pk
+$16.00
+The Hound IPA 4pk
+$16.00
+Zeus 4pk
+$14.00
+Zilla IPA 4pk
+$19.00
+Tasha's Red Ale 4pk
+$18.00
+Gherkin Smuggler 4pk
+$25.00
+Imp 4pk
+$17.00
+Millys Oatmeal Stout 4pk
+$16.00
+Twinkletoed 4pk
+$18.00
+Schultzie's Vienna Lager 4pk
+$18.00
+Dessert
+Brownie
+$6.00
+Churros
+$11.00
+Skillet Cookie
+$11.00
+Distillery
+Stark Bourbon Bottle
+$59.99
+Stark Cherry Bitters
+$10.00
+Stark Coconut Rum Bottle
+$29.99
+Stark Gin Bottle
+$36.99
+Stark Malt Whiskey Bottle
+$39.99
+Stark Orange Bitters
+$10.00
+Stark Rum Bottle
+$29.99
+Stark Vodka Bottle
+$29.99
+Events
+Event Absolut
+$10.00
+Event Beer
+$7.00
+Event Gin
+$10.00
+Event Jack Daniels
+$10.00
+Event Traditional Margarita
+$10.00
+Flights
+Flight of 6
+$8.32
+Flight of 8
+$11.00
+Lunch Sides
+Hand-Cut Chips
+$4.00
+Side Caesar
+$7.00
+Side Garden
+$7.00
+Side Greek Salad
+Spring mix topped with sliced red onion, halved cherry tomatoes, slices of cucumbers, pepperoncini’s, olives, and feta. Served with pita wedges, and your choice of dressing.
+$7.00
+Side Soup
+$5.00
+Veggie Medley
+$6.00
+Macros
+Miller Lite
+$6.00
+Bud Light
+$6.00
+Budweiser
+$6.00
+Heineken
+$5.00
+High Noon
+$6.00
+Michelob Ultra
+$6.00
+N/A Athletic
+$5.00
+Sun Cruiser
+$6.00
+Lucky One
+$6.00
+Truly
+$6.00
+Retail - Misc.
+$15 Donation
+$15.00
+Baseball Hats
+$25.00
+Beanie
+$20.00
+Camo Hoodie
+$68.00
+Flannel
+$67.00
+Flasks
+$10.40
+Hoodie
+$50.00
+Koozie
+$5.00
+Longsleeve
+$20.80
+Mug Club - New Membership
+$150.00
+Mug Club - Renewal
+$20.80
+Pint Glasses
+$8.00
+Snifters
+$8.32
+Stark Sign
+$20.80
+Sweatshirt
+$50.00
+T-Shirt
+$20.80
+PRIDE T-Shirt XXL/XXXL
+$32.00
+T-Shirt XXL/XXXL
+$22.80
+PRIDE T-Shirt
+$26.00
+Tap Handles
+$88.39
+Trucker Hats
+$25.00
+White Wolf IPA 4 Pack
+$16.64
+Wing Sauce
+$10.40
+Winter Hats
+$20.80
+St As
+Green Tea
+$5.00
+Mixed Drink
+$5.00
+Blue Hawk
+$5.00
+Saint A's Beer
+$5.00
+Nachos
+$5.00
+Sub/Wraps
+Caesar Wrap
+Crispy romaine lettuce tossed in creamy Caesar dressing and parmesan cheese in our house tortilla. Served with your choice of side. Add chicken or grilled shrimp for $4.
+$15.00
+Chicken Bacon Ranch Wrap
+Crispy lettuce, diced tomatoes, bacon bits and crispy fried chicken drizzled in ranch dressing and wrapped in our house tortilla. Served with your choice of side. Make it Buffalo style $1.
+$17.00
+Chicken Parm Sub
+Battered and fried chicken breast served on a toasted sub roll topped with our house marinara and melted provolone cheese. Served with your choice of side.
+$18.00
+French Dip
+Beef round cooked in our Mt. U beer Au Jus, in a toasted sub roll with provolone cheese and caramelized onions. Served with your choice of side.
+$17.00
+Loaded Steak Bomb
+Grilled shaved steak with peppers, onions, and mushrooms, American cheese, and mayonnaise on a toasted sub roll. With your choice of side.
+$19.00
+Mediterranean Wrap
+Hummus, tabbouleh, crispy lettuce, sliced cucumbers and Kalamata olives wrapped in our house tortilla. Served with your choice of side.
+$15.00
+Buffalo Chicken Wrap
+$17.00
+The Dog House
+Doggy Bacon
+$3.00
+Weekly Specials
+Brownie Sundae
+$11.00
+Ice Cream Sundae
+$7.00
+Chocolate Filled Churros
+$11.00
+Prime Rib Oscar
+$19.00
+Soup of the Day
+Housemade daily by our Chef.
+Carolina BBQ Pulled Pork Calzone
+$15.00
+Christmas Ticket
+$9.22
+App Combo - Copy
+$12.00
+Pumpkin Spiced Bread Pudding
+$8.00
+Privacy Policy
+Terms of Use
+Accessibility Statement
+
+© 2026 SpotOn Transact, LLC.
+
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
 
 🍪
 Cookie notice

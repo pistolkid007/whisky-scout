@@ -3,7 +3,7 @@
 # final: https://foambrewers.com/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-20T03:58:25.020Z
+# fetched: 2026-12-22T12:51:55.199Z
 
 Our Menu
 Releases
@@ -397,18 +397,10 @@ Fruited Imperial IPA
 Label Artist:
 Will Gebhard
 LIMITED RELEASE
-Distopian Dream Girl
-India Pale Ale
-Label Artist:
-Jackson Tupper
-LIMITED RELEASE
 Dizzy In My Head
 Double IPA
 Label Artist:
 Abbie Cates
-LIMITED RELEASE
-Blotto Brew
-German Style Pilsner
 YEAR ROUND
 Built To Spill
 Double IPA
