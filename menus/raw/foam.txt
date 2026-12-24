@@ -3,7 +3,7 @@
 # final: https://foambrewers.com/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-22T15:56:27.931Z
+# fetched: 2026-12-24T12:51:51.187Z
 
 Our Menu
 Releases
@@ -125,6 +125,19 @@ Fresh Clementine, Orange Push Pop, Apricot
 8oz - $6
 /
 12oz -$8
+Grief Motif
+6.2%
+
+India Pale Ale
+
+Tasting Notes:
+
+Tangerine, Pineapple Juice, Dank & Creamy
+
+8oz - $6
+/
+12oz - $8
+Growler To-Go - $14
 Arc of Petals
 6.4%
 
@@ -162,6 +175,22 @@ Fruit Cocktail, Crunch Berries, Ripe Peach
 /
 12oz - $8
 Growler To-Go - $15
+Tales from the Punchbowl
+7.8%
+
+Imperial Fruited Sour
+
+Tasting Notes:
+
+Hawaiian Punch, Grape Must, Jammy
+
+Contains:
+
+Medley Of Fruits
+
+8oz - $6
+/
+12oz - $8
 Space Broccoli - Freaky Friday
 7.9%
 
@@ -341,7 +370,7 @@ $9
 GORP!
 Good Old Raisins And Peanuts With Chocolate Chips
 
-$8
+$6
 
 Pickled Egg
 
