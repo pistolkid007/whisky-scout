@@ -52,6 +52,13 @@ jobs:
           url=$(grep -oE 'https://[A-Za-z0-9.-]+\.workers\.dev' deploy.log | head -1)
           if [ -z "$url" ]; then echo "::error title=NO URL::wrangler printed no workers.dev address"; exit 1; fi
           echo "URL=$url" >> "$GITHUB_ENV"
+      - name: Scan key (from the ANTHROPIC_API_KEY repo secret; skipped when it isn't set)
+        if: env.ACTION == 'deploy'
+        env:
+          SCAN_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$SCAN_KEY" ]; then echo "::warning title=SCAN OFF::ANTHROPIC_API_KEY repo secret not set; photo scanning stays off"; exit 0; fi
+          printf '%s' "$SCAN_KEY" | npx --yes "wrangler@>=4.45.0 <5" secret put ANTHROPIC_API_KEY --name whisky-scout-sync
       - name: Log KV namespace
         if: env.ACTION == 'deploy'
         run: |
@@ -81,4 +88,5 @@ jobs:
           pre=$(curl -s -D - -o /dev/null --max-time 10 -X OPTIONS -H 'Origin: https://pistolkid007.github.io' -H 'Access-Control-Request-Method: PUT' -H 'Access-Control-Request-Headers: x-sync-key,x-confirm-fewer,content-type' "$URL/p/kurt" | tr -d '\r')
           chk "OPTIONS preflight status" "$(echo "$pre" | head -1 | awk '{print $2}')" 204
           chk "OPTIONS allows X-Confirm-Fewer" "$(echo "$pre" | grep -i '^access-control-allow-headers:' | grep -ci 'x-confirm-fewer')" 1
+          chk "POST /scan no key" "$(curl -s -o /dev/null -w '%{http_code}' --max-time 10 -X POST -H 'Content-Type: application/json' -d '{}' "$URL/scan")" 401
           [ "$fail" = 0 ] || exit 1

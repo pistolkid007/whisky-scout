@@ -175,5 +175,49 @@ for (const s of [undefined, '', 'not json', '[]']) {
   await put(env4, body('2026-12-10T10:00:00Z', 1, { nope: big }), KEY, { Origin: GH });
   ok(JSON.stringify((await (await call(env4, 'GET')).json()).nope) === '{}', 'dev4: 3000-key nope stored as {}');
 }
+// POST /scan (1.6.5): key, origin, not set up, shape, size, daily cap, Claude reply parsing. fetch is mocked; nothing leaves this machine.
+{
+  const realFetch = globalThis.fetch;
+  let calls = 0, lastBody = null, replyText = '{"quality":"good","beers":[{"name":"A"}]}', replyStatus = 200;
+  globalThis.fetch = async (u, o) => { calls++; lastBody = JSON.parse(o.body); return new Response(JSON.stringify({ content: [{ type: 'text', text: replyText }] }), { status: replyStatus }); };
+  const IMG = Buffer.from('fakejpeg').toString('base64');
+  const sb = (x) => JSON.stringify(Object.assign({ prompt: 'read it', image: IMG, mediaType: 'image/jpeg' }, x));
+  const scan = (env, b, key = KEY, h = {}) => call(env, 'POST', { path: 'scan', headers: Object.assign(key ? { 'X-Sync-Key': key } : {}, { 'Content-Type': 'application/json' }, h), body: b });
+  const env = Object.assign(mkenv(), { ANTHROPIC_API_KEY: 'test-api-key-not-real' });
+  ok((await scan(env, sb(), null)).status === 401, 'scan no key 401');
+  ok((await scan(env, sb(), 'wrong')).status === 401, 'scan wrong key 401');
+  ok((await scan(env, sb(), KEY, { Origin: 'https://evil.example' })).status === 403, 'scan other origin 403');
+  ok((await scan(mkenv(), sb(), KEY, { Origin: GH })).status === 503, 'scan without API key 503');
+  ok((await call(env, 'GET', { path: 'scan', headers: { 'X-Sync-Key': KEY } })).status === 405, 'GET /scan 405');
+  ok((await scan(env, 'not json')).status === 400, 'scan bad json 400');
+  ok((await scan(env, sb({ mediaType: 'image/gif' }))).status === 400, 'scan bad type 400');
+  ok((await scan(env, sb({ image: 'not base64!' }))).status === 400, 'scan bad image 400');
+  ok((await scan(env, sb({ prompt: '' }))).status === 400, 'scan empty prompt 400');
+  ok((await scan(env, sb({ image: 'A'.repeat(4 * 1024 * 1024 + 10) }))).status === 413, 'scan too large 413');
+  ok(calls === 0, 'no Claude call for refused scans');
+  const r = await scan(env, sb(), KEY, { Origin: GH });
+  const j = await r.json();
+  ok(r.status === 200 && j.beers[0].name === 'A', 'scan 200 returns parsed JSON');
+  ok(r.headers.get('access-control-allow-origin') === GH, 'scan CORS github.io');
+  ok(lastBody.messages[0].content[0].source.data === IMG && lastBody.messages[0].content[1].text === 'read it', 'scan sends image and prompt');
+  replyText = 'Here you go:\n```json\n{"beers":[]}\n```';
+  ok((await scan(env, sb(), KEY2)).status === 200, 'scan strips fences (other slot works)');
+  replyText = 'no json here';
+  ok((await scan(env, sb())).status === 502, 'scan unreadable reply 502');
+  replyText = '{}'; replyStatus = 529;
+  ok((await scan(env, sb())).status === 429, 'scan Claude overloaded 429');
+  replyStatus = 500;
+  ok((await scan(env, sb())).status === 502, 'scan Claude error 502');
+  replyStatus = 200;
+  const capped = Object.assign(mkenv(), { ANTHROPIC_API_KEY: 'x', SCAN_DAILY: '2' });
+  ok((await scan(capped, sb())).status === 200 && (await scan(capped, sb())).status === 200, 'two scans under cap');
+  const c3 = await scan(capped, sb());
+  ok(c3.status === 429 && (await c3.json()).error === 'daily limit', 'third scan hits daily cap');
+  const keys = [...capped.SYNC.m.keys()];
+  ok(keys.length === 1 && /^scan:kurt:\d{4}-\d\d-\d\d$/.test(keys[0]), 'only a day count is stored');
+  const op = await call(env, 'OPTIONS', { path: 'scan', headers: { Origin: GH } });
+  ok(/POST/.test(op.headers.get('access-control-allow-methods')), 'OPTIONS allows POST');
+  globalThis.fetch = realFetch;
+}
 console.log(`whisky-scout sync test: ${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
