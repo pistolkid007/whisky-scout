@@ -3,7 +3,7 @@
 # final: https://orders.treehousebrew.com/oa/order/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-24T12:51:38.734Z
+# fetched: 2026-12-24T15:50:02.541Z
 
 Tree House Brewing Company
 Sign Up
@@ -19,6 +19,7 @@ Tewksbury, MA 01876
 
 Edit
 Store Details
+Group Order
 
 Categories:
 
@@ -32,8 +33,25 @@ Whole Bean Coffee
 Seltzer & Soda
 Gratuity
 Filter
-This store is currently closed and will begin accepting orders again Today @ 9:00 AM – 3:00 PM
 Mixed Cases/Variety Packs
+Well-Rounded Holiday Palate [12-Pack]
+
+Crisp as the air, hoppy as the holidays, dark as a winter's night. Contains: 1 Candle Light (Pale Ale, 4% ABV, 16oz) 1 Gift of Haze (Double IPA, 8% ABV, 16oz) 1 Gift of Hops (Double IPA, 7.7% ABV, 16oz) 1 Happy New Year 2027 (Double IPA, 8% ABV, 16oz) 1 Heavenly (American Stout, 5.7% ABV, 16oz) 1 Hopsmas (Double IPA, 8.1% ABV, 16oz) 1 Hunker Down (German Ale, 5.4% ABV, 16oz) 1 It's The Most Wonderful Time For This Beer (American Double IPA, 8.2% ABV, 16oz) 1 Pomegranate Tart (Tart Wheat Beer, 5.4% ABV, 16oz) 1 Seedling Whole Cone (Dry-hopped Lager, 5.2% ABV, 16oz) 1 Single Shot Peppermint Stick (Coffee Milk Stout, 6.4% ABV, 16oz) 1 When the Rivers Freeze (Pilsner, 5.4% ABV, 16oz)
+
+$55.45
+View Details
+Hops for All [12-Pack]
+
+Everyone will enjoy these beers! Contains: 1 Brighter Than Starlight (Double IPA, 8.3% ABV, 16oz) 1 Candle Light (Pale Ale, 4% ABV, 16oz) 1 Daze (American IPA, 6.9% ABV, 16oz) 1 Emperor Julius (Double IPA, 8.8% ABV, 16oz) 1 Gift of Haze (Double IPA, 8% ABV, 16oz) 1 Gift of Hops (Double IPA, 7.7% ABV, 16oz) 1 Happy New Year 2027 (Double IPA, 8% ABV, 16oz) 1 Hopsmas (Double IPA, 8.1% ABV, 16oz) 1 JJJuiceliusss (American IPA, 6.8% ABV, 16oz) 1 Man's Best Friend (American Double IPA, 7.7% ABV, 16oz) 1 Tangy (IPA, 7% ABV, 16oz) 1 Where'd the 00's Go? (IPA, 6.5% ABV, 16oz)
+
+$58.75
+View Details
+Dream Team [12-Pack]
+
+(Limit 4 Per Person) The Ultimate Lineup! Contains: 4 Green (American IPA, 7.5% ABV, 16oz) 4 Haze (American Double IPA, 8.2% ABV, 16oz) 4 Julius (American IPA, 6.8% ABV, 16oz)
+
+$51.80
+View Details
 Dream Team Mix [24-Pack]
 
 Original greatness, together again! Contains: 8 Julius- Our Flagship American IPA 8 Green- Flagship Cross Continental IPA 8 Haze- Flagship Double IPA
@@ -65,10 +83,16 @@ Haze [Full Case]
 
 $111.60
 View Details
-New!
-All is Bright [4-Pack]
+Alter Ego - Chains Edition [4-Pack]
 
-(Double IPA, 7.8%, 16oz) All is Bright is a West Coast Double IPA that pours with brilliant clarity and a crown of resinous foam. A homecoming of sorts from our travels west, we blended Citra, Cascade, Centennial, Chinook, Columbus, Amarillo, Mosaic, and Simcoe hops. It bursts with sticky notes of pine sap, tropical citrus, stone fruit and berry jams, culminating in a properly dank finish.
+(American IPA, 6.8% ABV, 16oz) This release features six unique can designs: red, white, and blue in both Tommy Chowdah and Tommy Two Chains branding. Your order will be fulfilled at random from these six designs! Alter Ego is a member of the Julius family, taking the base of Julius and adding a tremendous amount of Mosaic to the dry hop with a kiss of Amarillo. What results is a beer with all the deliciousness of Julius with a pungent additional layer of citrusy complexity. Over time, Alter Ego has become a truly singular member of the Tree House family.
+
+$16.80
+View Details
+New!
+10,000 Needles [4-Pack]
+
+(Double IPA, 8%, 16oz) 10,000 Needles is an amplified version of Needles, a beer crafted in honor of the evergreens that bring color to our frozen landscapes. Pouring a glowing orange hue, heaps of foam rise above the glass like fresh snowdrifts. A blend of some of our favorite Pacific Northwest hops, including Nugget, Centennial, Simcoe, and Chinook, bursts with notes of pine resin, woody spice, dank hopyards, and bright citrus zest. Its intense hop saturation is balanced by a surprisingly fluffy body and notes of bready, caramel malts. The bustling woods have fled to fairer weather. Skirting beneath a low winter sun, foxes prowl and deer dart under a brooding flock of crows. Soon enough, darkness spills silently through the trees, save for the owls' queries and coyotes' ghostly cries. Hunters, scavengers, and tricksters remain, knocking the drift from dark-green branches whose needles stretch like the creeping ice across a window.
 
 $20.00
 View Details
@@ -103,17 +127,17 @@ Daze [4-Pack]
 
 $16.80
 View Details
+DDDoublegangerrr [4-Pack]
+
+(Double IPA, 8.6% ABV, 16 oz) DDDoublegangerrr is an extreme expression of Doppelganger, our family of hoppy beers dry-hopped with Mosaic and Amarillo hops atop the King Julius base.We utilize a massive dose of hops here and draw upon our Find the Limit series to impart novel hop notes derived from the most cutting-edge hop products.It pours a glowing orange color into the glass and features a bouquet of tropical fruit, fresh citrus, and stone fruit. It is aggressive but maintains a drinkability you have come to love from our beer. Savor, and enjoy!
+
+$23.00
+View Details
 Emperor Julius [4-Pack]
 
 (Double IPA, 8.8%ABV, 16oz) - Emperor Julius stands tall alongside Very HHHazyyy at the very top of the Tree House family tree. We don't take brewing a beer like this lightly. It has to make sense, and the flavors have to be soft, rounded, elegant, and easy to drink all the way through the glass. To that end, we consider Emperor Julius to be a triumph. It pours a most beautiful opaque orange color in the glass and gives off notes of rich orange juice, orange starburst, melon Hi-Chews, and overripe mango.
 
 $23.00
-View Details
-Eureka Nelson [4-Pack]
-
-(Blonde Ale, 4.2%, 16oz) You are fortunate to be holding Tree House Brewing Company’s rotating single-hop Blonde Ale—Eureka! The hop used in this variant is the one and only Nelson! The result is a distinctive and vibrantly hoppy little beer that sacrifices nothing in flavor or feel. This is our desert island beer. It is the result of our uncompromising dedication to fresh, progressive, delightful beer. We hope you enjoy it with laughter, good cheer, and in the company of those you love.
-
-$14.80
 View Details
 New!
 Gift of Haze [4-Pack]
@@ -143,12 +167,6 @@ View Details
 Haze [4-Pack]
 
 (Double IPA, 8.2% ABV, 16oz) Our Double IPA! We smell a ton of peach on the nose, with complimentary notes of orange and passionfruit. The flavor is similar with a blast of citrus fruit & peach quickly followed by a bounty of tropical fruit. A lingering and pleasant saturated hop oil finish awaits. . . . A real juice bomb of a beer!
-
-$18.60
-View Details
-Haze - Festive [4-Pack]
-
-(Double IPA, 8.2% ABV, 16oz) Still the same incredible flagship Double IPA, just with a fun one-time look. We smell a ton of peach on the nose, with complimentary notes of orange and passionfruit. The flavor is similar with a blast of citrus fruit & peach quickly followed by a bounty of tropical fruit. A lingering and pleasant saturated hop oil finish awaits. . . . A real juice bomb of a beer!
 
 $18.60
 View Details
@@ -188,23 +206,11 @@ King Julius [4-Pack]
 
 $20.00
 View Details
-Jolly Juice [4-Pack]
-
-(Double IPA, 7.8%, 16oz) Following the wonderfully successful Jingle Juice, Jolly Juice is also brewed utilizing an intriguing ingredient paired with an onslaught of hops. By steeping dried Osmanthus flowers in the wort during every phase of the process, we are able to extract incredible stone fruit-like character from this marvelous and mysterious ingredient. The resulting beer is highly enjoyable for its unique profile, with floral stone fruit notes, ripe peach, and mild acidity resulting from the use of this rare ingredient. We are pleased to bring you another chapter in this wonderfully creative series. Enjoy!
-
-$20.00
-View Details
 Juice Machine [4-Pack]
 
 (Double IPA, 8.2% ABV, 16oz) (Double IPA, 8.2%, 16oz) Juice Machine is essentially a marriage of the King Julius malt bill with a hopping schedule more intense than that of Very Green. The use of Magnum, Columbus, Amarillo, Citra, and Galaxy creates perhaps our most complex beer with the unapologetic notes of mango, creamy orange sorbet, papaya, and passion fruit with wave after wave of juicy hop flavor. In spite of its intensity, it is pillowy soft and drinks like a true pleasure. It is a mess of hop flavor that takes us to a place that few other of our beers do. It’s hop nirvana. Drink it by the can!
 
 $20.00
-View Details
-Juicy Machine [4-Pack]
-
-(IPA, 7.1%, 16oz) We poured everything we love about a Tree House icon into a single IPA format. Say hello to Juicy Machine! Pouring a glowing orange color into your glass, the aroma of sweet malts sets the stage for a wallop of hoppy delight. Underneath layers of sticky foam, a proprietary blend of worldly hops creates notes of ripe mango, orange sorbet, papaya smoothies, and passion fruit candies. These juicy hop notes float over a pillowy, soft body with an exceptionally creamy finish. Never abrasive or harsh, it is just as enjoyable on the last sip as on the first.
-
-$18.80
 View Details
 JJJuicyyy Machine [4-Pack]
 
@@ -255,6 +261,12 @@ Sapling [4-Pack]
 (American Pale Ale, 5.2%, 16oz) Sapling is an American Pale Ale brewed in Tree House’s style containing Chinook & Simcoe hops. Pouring an attractive pale yellow in the glass with a gentle haze, Sapling carries flavors and aromas of tropical fruit, underripe mango, and citrus. A resinous pine note provides an appropriate bitterness and entices your next sip! Brewed with the spirit of the holidays in mind, Sapling is an ideal pale ale to share with friends and family as you celebrate what is important to you this season. Enjoy!
 
 $14.80
+View Details
+Secret Identity [2-Pack]
+
+(IPA, 6.5%, 16oz) Secret Identity is a rendition of Alter Ego conditioned on peach, guava, and mango purée! Pouring a rich orange hue, Amarillo hops contribute soft notes of peach and citrus peel, while Mosaic follows with aromas of floral mangosteen and summer blueberries. Generous additions of sticky purée amplify its juicy profile, bringing notes of creamy peach smoothies, guava-soaked shaved ice, and mango pops. We hope you enjoy this thoughtful rendition with laughter, good cheer, and in the company of those you love.
+
+$11.50
 View Details
 SSSappp [4-Pack]
 
@@ -393,6 +405,13 @@ Old Hat [4-Pack]
 (American Amber Lager, 5.4%, 16oz) Old Hat is our American Amber Lager. Brewed with a complex assortment of malts to impart a rich base and hopped gently with Cascade hops, it is a modern and bright expression of this widely admired style. Following primary fermentation with our American lager yeast, we allow Old Hat to condition for almost eight weeks in horizontal stainless to brilliant clarity. Pouring a deep amber color in the glass, it carries caramel-like malt notes with hints of honey and biscuit offset by a gentle citrusy hop character. It's a marvelous little beer that brings us great joy to make.
 
 $14.80
+View Details
+New!
+Old Man Winter [4-Pack]
+
+(Extra Special Bitter, 5.4%, 16oz) Old Man Winter is a rendition of Old Man conditioned on Monochrome coffee. Brewed with a traditional malt bill and Noble hops, our Extra Special Bitter exhibits notes of brown bread, toffee, earthy spice, and a hint of nuttiness. The addition of our house-roasted coffee complements these rich flavors with aromas of black coffee and cocoa. Its soft carbonation and crisp finish make it the ideal beer to accompany a hearty meal or a night around the fireplace as we shake off the cold. We hope you enjoy this cozy treat with those you love.
+
+$15.80
 View Details
 Old Market [4-Pack]
 
@@ -577,6 +596,12 @@ Canned Cocktails
 Touquet Spritz [4-Pack]
 
 (Spritz Cocktail, 7.5% ABV, 12oz) Hello, Touquet Spritz. Touquet, blended with local sparkling wine and a splash of club soda. Garnish with orange and enjoy straight from the bottle or over ice. Touquet is our red aperitivo, built on New England cranberries, orange peel, and a traditional blend of bitter botanicals. It opens with a flash of sweetness, deepens into rich cranberry, and finishes nearly dry, with a lingering hint of sweet orange peel. A classic gently coaxed with regional character.
+
+$22.00
+View Details
+French 75 [4-Pack]
+
+(French 75 Made with Gin and Grape Wine, 11% ABV, 12oz) The French 75 is a simply constructed cocktail that is somehow delicate yet packs a punch above its weight class. We use our own Percy’s Gin, blend it with New England sparkling wine, a dash of simple syrup, and a squeeze of lemon. Tight Champagne bubbles propel notes of juniper and pine with a burst of lemon, followed by just the right sweetness and a peppery carbonation on the tongue. It is a seriously magnificent treat.
 
 $22.00
 View Details
@@ -786,15 +811,15 @@ Ana Donneys Pink Ranger Cold Brew [4-Pack]
 
 $19.00
 View Details
+Maple Spice Oat Latte [4-Pack]
+
+(12oz) As crisp mornings return, the change of seasons brings new horizons for our cold brew program. Maple Spice Oat Latte is one such offering—built on a thoughtful blend of Tree House’s Paragon and House coffees, roasted and paired with care. Its decadent base carries rich, aromatic notes uplifted by sweet maple syrup, fresh vanilla beans, and cinnamon sticks. Creamy oat milk rounds it out, making this cold brew the perfect companion for sweater weather. Savor Maple Spice Latte’s warming flavors at daybreak, as an afternoon pick-me-up, or by the fire with loved ones.
+
+$19.00
+View Details
 Bokeh Decaf Cold Brew [4-Pack]
 
 (Cold Brew, 12oz) The word "bokeh" takes origin from the Japanese word boke—meaning haze, or blur. In the world of photography, bokeh refers to the out of focus areas that can be rendered with a narrow depth of field for a smooth and satisfying aesthetic. This camera technique gives appeal to a normally indistinct background and pulls focus and attention from the viewing audience. The coffee team at Tree House sought to take a similar approach towards the often overlooked decaf coffee. Bokeh was our first attempt at shifting the perspective of of decaf, sourcing and creating a blend of incredible and uncompromising decaf coffees that we think deserve a seat at the table amongst our single origins and core blends. We are elated to have our Bokeh decaf blend of Mexico and Ethiopia back for a second year. The Mexico base is a fully traceable decaffeinated mountain water processed coffee from the Yajalon province of Chiapas, while the Swiss water processed Ethiopian component comes from the Shakiso Tero outgrowers in Guji. Roasted and brewed with much consideration, the team tastes notes of lemon, raspberry, and cocoa powder.
-
-$13.00
-View Details
-Paragon Espresso Blend Cold Brew [4-Pack]
-
-(12oz) Featuring our Espresso Blend, Paragon, this cold brew carries a robust body and texture akin to a magical espresso shot! We taste milk chocolate, marzipan, and a hint of berries. Enjoy it from the can or over ice!
 
 $13.00
 View Details
@@ -844,6 +869,12 @@ View Details
 Monochrome Blend - Whole Bean Coffee
 
 (12oz) Monochrome is an entry into our core whole bean offerings featuring the blend of beans in our House Blend roasted to a darker level. A careful development phase during roasting allows us to retain bright flavors while introducing bolder notes of fudge, walnut, and hints of clove without overly carbonic or bitter notes typical of less precise roasts. You are going to love this coffee!
+
+$18.00
+View Details
+Paragon Espresso Blend - Whole Bean Coffee
+
+(12oz) Paragon is our carefully selected, blended, and roasted Espresso Blend. It is well-round, easy-drinking, and loaded with bright flavor including notes of milk chocolate, marzipan, and a hint of berries. It makes extraordinarily tasty cold brew; it shines with every brew method. Smooth as butter.
 
 $18.00
 View Details
@@ -965,18 +996,6 @@ View Details
 Razzy Sour [4-Pack]
 
 (12oz) Razzy Sour Seltzer is a pleasantly tart beverage made with raspberries and blue butterfly pea flower. Though delicious on its own, we crafted it as a base for a myriad of inventive cocktails. The brilliant blue appearance brings vibrance and life to this low-calorie, tangy, and uber-refreshing Tree House original. Enjoy!
-
-$5.00
-View Details
-Razzy Raspberry Seltzer [4-Pack]
-
-(Non-Alcoholic Seltzer, 12oz.) Razzy is made with fresh raspberries and blue butterfly-pea flower. Though delicious on its own, we crafted it as a base for cocktails utilizing Richley Rum from Tree House Distillery. The brilliant blue appearance brings vibrance and life to this low-calorie, uber-refreshing summer drink. Enjoy!
-
-$5.00
-View Details
-Sunset Tangerine and Peach Seltzer [4-Pack]
-
-(Non-Alcoholic Seltzer, 12oz.) Sunset is a non-alcoholic seltzer made with tangerine and peach purée! Though delicious cold on its own, we crafted it as the base for several cocktails utilizing Richley Rum from Tree House distillery. Get creative, have fun, and enjoy a fruity taste of the tropics in this delicious, low-calorie, gluten-free, thirst-quenching concoction.
 
 $5.00
 View Details
