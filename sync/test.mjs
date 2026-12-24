@@ -199,6 +199,11 @@ for (const s of [undefined, '', 'not json', '[]']) {
   const j = await r.json();
   ok(r.status === 200 && j.beers[0].name === 'A', 'scan 200 returns parsed JSON');
   ok(r.headers.get('access-control-allow-origin') === GH, 'scan CORS github.io');
+  ok(lastBody.model === 'claude-sonnet-5-6' && j._model === 'best', 'scan default model is Sonnet');
+  await scan(env, sb({ tier: 'fast' }));
+  ok(lastBody.model === 'claude-haiku-5-5', 'tier fast uses Haiku');
+  await scan(env, sb({ tier: 'claude-opus-5-6' }));
+  ok(lastBody.model === 'claude-sonnet-5-6', 'unknown tier cannot pick a model');
   ok(lastBody.messages[0].content[0].source.data === IMG && lastBody.messages[0].content[1].text === 'read it', 'scan sends image and prompt');
   replyText = 'Here you go:\n```json\n{"beers":[]}\n```';
   ok((await scan(env, sb(), KEY2)).status === 200, 'scan strips fences (other slot works)');
