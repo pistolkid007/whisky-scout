@@ -3,7 +3,7 @@
 # final: https://order.spoton.com/so-stark-brewing-company-and-restaurant-19563/manchester-nh/6659fcc7a6bab1003fdbc40e
 # http: 200
 # status: ok
-# fetched: 2026-12-26T12:54:01.942Z
+# fetched: 2026-12-26T14:57:50.461Z
 
 Skip to main content
 Stark Brewing Company and Restaurant
@@ -15,7 +15,7 @@ Pickup
 Delivery
 unavailable
 
-Today at 11:20 AM
+in 83 - 93 minutes
 
 From:
 

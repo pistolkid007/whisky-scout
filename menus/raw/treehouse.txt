@@ -3,7 +3,7 @@
 # final: https://orders.treehousebrew.com/oa/order/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-26T12:51:25.800Z
+# fetched: 2026-12-26T14:56:47.370Z
 
 Tree House Brewing Company
 Sign Up
@@ -19,6 +19,7 @@ Tewksbury, MA 01876
 
 Edit
 Store Details
+Group Order
 
 Categories:
 
@@ -32,7 +33,6 @@ Whole Bean Coffee
 Seltzer & Soda
 Gratuity
 Filter
-This store is currently closed and will begin accepting orders again Today @ 9:00 AM – 8:00 PM
 Mixed Cases/Variety Packs
 Hops for All [12-Pack]
 
@@ -58,13 +58,13 @@ Tree House Seltzer & Soda Sampler [12-Pack]
 
 $17.25
 View Details
-Bubble Hop Sampler [12-Pack]
-
-(Limit 4 Per Person) Seed your gut with happiness! Contains: 3 Bubble Hop Citra (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Galaxy (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Mosaic (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Motueka (Non-Alcoholic Hop Sparkling Beverage, 12oz)
-
-$21.00
-View Details
 Beer Cans
+Julius [Full Case]
+
+(American IPA, 6.8% ABV, 16oz) An entire case of Julius!? Bursting with pungent American hops, Julius - our flagship American IPA - is a bright, juicy beer filled with flavors and aromas of mango, peach, passionfruit, and a melange of citrus juice. A soft, pillowy mouthfeel and rounded bitterness ensure Julius will never tire the palate - a true joy to drink!
+
+$99.60
+View Details
 Green [Full Case]
 
 (American IPA, 7.5% ABV, 16oz) Our cross-continental IPA! Made with Australian and American hops, this tropical heavy IPA opens up in the glass with hugely flavorful notes of lemon-lime, pineapple, orange sorbet, and tangerine. It has a soft but pointed bitterness and a rich, velvety mouth feel. Intensely kettle and dry hopped yet balanced and flavorful, Green is a beloved crew favorite here at Tree House!
@@ -181,12 +181,6 @@ JJJuliusss [4-Pack]
 
 $18.80
 View Details
-JJJuliusss - Festive [4-Pack]
-
-(American IPA, 6.8%, 16oz) For this special rendition of Julius we push the level of citrusy hop character to the fringes of obscenity through additional kettle and dry hopping with the base Julius blend. Further we amend the process of the base beer to create a denser and richer malt profile. JJJuliusss pours thickly with a densely packed head and gives off aromas of orange juice, melon, guava, and mango gummies. The flavor follows suit, with jam-packed and satisfying juicy fruit character enveloping the palate. This beer is intensely citrusy when fresh and over the course of a few weeks in the fridge softens into a supremely well-rounded, richly fruity, densely hop saturated delight - Enjoy!
-
-$18.80
-View Details
 King Julius [4-Pack]
 
 (Double IPA, 8.2% ABV, 16oz) King Julius is an American Double IPA brewed to be an exceptionally flavorful, juicy, and hop saturated beer while never tiring the palate. Its vivid citrus aromas give way to flavors of orange creamsicle, mango smoothie, and a bounty of fresh tropical fruit. We find it to be supremely soft in the midst of an onslaught of flavor...a beer we are quite proud of.
@@ -266,13 +260,6 @@ Super Treat [4-Pack]
 (American Double IPA, 8.3% ABV, 16oz) Super Treat is a riff on Treat utilizing even larger kettle and dry hop additions applied to a richer, denser base beer than Treat. It is intended to coax sweet hop candy flavors from a blend of citrus forward American hops paired with our house yeast. Saturated flavors of orange starburst, sweet tangerine, lychee, and unfiltered fresh squeezed orange juice play nicely with a gently carbonated body lending to a beer that is intensely enjoyable and eminently drinkable. It’s a Super Treat, indeed!
 
 $20.00
-View Details
-New!
-Super Tasty Treat [2-Pack]
-
-(Double IPA, 8.3%, 16oz) Super Tasty Treat is exactly what it sounds like: delicious! This rendition of Super Treat features an addition of marshmallow and orange purée! Super Treat’s sweet and tropical aromas from our hand-selected hops get a nostalgic boost that reminds us of summer marshmallow sundaes! Pouring a glowing yellow color into the glass, it bursts with notes of tropical fruit juice, pulpy citrus, and creamy vanilla marshmallow topping. Enjoy!
-
-$12.00
 View Details
 New!
 Super Treat Snickerdoodle [2-Pack]
@@ -501,12 +488,6 @@ Heavenly [4- Pack]
 
 $16.80
 View Details
-Hold On To Sunshine [4-Pack]
-
-(Milk Stout, 7.6% ABV, 16oz) Hold On To Sunshine is a rich and delicious stout intended to be savored and enjoyed around the campfire. Brewed with Pale and Chocolate Malts, Lactose, Coffee, Cacao, and Peanut Butter, it exhibits notes of rich milk chocolate, dark brown sugar, creamy espresso, and chocolate-covered peanut butter cups. A luxurious mouthfeel and creamy body contribute to a beer that feels much bigger than it is - a decadent treat and one that won’t overwhelm you with heaviness, yet is loaded with delicious bold flavors that express themselves as it warms. Life can come at us fast and hit us with unexpected hardship, inducing stress, fear, anger, confusion, sadness, and uncertainty. But together we must find solace and comfort in each other, and in something wonderful, equal, and free for everyone to hold on to - Sunshine.
-
-$21.00
-View Details
 Leagues Below [4-Pack]
 
 (Belgian-style Stout, 7%, 16oz) Leagues Below is a deceptively light-bodied Belgian-style Stout, despite its impenetrable black color. We used a Belgian yeast strain combined with a traditional malt bill and a flash of American hops. Underneath its coffee-colored head are notes of burnt sugar, espresso roast, cherry, and a hint of spice. Its velvety profile quickly fades into a snappy finish, inviting further exploration.
@@ -518,12 +499,6 @@ Single Shot Barrel Blend [2-Pack]
 (Barrel-Blended Milk Stout, 12%, 16oz) Single Shot Barrel Blend is a barrel-blended Milk Stout crafted from a base of Single Shot artfully blended with Bourbon Barrel-aged Imperial Stout and then conditioned on a hint of chocolate & dark roast coffee. Pouring like chocolate syrup in the glass, it remains delicate with gentle notes of milk chocolate, caramel candy, and cocoa powder, with impressions of dark fruit throughout the experience. The magic of this beer is that it carries rich barrel characteristics while remaining effortlessly drinkable.
 
 $16.00
-View Details
-Single Shot Peppermint Stick [2-Pack]
-
-(Milk Stout, 6.4%, 16oz) Single Shot Peppermint Stick is brewed with dark chocolate and conditioned on house-roasted coffee and heaps of peppermint! Pouring a jet-black color with a tan head of foam, notes of dark mint chocolate, coffee ice cream, candy canes, and roasty espresso rise from the glass. Single Shot Peppermint Stick is exceptionally creamy on the palate while maintaining a lightness that invites another sip. This special treat is best enjoyed alongside a campfire or a fireplace lined with stockings. Enjoy!
-
-$12.00
 View Details
 Space & Time [2-Pack]
 
@@ -856,18 +831,18 @@ Darkside - Whole Bean Coffee
 
 $18.00
 View Details
+Monochrome Instant Coffee
+
+(6 Servings, 30g) Bolder notes of fudge and walnut flavors with a rich body and medium acidity. In collaboration with Swift Cup Coffee, Tree House Coffee Company is ecstatic to present to you an instant coffee that we are confident enough to put up against any brewing method! Through an innovative freeze drying process, the contents found inside each of these packets are ready to be served in an instant: just add 8-10oz of hot or cold water, and enjoy. Whether on the go, or just sitting back and enjoying the scenery, we are happy to bring you the coffee you need, right when you need it.
+
+$12.00
+View Details
 Seltzer & Soda
 Tree House Seltzer & Soda Sampler [12-Pack]
 
 (Non-alcoholic Seltzer, 12oz) A mix of our flavorful and refreshing seltzers & newest prebiotic soda! Contains: 2 Cinnamon Sugar Cookie Seltzer 1 Codder Seltzer 1 Grapefruit Seltzer 1 Lime Seltzer 1 Strawberry Lemonade Seltzer 1 Razzy Seltzer 1 Razzy Sour Seltzer 1 Sunset Seltzer 1 Cherry Soda 1 Lemon Lime Soda 1 Ginger Ale Soda
 
 $17.25
-View Details
-Bubble Hop Sampler [12-Pack]
-
-(Limit 4 Per Person) Seed your gut with happiness! Contains: 3 Bubble Hop Citra (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Galaxy (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Mosaic (Non-Alcoholic Hop Sparkling Beverage, 12oz) 3 Bubble Hop Motueka (Non-Alcoholic Hop Sparkling Beverage, 12oz)
-
-$21.00
 View Details
 Ginger Ale Soda [4-Pack]
 
@@ -962,6 +937,12 @@ View Details
 Razzy Sour [4-Pack]
 
 (12oz) Razzy Sour Seltzer is a pleasantly tart beverage made with raspberries and blue butterfly pea flower. Though delicious on its own, we crafted it as a base for a myriad of inventive cocktails. The brilliant blue appearance brings vibrance and life to this low-calorie, tangy, and uber-refreshing Tree House original. Enjoy!
+
+$5.00
+View Details
+Sunset Tangerine and Peach Seltzer [4-Pack]
+
+(Non-Alcoholic Seltzer, 12oz.) Sunset is a non-alcoholic seltzer made with tangerine and peach purée! Though delicious cold on its own, we crafted it as the base for several cocktails utilizing Richley Rum from Tree House distillery. Get creative, have fun, and enjoy a fruity taste of the tropics in this delicious, low-calorie, gluten-free, thirst-quenching concoction.
 
 $5.00
 View Details
