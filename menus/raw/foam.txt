@@ -3,7 +3,7 @@
 # final: https://foambrewers.com/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-26T14:57:01.037Z
+# fetched: 2026-12-29T12:52:04.912Z
 
 Our Menu
 Releases
@@ -34,33 +34,6 @@ Crisp, Cracker, Spice
 /
 14oz - $7
 Growler To-Go - $13
-Kill Yr. Idols
-4.7%
-
-English Pale Ale
-
-Collab:
-
-Howl Bier
-
-Tasting Notes:
-
-Biscuit, Toffee, Delicate Hop Character
-
-14oz - $7
-Tranquil Pils
-5.0%
-
-German Pilsner
-
-Tasting Notes:
-
-Biscuity, Spicy, Crisp
-
-10oz - $5
-/
-14oz - $7
-16oz Mug - $8
 Regal Lager
 5.4%
 
@@ -298,16 +271,14 @@ $15
 Hard Cider
 Stowe Cider: High & Dry
 $9
+Shacksbury Cider: Rosé
+$8
 Wine
 Sparkling Wine
 $11
-Malbec
-$9
 Non-Alcoholic
 Local VT Apple Cider
 $5
-Feed Your Head: Cordyceps + Lion's Mane
-$3
 Iced Coffee
 $4
 Coke, Diet Coke, Ginger Ale, Rootbeer

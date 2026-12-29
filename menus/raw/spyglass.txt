@@ -1,14 +1,14 @@
 # spyglass
-# url: https://www.spyglassbrewing.com/cans-to-go?v=1798297000283
-# final: https://www.spyglassbrewing.com/cans-to-go?v=1798297000283
+# url: https://www.spyglassbrewing.com/cans-to-go?v=1798548704326
+# final: https://www.spyglassbrewing.com/cans-to-go?v=1798548704326
 # http: 200
 # status: ok
-# fetched: 2026-12-26T14:58:16.060Z
+# fetched: 2026-12-29T12:53:27.552Z
 
  0
 CANS TO GO
 AVAILABILITY SUBJECT TO CHANGE
-NEW THIS WEEK:
+COMING THIS WEEK:
 IPAS
 DOUBLE IPAS
 CRISPY LAGERS, ALES, AND MORE…
@@ -40,6 +40,10 @@ A New England style IPA kettle and dry hopped with Citra and Riwaka hops.
 
 DOUBLE
 
+ Fuzzier Logic 8.2% TDH Double IPA… $5.25 (#7 on Tap)
+
+A hazy DIPA hopped with Citra, Citra Incognito, and triple dry hopped with Citra, Nelson Sauvin, and Galaxy Hops.
+
 Spatial Proximity 8% Double IPA… $5.00 (#8 on Tap)
 
 A Double IPA Double dry hopped with Citra, Motueka, Mosaic, and Idaho Gem Hops.
@@ -52,7 +56,7 @@ Harmonic Wavelengths 8.5% Double IPA… $5.00 (#5B on Tap)
 
 A Double IPA Hopped with Citra, Mosaic, Simcoe, and Galaxy Hops.
 
-Optical Delusions 8.3% Double IPA… $5.00 (#5B on Tap)
+Optical Delusions 8.3% Double IPA… $5.00 (#5 on Tap)
 
 A hazy DIPA hopped with Citra and Rakau hops.
 
@@ -68,7 +72,7 @@ Citra Singularity 8.5% Double IPA…$5.00 (#4B on Tap)
 
 Double New England style IPA kettle and double dry hopped singularly with Citra.
 
-Decoherence 8.1% Double IPA… $5.00 (#7B on Tap)
+Decoherence 8.1% Double IPA… $5.00
 
 A Double IPA hopped with Citra, Motueka, Amarillo, and Nelson Sauvin Hops.
 
