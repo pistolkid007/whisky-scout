@@ -3,5 +3,5 @@
 # final: https://lamplighterbrewing.com/collections/at-the-retail-counter
 # http: 403
 # status: blocked
-# fetched: 2026-12-29T12:53:01.885Z
+# fetched: 2026-12-29T16:37:25.200Z
 
