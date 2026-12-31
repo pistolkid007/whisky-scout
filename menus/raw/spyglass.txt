@@ -1,14 +1,14 @@
 # spyglass
-# url: https://www.spyglassbrewing.com/cans-to-go?v=1798562169106
-# final: https://www.spyglassbrewing.com/cans-to-go?v=1798562169106
+# url: https://www.spyglassbrewing.com/cans-to-go?v=1798721483442
+# final: https://www.spyglassbrewing.com/cans-to-go?v=1798721483442
 # http: 200
 # status: ok
-# fetched: 2026-12-29T16:37:54.262Z
+# fetched: 2026-12-31T12:53:07.030Z
 
  0
 CANS TO GO
 AVAILABILITY SUBJECT TO CHANGE
-COMING THIS WEEK:
+NEW THIS WEEK:
 IPAS
 DOUBLE IPAS
 CRISPY LAGERS, ALES, AND MORE…

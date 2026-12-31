@@ -3,7 +3,7 @@
 # final: https://foambrewers.com/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-29T16:36:30.536Z
+# fetched: 2026-12-31T12:51:43.213Z
 
 Our Menu
 Releases
@@ -34,6 +34,18 @@ Crisp, Cracker, Spice
 /
 14oz - $7
 Growler To-Go - $13
+Champagne From a Paper Cup
+4.6%
+
+American Lager
+
+Tasting Notes:
+
+Corn Flakes, Honey, Fresh Baked Bread, Clipped Finish
+
+10oz - $6
+/
+14oz - $8
 Regal Lager
 5.4%
 
@@ -50,18 +62,6 @@ Biscuit, Spice, Crisp
 10z - $5
 /
 14oz - $7
-Long Distance Driver
-5.5%
-
-India Pale Ale
-
-Tasting Notes:
-
-Mixed Berry, Apricot, Soft Pine, Resin
-
-8oz - $5
-/
-12oz - $7
 Heavy Water
 5.8%
 
@@ -123,18 +123,6 @@ Orangina, Clementine, Soft Pine
 8oz - $5.5
 /
 12oz - $7.5
-Dead Wax
-6.8%
-
-India Pale Ale
-
-Tasting Notes:
-
-Tangerine, Pineapple And Creamsicle
-
-8oz - $6
-/
-12oz - $8
 Disappear Here
 7.8%
 
@@ -253,6 +241,22 @@ Tasting Notes:
 Carmelized Sugar, Fig, Cotton Candy
 
 8oz - $7
+Horizon Lines
+11.0%
+
+Imperial IPA W/ Peach & Tangerine
+
+Tasting Notes:
+
+Sweet Clementine, Nectar, Peach, Soft
+
+Contains:
+
+Conditioned With Peach And Tangerine.
+
+8oz - $6
+/
+12oz - $8
 House of Fermentology
 Vermont-made wild ales aged in oak and blended with intention. Naturally fermented with native microflora and often featuring fruit or flowers from our region.
 No items found.
@@ -284,6 +288,8 @@ $4
 Coke, Diet Coke, Ginger Ale, Rootbeer
 $5
 Iced Tea
+$3
+Foam Grapefruit Seltzer
 $3
 Queen City Kombucha
 $7

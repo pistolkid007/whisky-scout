@@ -3,7 +3,7 @@
 # final: https://order.spoton.com/so-stark-brewing-company-and-restaurant-19563/manchester-nh/6659fcc7a6bab1003fdbc40e
 # http: 200
 # status: ok
-# fetched: 2026-12-29T16:37:22.625Z
+# fetched: 2026-12-31T12:52:36.952Z
 
 Skip to main content
 Stark Brewing Company and Restaurant
@@ -15,7 +15,7 @@ Pickup
 Delivery
 unavailable
 
-in 20 - 30 minutes
+Today at 11:20 AM
 
 From:
 
@@ -227,6 +227,8 @@ Our freshly house sliced extra large pepperoni, mozzarella, then drizzled with h
 Veggie Pizza
 Onions, peppers, mushrooms, broccoli, olives, and mozzarella.
 Plates
+Meatloaf
+$22.00
 Chicken Broccoli Alfredo
 Grilled marinated chicken, fresh steamed broccoli, and penne, tossed in a garlic parmesan sauce, served with garlic bread
 $18.00
@@ -575,6 +577,8 @@ Housemade daily by our Chef.
 $17.00
 frittata
 $14.00
+Soup of the day
+$4.00
 Prime Rib Au Jus
 $18.00
 Pumpkin Spiced Bread Pudding
