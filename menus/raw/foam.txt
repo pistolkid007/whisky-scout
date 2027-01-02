@@ -3,7 +3,7 @@
 # final: https://foambrewers.com/menu
 # http: 200
 # status: ok
-# fetched: 2026-12-31T16:29:16.482Z
+# fetched: 2027-01-02T12:51:29.713Z
 
 Our Menu
 Releases
@@ -62,18 +62,6 @@ Biscuit, Spice, Crisp
 10z - $5
 /
 14oz - $7
-Heavy Water
-5.8%
-
-American Stout
-
-Tasting Notes:
-
-Black Coffee, Dark Chocolate Truffle, Hint Of Raspberry
-
-10oz - $5
-/
-14oz $7
 Dead Flowers
 6.0%
 
@@ -86,18 +74,6 @@ Fresh Melon, Tropical Fruit Juice, Hint Of Lime & Creamsicle
 8oz - $6
 /
 12oz - $8
-Favor and Fiction
-6.0%
-
-India Pale Ale
-
-Tasting Notes:
-
-Fresh Clementine, Orange Push Pop, Apricot
-
-8oz - $6
-/
-12oz -$8
 Grief Motif
 6.2%
 
@@ -152,18 +128,14 @@ Medley Of Fruits
 8oz - $6
 /
 12oz - $8
-Space Broccoli - Freaky Friday
-7.9%
+Think I'm In Love
+8.0%
 
-DDH Imperial IPA
-
-Collab:
-
-Other Half Brewing
+Double IPA
 
 Tasting Notes:
 
-Tropical Fruit, Pine, Subtle Dankness
+Sweet Orange, Papaya, Soft Fresh Fruit Juice
 
 8oz - $6
 /
@@ -273,13 +245,12 @@ $12
 Margarita
 $15
 Hard Cider
-Stowe Cider: High & Dry
-$9
-Shacksbury Cider: Rosé
-$8
+No items found.
 Wine
 Sparkling Wine
 $11
+Malbec
+$9
 Non-Alcoholic
 Local VT Apple Cider
 $5
@@ -402,6 +373,10 @@ Horizon Lines
 Fruited Imperial IPA
 Label Artist:
 Will Gebhard
+Think I'm In Love
+Double IPA
+Label Artist:
+Mackenzie Murray
 LIMITED RELEASE
 Dizzy In My Head
 Double IPA
@@ -445,11 +420,6 @@ Will Gebhard
 LIMITED RELEASE
 The Factory
 Imperial Stout
-Label Artist:
-Jamie Tam
-LIMITED RELEASE
-Champagne From A Paper Cup
-American Lager
 Label Artist:
 Jamie Tam
 LIMITED RELEASE

@@ -3,7 +3,7 @@
 # final: https://order.spoton.com/so-stark-brewing-company-and-restaurant-19563/manchester-nh/6659fcc7a6bab1003fdbc40e
 # http: 200
 # status: ok
-# fetched: 2026-12-31T16:30:11.637Z
+# fetched: 2027-01-02T12:52:23.316Z
 
 Skip to main content
 Stark Brewing Company and Restaurant
@@ -15,7 +15,7 @@ Pickup
 Delivery
 unavailable
 
-in 20 - 30 minutes
+Today at 11:20 AM
 
 From:
 
@@ -577,17 +577,23 @@ Housemade daily by our Chef.
 $17.00
 frittata
 $14.00
+Stuffed Baked Pollock
+$27.00
 Soup of the day
 $4.00
+Angus Prime Rib
+$34.00
 Prime Rib Au Jus
 $18.00
 Pumpkin Spiced Bread Pudding
 $8.00
+Crispy Vegetable Eggrolls
+$12.00
 Privacy Policy
 Terms of Use
 Accessibility Statement
 
-© 2026 SpotOn Transact, LLC.
+© 2027 SpotOn Transact, LLC.
 
 This site is protected by reCAPTCHA and the Google
 Privacy Policy

@@ -1,9 +1,9 @@
 # spyglass
-# url: https://www.spyglassbrewing.com/cans-to-go?v=1798734534512
-# final: https://www.spyglassbrewing.com/cans-to-go?v=1798734534512
+# url: https://www.spyglassbrewing.com/cans-to-go?v=1798894268566
+# final: https://www.spyglassbrewing.com/cans-to-go?v=1798894268566
 # http: 200
 # status: ok
-# fetched: 2026-12-31T16:30:49.968Z
+# fetched: 2027-01-02T12:52:54.772Z
 
  0
 CANS TO GO
@@ -22,25 +22,25 @@ State Machine Citra 6.6% NE IPA… $4.25 (#1 on Tap)
 
 A New England style IPA double dry hopped with Pacific Northwest Citra Hops.
 
-Positively Charged 7% NE IPA… $4.25 (#3A on Tap)
+Positively Charged 7% NE IPA… $4.25
 
 A Hazy IPA brewed in collaboration with The PLUS Company, hopped with Citra, El Dorado and Rakau hops.
 
-So Close Yet So Far 6.8% West Coast IPA… $4.25 (#3B on Tap)
-
-Brewed in collaboration with our friends at Streetside Brewery. Hopped with Citra Dynaboost, Simcoe, Mosaic, and Garston Nelson Sauvin.
-
-Kia Ora 7.1% NE IPA… $4.25 (#4A on Tap)
+Kia Ora 7.1% NE IPA… $4.25
 
 A New England style IPA hopped entirely with Nelson Sauvin and Motueka Hops from New Zealand.
 
-Binary Stars Riwaka 7.2% NE IPA… $4.25
+Binary Stars Riwaka 7.2% NE IPA… $4.25 (#2 on Tap)
 
 A New England style IPA kettle and dry hopped with Citra and Riwaka hops.
 
+Axion 6.5% NE IPA… $4.25 (#3 on Tap)
+
+A New England style IPA hopped with Citra Incognito, Citra, Rakau, and Motueka.
+
 DOUBLE
 
- Fuzzier Logic 8.2% TDH Double IPA… $5.25 (#7 on Tap)
+Fuzzier Logic 8.2% TDH Double IPA… $5.25 (#7 on Tap)
 
 A hazy DIPA hopped with Citra, Citra Incognito, and triple dry hopped with Citra, Nelson Sauvin, and Galaxy Hops.
 
@@ -68,7 +68,7 @@ Inference Engine 8.1% Double IPA… $5.00 (#10A on Tap)
 
 Double dry hopped hazy DIPA hopped with Citra, Motueka, Citra Incognito, and Motueka Hop Kief.
 
-Citra Singularity 8.5% Double IPA…$5.00 (#4B on Tap)
+Citra Singularity 8.5% Double IPA…$5.00 (#4 on Tap)
 
 Double New England style IPA kettle and double dry hopped singularly with Citra.
 
@@ -78,15 +78,15 @@ A Double IPA hopped with Citra, Motueka, Amarillo, and Nelson Sauvin Hops.
 
 CRISPY LAGERS, ALES, AND MORE…
 
-Solstice 7% Spiced Winter Ale… $3.75 (#12B on Tap)
+Solstice 7% Spiced Winter Ale… $3.75 (#12 on Tap)
 
 A Midwest Style spiced winter ale with honey, ginger, and cinnamon.
 
-Klarissa 5.1% German Pilsner… $3.75 (#16B on Tap)
+Klarissa 5.1% German Pilsner… $3.75 (#16 on Tap)
 
 A traditional German style pilsner hopped entirely with German Hallertau Mittelfruh.
 
-Cubist 4.8% Helles Lager… $3.75 (#16 on Tap)
+Cubist 4.8% Helles Lager… $3.75
 
 A traditional German Helles lager with floor malted pilsner malt, hopped with Saaz and Saphir.
 
@@ -97,11 +97,11 @@ A Czech Pilsner Hopped with Czech Saaz.
 
 SOURS
 
-Reflectance 6.6% Fruited Sour Ale… $5.00
+Reflectance 6.6% Fruited Sour Ale… $5.00 (#11B on Tap)
 
 A sour ale with Raspberries, Cranberries, and Oranges.
 
-Jamberry Holograham 5.2% Berry Cheesecake Sour Ale… $5.00
+Jamberry Holograham 5.2% Berry Cheesecake Sour Ale… $5.00 (#11A on Tap)
 
 A Sour Ale with strawberries, blueberries, blackberries, raspberries, graham crackers, vanilla, and cheesecake extract.
 
@@ -121,7 +121,7 @@ Dark Side #1 12% Barrel Aged Barleywine/Imperial Stout… $18.00 per 500ml Bottl
 
 Barleywine aged in bourbon barrels, blended with imperial stout, and rested on dark chocolate and toasted pecans.
 
-Dark Money Coconut Coffee 11.5% Imperial Stout…$6.00
+Dark Money Coconut Coffee 11.5% Imperial Stout…$6.00 (#14B on Tap)
 
 Imperial Pastry Stout with toasted coconut and local roast coffee from Rare Breed.
 
