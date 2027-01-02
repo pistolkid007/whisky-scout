@@ -1,9 +1,9 @@
 # spyglass
-# url: https://www.spyglassbrewing.com/cans-to-go?v=1798894268566
-# final: https://www.spyglassbrewing.com/cans-to-go?v=1798894268566
+# url: https://www.spyglassbrewing.com/cans-to-go?v=1798903644700
+# final: https://www.spyglassbrewing.com/cans-to-go?v=1798903644700
 # http: 200
 # status: ok
-# fetched: 2027-01-02T12:52:54.772Z
+# fetched: 2027-01-02T15:29:44.670Z
 
  0
 CANS TO GO
